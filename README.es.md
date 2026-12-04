@@ -5,6 +5,8 @@ ejecuta **KodeOS**. Cubre C con el SDK de Kode, la pantalla simple
 (`kode_screen`), LVGL 9.6 con `kscreen`/`kui`, sensores, audio, NFC/RFID/IR,
 Wi-Fi/BLE/HTTP/MQTT, la cabecera J3, pruebas y publicación.
 
+[Read in English](README.md)
+
 > **Creada con IA.** Esta skill fue montada y revisada por un agente de IA
 > (OpenCode, DeepSeek V4.1 Flash) a partir de la documentación y los
 > repositorios oficiales de Kode. **No es un producto oficial de Kode.**

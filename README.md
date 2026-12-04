@@ -6,6 +6,8 @@ screen (`kode_screen`), LVGL 9.6 with `kscreen`/`kui`, the sensors, audio,
 NFC/RFID/IR, Wi-Fi/BLE/HTTP/MQTT, the J3 expansion header, testing and
 publishing.
 
+[Leer en español](README.es.md)
+
 > **Created with AI.** This skill was assembled and checked by an AI agent
 > (OpenCode, DeepSeek V4.1 Flash) from the official Kode documentation and
 > repositories. It is **not an official Kode product**. Verify a pin, a limit
