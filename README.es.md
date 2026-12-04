@@ -67,6 +67,7 @@ están en [`references/versions.md`](references/versions.md).
 ## Validar
 
 ```bash
+bash scripts/validate.sh                # metadatos, enlaces, JSON/YAML, scripts
 bash scripts/check-upstream.sh          # últimas releases, pin de la plantilla, docs
 bash scripts/package.sh                 # ZIP + tar.gz + Markdown único
 ```

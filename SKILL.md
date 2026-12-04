@@ -190,6 +190,7 @@ Each is a complete ESP-IDF project. Copy it, change `project(...)` and
 | `scripts/macos-setup.sh` | installs ESP-IDF 6.1.1 + Rust + kode-emu and builds the template |
 | `scripts/macos-preflight.sh` | read-only check on the Mac |
 | `scripts/check-upstream.sh` | prints the latest SDK, template pin, docs and module tags |
+| `scripts/validate.sh` | checks links, JSON/YAML, fences and script syntax |
 | `scripts/package.sh` | rebuilds the ZIP, tar.gz, single Markdown and checksums |
 
 ## References

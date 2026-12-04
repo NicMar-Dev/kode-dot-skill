@@ -23,7 +23,7 @@ First public repository release.
 - `assets/app_imu/`, a complete IMU readout template.
 - `scripts/package.sh` and `scripts/check-upstream.sh`.
 - `VERSION`, `LAST_VERIFIED`, `CHANGELOG.md`, `NOTICE.md`, `README.es.md`.
-- A GitHub Actions validation workflow.
+- `scripts/validate.sh`, a local validation runner.
 - A clear **AI-assisted** provenance note.
 
 ### Changed

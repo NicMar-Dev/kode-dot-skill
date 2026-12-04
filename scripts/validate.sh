@@ -1,0 +1,93 @@
+#!/usr/bin/env bash
+# Validate the skill: metadata, JSON/YAML, links, code fences, scripts.
+# Usage: bash scripts/validate.sh
+set -uo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+FAIL=0
+
+python3 - <<'PY' || FAIL=1
+import json, re, sys
+from pathlib import Path
+
+try:
+    import yaml
+except ImportError:
+    print("install pyyaml: python3 -m pip install pyyaml")
+    sys.exit(1)
+
+root = Path(".").resolve()
+errors = []
+
+version = (root / "VERSION").read_text(encoding="utf-8").strip()
+if not re.fullmatch(r"\d+\.\d+\.\d+", version):
+    errors.append(f"VERSION is not semver: {version!r}")
+
+for path in root.rglob("*.json"):
+    try:
+        json.loads(path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        errors.append(f"{path}: invalid JSON: {exc}")
+
+for path in root.rglob("*.yml"):
+    try:
+        yaml.safe_load(path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        errors.append(f"{path}: invalid YAML: {exc}")
+
+for path in root.rglob("*.md"):
+    text = path.read_text(encoding="utf-8")
+    fences = sum(1 for line in text.splitlines() if line.startswith("```"))
+    if fences % 2:
+        errors.append(f"{path}: odd number of code fences ({fences})")
+    for m in re.finditer(r"\[[^\]]*\]\(([^)]+)\)", text):
+        link = m.group(1).strip()
+        if link.startswith(("#", "http://", "https://", "mailto:")):
+            continue
+        target = link.split("#", 1)[0]
+        if not target:
+            continue
+        resolved = (path.parent / target).resolve()
+        try:
+            resolved.relative_to(root)
+        except ValueError:
+            errors.append(f"{path}: link escapes the repo: {link}")
+            continue
+        if not resolved.exists():
+            errors.append(f"{path}: missing link target: {link}")
+    for m in re.finditer(r"`((?:references|assets|scripts)/[A-Za-z0-9_./-]+)`", text):
+        if not (root / m.group(1)).exists():
+            errors.append(f"{path}: missing path in backticks: {m.group(1)}")
+
+skill = (root / "SKILL.md").read_text(encoding="utf-8")
+if not skill.startswith("---\n"):
+    errors.append("SKILL.md: missing YAML frontmatter")
+else:
+    front = skill.split("---", 2)[1]
+    for key in ("name:", "description:"):
+        if key not in front:
+            errors.append(f"SKILL.md: frontmatter has no {key}")
+
+if errors:
+    print("\n".join(errors))
+    sys.exit(1)
+print(f"metadata, links and fences OK (version {version})")
+PY
+
+for f in scripts/*.sh; do
+  bash -n "$f" || { echo "syntax error: $f"; FAIL=1; }
+  if command -v shellcheck >/dev/null 2>&1; then
+    shellcheck -S error "$f" || FAIL=1
+  fi
+done
+
+if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  git diff --check || FAIL=1
+fi
+
+if [ "$FAIL" -ne 0 ]; then
+  echo "validation failed"
+  exit 1
+fi
+echo "all checks passed"

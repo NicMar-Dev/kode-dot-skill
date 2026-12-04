@@ -42,7 +42,7 @@ Kode `.bin` app.
 | `assets/` | four complete, buildable ESP-IDF projects |
 | `scripts/` | macOS setup/preflight, upstream check, packaging |
 | `VERSION`, `CHANGELOG.md`, `LAST_VERIFIED` | release metadata |
-| `.github/workflows/validate.yml` | CI validation |
+| `scripts/validate.sh` | local validation (metadata, links, JSON/YAML, scripts) |
 
 ### Templates
 
@@ -68,6 +68,7 @@ audio limits — are in [`references/versions.md`](references/versions.md).
 ## Validate
 
 ```bash
+bash scripts/validate.sh                # metadata, links, JSON/YAML, scripts
 bash scripts/check-upstream.sh          # latest releases, template pin, docs
 bash scripts/package.sh                 # ZIP + tar.gz + single Markdown
 ```

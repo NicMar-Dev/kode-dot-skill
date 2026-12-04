@@ -24,7 +24,6 @@ cp -R \
   "$ROOT/references" \
   "$ROOT/assets" \
   "$ROOT/scripts" \
-  "$ROOT/.github" \
   "$STAGE/"
 
 # Never ship generated build output, caches or logs.
