@@ -1,0 +1,109 @@
+# Versions and compatibility
+
+Last verified: **2026-12-04**.
+
+| Thing | Version |
+|---|---|
+| kode-sdk | **v0.1.6** (3 Dec 2026) |
+| KodeOS | **v0.1.6** (3 Dec 2026) |
+| kode-app-template | still pins **v0.1.5** |
+| kode-emu | **v0.4.0** |
+| ESP-IDF | **v6.1.1** (v6.1 or later) |
+| C5 firmware | **kode_c5 v0.1.4** (works with 0.1.4 or later) |
+| Docs site | 2026-12-04, still shows **v0.1.5** in its snippets |
+| Catalog rules | `kode-apps/develop`, B1: newest release **or the one before** |
+
+## How to know which SDK a project uses
+
+```bash
+grep -n 'version:' main/idf_component.yml
+```
+
+The boot banner also prints `sdk <version>`. On the kodeOS console, `info`
+shows `fw kodeos=… c5=…`.
+
+## v0.1.5 vs v0.1.6 — the differences that break code
+
+| Area | v0.1.5 | v0.1.6 |
+|---|---|---|
+| J3 pins | **1–14** in connector order | **IO8–IO21**, the number printed on the case |
+| Pin events | `pin_1_changed` … `pin_14_changed` | `pin_8_changed` … `pin_21_changed` |
+| `kode_sys_exp_*` | positions 1–14 | IO8–IO21 |
+| HTTP GET | `kode_http_get(url)` | `kode_http_get(url, headers)` |
+| HTTP POST | `kode_http_post(url, body)` | `kode_http_post(url, body, headers)` |
+| HTTP range | `(..., total)` | `(..., total, headers)` |
+| NFC text/link | 95 B write, 96 B emulation | **255 B** write, 256 B field |
+| NFC message | not exposed | **491 B**, `kode_nfc_read_message/record/add_message_profile` |
+| Audio recording | 30 s | **2 h** (`KODE_AUDIO_RECORD_MAX_MS`) |
+| Microphone stream | none | `kode_audio_mic_open/read/close` |
+| File listing name | 64 B | **96 B** + `name_cut` |
+| Whole-file write path | 91 B | **87 B** (`KODE_FILE_WRITE_PATH_MAX`) |
+| Compass calibration | 30 s | **60 s** |
+| JPEG / `kode_draw_pixels` | none | `kode_jpeg_encode/decode` (`CONFIG_KODE_JPEG`), `kode_draw_pixels` |
+| LED current | 5 mA fixed | `kode_led_set_max_current(1..24 mA)` |
+| J3 5 V cut | no event | `pin_power_5v_cut` |
+| Name constants | few | `KODE_BUTTON_*`, `KODE_EVENT_*`, `KODE_IMU_*`, `KODE_MAG_*`, `KODE_HAPTIC_*`, `KODE_IR_*`, `KODE_NFC_*` |
+
+## If the project pins v0.1.5
+
+- Keep the pins 1–14 in `kode_pin_*`, `kode_i2c/spi/uart_begin` and
+  `kode_sys_exp_*`.
+- Keep the old HTTP signatures (no headers).
+- Use the 95 B NFC limit.
+- Do not use the v0.1.6-only calls; they do not exist in v0.1.5.
+
+If the project pins v0.1.6, use the right-hand column. Do not mix both in one
+firmware.
+
+## Component graph (v0.1.6)
+
+```text
+kodediy/kode 0.1.6
+├── kode_sys 0.1.6 → kdefs, kaos, kqp, klog, khal, kdrv, kbsp
+├── kdrv 0.1.6
+│   ├── esp_lcd_co5300 2.2.0
+│   ├── esp_hosted 2.12.9
+│   ├── esp_wifi_remote 1.6.5
+│   ├── esp_codec_dev 1.5.10
+│   └── mqtt 1.1.0
+└── khal 0.1.6
+    └── esp_tinyusb 2.2.0   (only with CONFIG_KHAL_CONSOLE_DOCK)
+
+kodediy/kode_screen 0.1.6
+├── kode 0.1.6
+├── kscreen 0.1.6 → kode_sys, kui, kdrv, khal, kbsp
+└── kui 0.1.6
+    ├── lvgl/lvgl 9.6.0~1
+    └── espressif/cjson ^1.7.19
+```
+
+`kode_screen` compiles LVGL and kui into the image even if the app only calls
+`kode_*`. Use it for simple UIs; a headless app should pin only `kodediy/kode`.
+
+## Module SDKs
+
+| Module | Latest tag | Notes |
+|---|---|---|
+| Camera | **v0.1.1** | some examples/video not run on a module |
+| Mesh | **v0.1.0** | RX + GNSS run; TX not yet |
+| Robotics | **v0.1.0** | not run on a module yet |
+| F\*CK | **v0.2.1** | v0.2.1 fixes GNSS SDA detection and nRF recovery |
+
+The module SDKs work with kode v0.1.6; the app pins kode itself.
+
+## How to refresh this skill
+
+1. `gh release list -R kodediy/kode-sdk --limit 5` and
+   `git ls-remote --tags https://github.com/kodediy/kode-sdk.git`.
+2. `git ls-remote --tags` for KodeOS, kode-emu and the module SDKs.
+3. Check the template pin:
+   `curl -s https://raw.githubusercontent.com/kodediy/kode-app-template/main/main/idf_component.yml`.
+4. Check docs pages: `https://docs.kode.diy/sitemap.xml`, then fetch the
+   changed `.md` pages and `diff` them against the last local copies.
+5. Diff the public headers between the old and new tags:
+   `kode.h`, `kode_sys.h`, `kscreen.h`, `kui.h`, `kdefs.h`, `kapp_desc.h`.
+6. Update `standard-api.md` (limits, signatures, new calls), `versions.md`,
+   `CHANGELOG.md`, `LAST_VERIFIED`, and the template pins.
+7. Re-run `scripts/check-upstream.sh` and `scripts/package.sh`.
+
+`scripts/check-upstream.sh` automates steps 1–4 and prints a checklist.

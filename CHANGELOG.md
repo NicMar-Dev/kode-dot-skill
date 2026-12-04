@@ -1,0 +1,58 @@
+# Changelog
+
+All notable changes to this skill. The format follows Keep a Changelog and
+SemVer.
+
+## 1.2.0 — 2026-12-04
+
+First public repository release.
+
+### Added
+
+- `references/index.md`, a task → file router.
+- `references/versions.md`: v0.1.5 vs v0.1.6 matrix, component graph, module
+  SDKs, and the procedure to refresh the skill.
+- `references/testing-and-tools.md`: `kode-emu review` scenarios, `test
+  component=…`, host tests, `kcli.py`, screenshots, core dumps.
+- `references/console.md`: kodeOS console verbs, the protocol, `kcli.py` and
+  the BLE console.
+- `references/recipes.md`: BLE peripheral, HTTP headers, NFC messages, audio
+  and IMU.
+- `references/power-and-security.md`: battery budget, TLS, pairing, secrets.
+- `references/arduino.md`: the Arduino board entry, pins, what works.
+- `assets/app_imu/`, a complete IMU readout template.
+- `scripts/package.sh` and `scripts/check-upstream.sh`.
+- `VERSION`, `LAST_VERIFIED`, `CHANGELOG.md`, `NOTICE.md`, `README.es.md`.
+- A GitHub Actions validation workflow.
+- A clear **AI-assisted** provenance note.
+
+### Changed
+
+- `SKILL.md` is now a router (~280 lines) instead of a 426-line mini-reference.
+- `troubleshooting.md` has an index of exact error strings.
+- All references, templates and scripts are aligned to kode-sdk **v0.1.6**.
+- The templates pin v0.1.6; the upstream template still pins v0.1.5 and both
+  pass catalog B1.
+
+## 1.1.0 — 2026-12-04
+
+### Added
+
+- kode-sdk v0.1.6 support: J3 pins IO8–IO21, HTTP request headers, NFC
+  255/491 B limits, 2 h audio recording and microphone stream, 96 B file
+  names and 87 B write paths, JPEG, `kode_draw_pixels`, LED current, and the
+  `pin_power_5v_cut` event.
+- v0.1.6-specific notes in the API, hardware and troubleshooting references.
+
+### Changed
+
+- All version pins from v0.1.5 to v0.1.6.
+
+## 1.0.0 — 2026-12-01
+
+### Added
+
+- The first skill: project setup, standard API, C patterns, display/LVGL,
+  active objects, hardware, emulator/modules, publishing, troubleshooting.
+- Three templates: `app_minimal_c`, `app_canvas`, `app_lvgl_ui`.
+- macOS preflight and setup scripts.
