@@ -1,6 +1,6 @@
 # Versions and compatibility
 
-Last verified: **2026-12-04**.
+Last verified: **2026-12-07** (upstream unchanged since 2026-12-04).
 
 | Thing | Version |
 |---|---|

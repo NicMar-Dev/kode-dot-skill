@@ -13,7 +13,7 @@ publishing.
 > repositories. It is **not an official Kode product**. Verify a pin, a limit
 > or a call against the SDK tag before relying on it. See [NOTICE.md](NOTICE.md).
 
-**Last verified: 2026-12-04 · kode-sdk v0.1.6 · KodeOS v0.1.6.**
+**Last verified: 2026-12-07 · kode-sdk v0.1.6 · KodeOS v0.1.6.**
 
 ## Install
 

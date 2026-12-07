@@ -159,40 +159,21 @@ upstream `kode-app-template` still pins v0.1.5; change that line to v0.1.6 if
 you want the newest, or keep v0.1.5 (both pass B1). The `docs.kode.diy` pages
 also still show v0.1.5 in their snippets; the repository is ahead of them.
 
-### Transitive dependency graph (v0.1.6)
+### Transitive dependencies
 
-`kodediy/kode` does **not** bring the screen stack. The manifests resolve:
-
-```text
-kodediy/kode 0.1.6
-├── kode_sys 0.1.6 → kdefs, kaos, kqp, klog, khal, kdrv, kbsp
-├── kdrv 0.1.6
-│   ├── esp_lcd_co5300 2.2.0
-│   ├── esp_hosted 2.12.9
-│   ├── esp_wifi_remote 1.6.5
-│   ├── esp_codec_dev 1.5.10
-│   └── mqtt 1.1.0
-└── khal 0.1.6
-    └── esp_tinyusb 2.2.0   (only with CONFIG_KHAL_CONSOLE_DOCK)
-
-kodediy/kode_screen 0.1.6
-├── kode 0.1.6
-├── kscreen 0.1.6 → kode_sys, kui, kdrv, khal, kbsp
-└── kui 0.1.6
-    ├── lvgl/lvgl 9.6.0~1
-    └── espressif/cjson ^1.7.19
-```
+`kodediy/kode` brings `kode_sys`, `kaos`, `kqp`, `khal`, `kdrv`, `klog`,
+`kbsp` and vendored QP/C, but **not** the screen stack. `kode_screen` adds
+`kscreen`, `kui`, LVGL 9.6 and cJSON. The exact graph with registry pins is in
+`versions.md`.
 
 Consequences:
 
-- `kode_screen` **does** compile LVGL and kui into the image, even though the
+- `kode_screen` **does** compile LVGL and kui into the image, even when the
   app only calls `kode_*`. Use it for simple UIs, not for headless apps.
 - `kdrv` pins the radio and audio components unconditionally, so a radio-off
-  app still downloads them. They are not linked when their config is off, but
-  the download and disk cost remains.
-- v0.1.6 carries **kode_c5 v0.1.4** and works with 0.1.4 or later. `esp_hosted`
-  2.12.9 must match the C5 firmware already flashed at the factory; do not bump
-  it independently.
+  app still downloads them. They are not linked when their config is off.
+- v0.1.6 carries **kode_c5 v0.1.4**. `esp_hosted` 2.12.9 must match the C5
+  firmware already flashed at the factory; do not bump it independently.
 - The SDK's `c5/` submodule (kode_slave_c5) is fetched by the component
   manager but is not compiled into the app; the C5 ships programmed.
 - QP/C is vendored as `components/qpc`; there is no external QP download.

@@ -185,19 +185,13 @@ Brightness is the cheapest saving: 76 mA → 3 mA.
 
 ## Modules (J3)
 
-Five boards plug into J3 one at a time:
+Five boards plug into J3 one at a time: **Maker** (breadboard with the 14
+GPIOs), **Robotics** (2 DC motors, servo, I2C, sensor pins), **Camera** (5 MP
+OV5640), **Mesh** (LoRa + GNSS) and **F\*CK** (four radios up to Wi-Fi 6).
 
-| Module | Adds |
-|---|---|
-| **Maker** | mini breadboard with the 14 GPIOs on labelled sockets |
-| **Robotics** | 2 DC motors, 1 servo, I2C port, 4 sensor pins |
-| **Camera** | 5 MP autofocus camera (OV5640) |
-| **Mesh** | LoRa messages + GNSS position |
-| **F\*CK** | four radios from 315 MHz up to Wi-Fi 6 |
-
-Each module has its own SDK/example; read `/modules/<name>.md`. A module's
-firmware takes the J3 pins with `kode_sys_exp_lend()` and every other call on
-them is refused.
+Their SDKs, versions and maturity are in `emulator-and-modules.md`; the
+electrical details are in `/modules/<name>.md`. A module's firmware takes the
+J3 pins with `kode_sys_exp_lend()` and every other call on them is refused.
 
 ## Things that bite
 

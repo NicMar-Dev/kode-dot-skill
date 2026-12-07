@@ -3,6 +3,21 @@
 All notable changes to this skill. The format follows Keep a Changelog and
 SemVer.
 
+## 1.2.1 — 2026-12-07
+
+### Changed
+
+- Refresh audit: the docs site, kode-sdk, KodeOS, kode-emu and the module
+  SDKs are unchanged since 2026-12-04; dates updated.
+- `SKILL.md` optimised: hard rules and quality bar merged, duplicated task
+  and reference tables trimmed.
+- The component graph now lives only in `versions.md`; `project-setup.md`
+  links to it.
+- The module table now lives only in `emulator-and-modules.md`; `hardware.md`
+  links to it.
+- `scripts/validate.sh` remains the local gate; no Actions workflow is
+  committed because the GitHub token lacks `workflow` scope.
+
 ## 1.2.0 — 2026-12-04
 
 First public repository release.

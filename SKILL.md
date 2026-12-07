@@ -12,7 +12,7 @@ The Kode Dot is a pocket ESP32-P4 handheld running **KodeOS**. An app is a
 kode SDK, calls `kode_init()` and runs on the board. KodeOS installs the built
 `.bin` into its apps region and starts it; any reset returns to KodeOS.
 
-**Last verified: 2026-12-04, kode-sdk v0.1.6.** The docs site and the upstream
+**Last verified: 2026-12-07, kode-sdk v0.1.6.** The docs site and the upstream
 template still show v0.1.5 in places. Check the project's pin before writing a
 pin number or a limit:
 
@@ -111,65 +111,57 @@ Build with `REQUIRES kode kode_screen` and the `kode_screen` dependency. For a
 complete project, copy `assets/app_minimal_c/`; for a canvas game,
 `assets/app_canvas/`; for LVGL, `assets/app_lvgl_ui/`.
 
-## Hard rules
+## Rules
 
-1. **Never `idf.py erase-flash`.** It erases KodeOS, apps, settings and
-   storage, and rarely fixes anything.
-2. Start from Kode's template; a plain ESP-IDF project overwrites KodeOS.
-3. `kode_init()` is the first call in `app_main()`.
-4. `kode.h` calls block; `kode_sys.h` calls do not.
-5. An AO never blocks. A blocking call in a state handler stalls its queue and
-   QP asserts. Use `kode_sys_*` or a worker.
-6. A worker job's stack is in PSRAM: no flash, partition, NVS or
-   `kode_setting_*` calls in it.
-7. The screen needs `kode_screen` (simple) or `kscreen` (LVGL) in the
+1. **Never `idf.py erase-flash`.** Start from Kode's template; a plain
+   ESP-IDF project overwrites KodeOS.
+2. `kode_init()` is the first call in `app_main()`.
+3. `kode.h` calls block; `kode_sys.h` calls do not.
+4. An AO never blocks. A blocking call in a state handler stalls its queue and
+   QP asserts. Use `kode_sys_*` or a worker. A worker's stack is in PSRAM: no
+   flash, partition, NVS or `kode_setting_*` calls in it.
+5. The screen needs `kode_screen` (simple) or `kscreen` (LVGL) in the
    dependency and `REQUIRES`, or the link fails.
-8. Do not drive a device an SDK Active Object owns; ask its owner. J3 is the
+6. Do not drive a device an SDK Active Object owns; ask its owner. J3 is the
    app's, through `kode_pin_*` / `kode_i2c_*` / `kode_spi_*` / `kode_uart_*`.
-9. A failed IMU/compass read returns `NAN`; test with `isnan()`.
-10. Wi-Fi, BLE, IR, the speaker amp and J3's 3.3 V need
-    `CONFIG_KODEOS_RADIO=y`.
-11. `KODE_DENIED` usually means busy, bad argument or owner not built: wait,
-    fix, or check the Kconfig, not a fatal error.
-12. Never store secrets with `kode_setting_*` / NVS; anyone can read them.
-13. Hold BOT must always return to KodeOS; do not set
+7. A failed IMU/compass read returns `NAN`; test with `isnan()`.
+8. Wi-Fi, BLE, IR, the speaker amp and J3's 3.3 V need
+   `CONFIG_KODEOS_RADIO=y`.
+9. `KODE_DENIED` usually means busy, bad argument or owner not built.
+10. Never store secrets with `kode_setting_*` / NVS.
+11. Hold BOT must always return to KodeOS; do not set
     `CONFIG_KODEOS_HOME_HOLD=n`.
-14. In v0.1.6 J3 pins are **IO8–IO21**; v0.1.5 and the docs use 1–14.
+12. In v0.1.6 J3 pins are **IO8–IO21**; v0.1.5 and the docs use 1–14.
+13. C style: sized types, constants on the left, no ternary, `snprintf` with
+    bounds, no large local arrays.
+14. LVGL only on the owning AO thread, built after `kscreen_open()` returns
+    `KODE_OK`; one renderer at `KODE_PRIO_USER_GUI`.
 
 ## If you want to…
 
 | Task | Read |
 |---|---|
 | Install ESP-IDF, build, flash | `references/project-setup.md` |
-| Know what changed in v0.1.6 | `references/versions.md` |
-| Write correct C for the SDK | `references/c-for-kode.md` |
-| Look up a `kode.h` call, limit or error | `references/standard-api.md` |
-| Draw a value, button or canvas | `references/ui-and-display.md` |
-| Build a list, sheet, settings or animation | `references/lvgl-cookbook.md` |
+| Write correct C or look up a call | `references/c-for-kode.md`, `references/standard-api.md` |
+| Draw a value, button or canvas | `references/ui-and-display.md`, `assets/app_canvas/` |
+| Build a list, sheet or animation | `references/lvgl-cookbook.md`, `assets/app_lvgl_ui/` |
 | Build an AO, worker or event flow | `references/active-objects.md` |
 | Wire a sensor, LED, file or power call | `references/standard-api.md`, `references/hardware.md` |
-| Add BLE, HTTP, NFC, audio or IMU | `references/recipes.md` |
+| Add BLE, HTTP, NFC, audio or IMU | `references/recipes.md`, `references/standard-api.md` |
 | Save power or handle secrets | `references/power-and-security.md` |
-| Use the console or `kcli.py` | `references/console.md` |
-| Test, screenshot or review | `references/testing-and-tools.md` |
-| Use a module or the emulator | `references/emulator-and-modules.md` |
-| Publish on apps.kode.diy | `references/publishing.md` |
-| Debug a failure | `references/troubleshooting.md` |
+| Use the console, test or debug | `references/console.md`, `references/testing-and-tools.md`, `references/troubleshooting.md` |
+| Use a module, the emulator or publish | `references/emulator-and-modules.md`, `references/publishing.md` |
 | Write an Arduino sketch | `references/arduino.md` |
 
-Full index: `references/index.md`.
+Full map of all 17 references: `references/index.md`.
 
-## Quality bar
+## Before done
 
-1. `kode_init()` first; no blocking `kode.h` call in an AO or ISR.
-2. Sized types, constants on the left, no ternary, `snprintf` with bounds.
-3. No large local arrays; big buffers in PSRAM; worker jobs touch no flash.
-4. Every failure logged or deliberately `(void)`; `NAN` checked.
-5. LVGL only on the owning AO thread; one renderer at `KODE_PRIO_USER_GUI`.
-6. UI built only after `kscreen_open()` returns `KODE_OK`.
-7. Only a tap acts; content inside the R114 corners and safe margins.
-8. Destructive actions ask first; BOT hold always returns to KodeOS.
-9. Pin numbers, NFC and file limits depend on the SDK tag; check `versions.md`.
+1. `idf.py build` clean; `check_ram.sh` passes.
+2. `kode-emu review` verdict `ok`, or every screen run on the board.
+3. `test component=mem` after the heaviest path.
+4. Back + Left returns to KodeOS; BOT hold is not trapped.
+5. Screenshots are 410 x 502; icon is square and opaque.
 
 ## Templates
 
@@ -195,25 +187,10 @@ Each is a complete ESP-IDF project. Copy it, change `project(...)` and
 
 ## References
 
-| File | It answers |
-|---|---|
-| `references/index.md` | task → file index |
-| `references/project-setup.md` | toolchain, template, build, flash, logs |
-| `references/versions.md` | v0.1.5 vs v0.1.6, graph, module SDKs, refresh |
-| `references/standard-api.md` | every `kode.h` call, limits, failure shapes |
-| `references/c-for-kode.md` | C dialect, memory, strings, errors, FreeRTOS |
-| `references/ui-and-display.md` | `kode_screen`, canvases, `kscreen`, `kui` |
-| `references/lvgl-cookbook.md` | LVGL 9.6 layout, widgets, sheets, performance |
-| `references/active-objects.md` | QP/C, `kode_sys`, workers, signals |
-| `references/hardware.md` | pins, buses, addresses, power, modules |
-| `references/emulator-and-modules.md` | `kode-emu`, Camera/Mesh/Robotics/F\*CK |
-| `references/recipes.md` | BLE, HTTP headers, NFC, audio, IMU |
-| `references/power-and-security.md` | battery, TLS, pairing, secrets |
-| `references/console.md` | console verbs, `kcli.py`, BLE console |
-| `references/testing-and-tools.md` | `kode-emu review`, tests, screenshots |
-| `references/publishing.md` | `appdata/`, screenshots, catalog rules |
-| `references/troubleshooting.md` | symptoms and exact error strings |
-| `references/arduino.md` | Arduino board entry, pins, limits |
+The full map, one line per file, is `references/index.md`. The task table
+above names the file for each job; the most used are `project-setup.md`,
+`versions.md`, `standard-api.md`, `c-for-kode.md`, `ui-and-display.md`,
+`lvgl-cookbook.md`, `active-objects.md` and `troubleshooting.md`.
 
 ## Provenance and working with the person
 
