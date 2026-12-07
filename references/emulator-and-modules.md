@@ -12,6 +12,8 @@ in a window. **A binary built for the board runs unchanged**; there is one
 build.
 
 - Latest release: **v0.4.0** (2026-11-28), GPL-3.0-or-later, Rust.
+  `main` is ahead (6 Dec): esp-emu 1.4.0 and hot-plug for J3/microSD, with
+  no new release yet. Pin v0.4.0 for reproducibility.
 - Requirements: **ESP-IDF v6.1** in `~/.espressif`, **Rust stable**, and
   Chrome/Edge for the window. On first run it installs `esp-emu 1.3.0` and
   builds `kode_slave_c5` with your ESP-IDF.

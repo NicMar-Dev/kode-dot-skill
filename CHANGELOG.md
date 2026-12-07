@@ -3,12 +3,25 @@
 All notable changes to this skill. The format follows Keep a Changelog and
 SemVer.
 
+## 1.2.2 — 2026-12-07
+
+### Changed
+
+- Audit correction: `kode-emu` `main` is ahead of v0.4.0 (esp-emu 1.4.0 and
+  J3/microSD hot-plug, 6 Dec) with no new release. The skill notes this and
+  still recommends pinning v0.4.0.
+- `emulator-and-modules.md` review date refreshed.
+- No docs or release changes were found; the 50 documentation pages the skill
+  uses are byte-identical to 2026-12-04, the sitemap still has 176 URLs, and
+  kode-sdk/KodeOS remain v0.1.6.
+
 ## 1.2.1 — 2026-12-07
 
 ### Changed
 
-- Refresh audit: the docs site, kode-sdk, KodeOS, kode-emu and the module
-  SDKs are unchanged since 2026-12-04; dates updated.
+- Refresh audit: the docs site and the published releases of kode-sdk,
+  KodeOS, kode-emu and the module SDKs are unchanged since 2026-12-04;
+  dates updated.
 - `SKILL.md` optimised: hard rules and quality bar merged, duplicated task
   and reference tables trimmed.
 - The component graph now lives only in `versions.md`; `project-setup.md`
