@@ -3,6 +3,15 @@
 All notable changes to this skill. The format follows Keep a Changelog and
 SemVer.
 
+## 1.2.3 — 2026-12-09
+
+### Changed
+
+- **kode-fck-sdk v0.2.2** (8 Dec): lends J3 by IO under kode-sdk v0.1.6's
+  pin names, and keeps the GNSS SDA and nRF recovery fixes.
+- Dates refreshed to 2026-12-09. Docs (50 pages, 176 sitemap URLs) and the
+  published kode-sdk/KodeOS/kode-emu releases are unchanged.
+
 ## 1.2.2 — 2026-12-07
 
 ### Changed

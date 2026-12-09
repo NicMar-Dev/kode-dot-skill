@@ -1,7 +1,8 @@
-date: 2026-12-07
+date: 2026-12-09
 kode-sdk: v0.1.6
 kodeos: v0.1.6
 kode-emu: v0.4.0 (main ahead, unreleased)
+kode-fck-sdk: v0.2.2
 esp-idf: v6.1.1
 docs: 2026-12-07 (unchanged since 2026-12-04; still v0.1.5 in its snippets)
 template: kode-app-template main (pins v0.1.5)

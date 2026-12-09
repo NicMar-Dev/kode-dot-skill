@@ -66,7 +66,7 @@ module's).
 | Camera | `kodediy/kode-camera-sdk` | `camera`, `camera_sys` | **v0.1.1** | some examples/video/audio offset not yet run on a module |
 | Mesh | `kodediy/kode-mesh-sdk` | `mesh`, `mesh_sys` | **v0.1.0** | RX + GNSS run on a module; **TX not yet** |
 | Robotics | `kodediy/kode-robotics-sdk` | `robotics`, `robotics_sys` | **v0.1.0** | builds and host-tests; **not run on a module yet** |
-| F\*CK | `kodediy/kode-fck-sdk` | `fck`, `fck_sys` | **v0.2.1** | v0.2.1 fixes GNSS SDA detection and nRF recovery; read its transmit limits |
+| F\*CK | `kodediy/kode-fck-sdk` | `fck`, `fck_sys` | **v0.2.2** | v0.2.2 lends J3 by IO under kode v0.1.6; also fixes GNSS SDA and nRF recovery |
 | Maker | — | — | — | no SDK: it is the J3 GPIOs, use `kode_pin_*` with IO8–IO21 (v0.1.6) |
 
 The two components per module are the same split as kode-sdk:

@@ -12,7 +12,7 @@ The Kode Dot is a pocket ESP32-P4 handheld running **KodeOS**. An app is a
 kode SDK, calls `kode_init()` and runs on the board. KodeOS installs the built
 `.bin` into its apps region and starts it; any reset returns to KodeOS.
 
-**Last verified: 2026-12-07, kode-sdk v0.1.6.** The docs site and the upstream
+**Last verified: 2026-12-09, kode-sdk v0.1.6.** The docs site and the upstream
 template still show v0.1.5 in places. Check the project's pin before writing a
 pin number or a limit:
 
