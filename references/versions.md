@@ -1,6 +1,6 @@
 # Versions and compatibility
 
-Last verified: **2026-12-09**.
+Last verified: **2026-12-10**.
 
 | Thing | Version |
 |---|---|
@@ -87,7 +87,7 @@ kodediy/kode_screen 0.1.6
 | Camera | **v0.1.1** | some examples/video not run on a module |
 | Mesh | **v0.1.0** | RX + GNSS run; TX not yet |
 | Robotics | **v0.1.0** | not run on a module yet |
-| F\*CK | **v0.2.2** | lends J3 by IO under kode v0.1.6; fixes GNSS SDA and nRF recovery |
+| F\*CK | **v0.2.3** | sends each band through the leg the schematic labels; J3 by IO under kode v0.1.6 |
 
 The module SDKs work with kode v0.1.6; the app pins kode itself.
 

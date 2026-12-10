@@ -3,6 +3,16 @@
 All notable changes to this skill. The format follows Keep a Changelog and
 SemVer.
 
+## 1.2.4 — 2026-12-10
+
+### Changed
+
+- **kode-fck-sdk v0.2.3** (9 Dec): each band is sent through the leg the
+  schematic labels (`fck_bsp` routing fix).
+- Dates refreshed to 2026-12-10. Docs (50 pages, 176 sitemap URLs),
+  kode-sdk/KodeOS v0.1.6, kode-emu v0.4.0 and the catalog rules are
+  unchanged.
+
 ## 1.2.3 — 2026-12-09
 
 ### Changed
