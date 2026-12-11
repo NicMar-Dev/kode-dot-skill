@@ -1,6 +1,6 @@
 # Versions and compatibility
 
-Last verified: **2026-12-10**.
+Last verified: **2026-12-11**.
 
 | Thing | Version |
 |---|---|
@@ -10,7 +10,7 @@ Last verified: **2026-12-10**.
 | kode-emu | **v0.4.0** (main ahead: esp-emu 1.4.0, unreleased) |
 | ESP-IDF | **v6.1.1** (v6.1 or later) |
 | C5 firmware | **kode_c5 v0.1.4** (works with 0.1.4 or later) |
-| Docs site | 2026-12-04, still shows **v0.1.5** in its snippets |
+| Docs site | 2026-12-11 (unchanged since 2026-12-04), still shows **v0.1.5** |
 | Catalog rules | `kode-apps/develop`, B1: newest release **or the one before** |
 
 ## How to know which SDK a project uses

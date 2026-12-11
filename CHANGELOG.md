@@ -3,6 +3,21 @@
 All notable changes to this skill. The format follows Keep a Changelog and
 SemVer.
 
+## 1.2.5 — 2026-12-11
+
+### Changed
+
+- Audit pass, no upstream changes: the docs (50 pages, 176 sitemap URLs),
+  kode-sdk/KodeOS v0.1.6, kode-emu v0.4.0 (main ahead, unreleased),
+  kode-fck-sdk v0.2.3, the other module SDKs and the catalog rules are all
+  unchanged since 2026-12-10.
+- Fixed a stale review date in `emulator-and-modules.md` and a stale docs
+  date in `versions.md`.
+- `scripts/*.sh` are now executable, and `validate.sh` checks it.
+- Re-verified: the five template C files pass
+  `gcc -fsyntax-only -Wall -Wextra -Werror` against the v0.1.6 headers and
+  LVGL 9.6; internal links, JSON/YAML, fences and script syntax pass.
+
 ## 1.2.4 — 2026-12-10
 
 ### Changed

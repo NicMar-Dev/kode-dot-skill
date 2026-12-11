@@ -8,7 +8,7 @@ cd "$ROOT"
 FAIL=0
 
 python3 - <<'PY' || FAIL=1
-import json, re, sys
+import json, os, re, sys
 from pathlib import Path
 
 try:
@@ -59,6 +59,10 @@ for path in root.rglob("*.md"):
     for m in re.finditer(r"`((?:references|assets|scripts)/[A-Za-z0-9_./-]+)`", text):
         if not (root / m.group(1)).exists():
             errors.append(f"{path}: missing path in backticks: {m.group(1)}")
+
+for script in sorted((root / "scripts").glob("*.sh")):
+    if not os.access(script, os.X_OK):
+        errors.append(f"{script}: not executable")
 
 skill = (root / "SKILL.md").read_text(encoding="utf-8")
 if not skill.startswith("---\n"):

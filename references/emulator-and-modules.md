@@ -2,7 +2,7 @@
 
 Source: <https://github.com/kodediy/kode-emu>, the module SDK repositories, and
 <https://github.com/kodediy/kode-apps/blob/develop/RULES.md>. Reviewed
-2026-12-01.
+2026-12-11.
 
 ## kode-emu — run the Dot without the board
 
@@ -15,7 +15,7 @@ build.
   `main` is ahead (6 Dec): esp-emu 1.4.0 and hot-plug for J3/microSD, with
   no new release yet. Pin v0.4.0 for reproducibility.
 - Requirements: **ESP-IDF v6.1** in `~/.espressif`, **Rust stable**, and
-  Chrome/Edge for the window. On first run it installs `esp-emu 1.3.0` and
+  Chrome/Edge for the window. On first run v0.4.0 installs `esp-emu 1.3.0` and
   builds `kode_slave_c5` with your ESP-IDF.
 - Platform: made for **macOS on Apple silicon**. Host suites run on Linux, but
   building/running firmware there has not been tried. It runs each emulator on
