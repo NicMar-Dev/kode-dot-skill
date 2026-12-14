@@ -2,7 +2,7 @@
 
 Source: <https://github.com/kodediy/kode-emu>, the module SDK repositories, and
 <https://github.com/kodediy/kode-apps/blob/develop/RULES.md>. Reviewed
-2026-12-11.
+2026-12-14.
 
 ## kode-emu — run the Dot without the board
 
@@ -63,9 +63,9 @@ module's).
 
 | Module | Repository | Components | Latest tag | State |
 |---|---|---|---|---|
-| Camera | `kodediy/kode-camera-sdk` | `camera`, `camera_sys` | **v0.1.1** | some examples/video/audio offset not yet run on a module |
-| Mesh | `kodediy/kode-mesh-sdk` | `mesh`, `mesh_sys` | **v0.1.0** | RX + GNSS run on a module; **TX not yet** |
-| Robotics | `kodediy/kode-robotics-sdk` | `robotics`, `robotics_sys` | **v0.1.0** | builds and host-tests; **not run on a module yet** |
+| Camera | `kodediy/kode-camera-sdk` | `camera`, `camera_sys` | **v0.1.2** | lends J3 by IO on kode v0.1.6; some examples/video/audio offset not yet run on a module |
+| Mesh | `kodediy/kode-mesh-sdk` | `mesh`, `mesh_sys` | **v0.1.1** | lends J3 by IO on kode v0.1.6; listen ends with its packet; RX + GNSS run, **TX not yet** |
+| Robotics | `kodediy/kode-robotics-sdk` | `robotics`, `robotics_sys` | **v0.1.1** | lends J3 by IO on kode v0.1.6; builds and host-tests; **not run on a module yet** |
 | F\*CK | `kodediy/kode-fck-sdk` | `fck`, `fck_sys` | **v0.2.3** | v0.2.3 sends each band through the leg the schematic labels; also J3-by-IO under kode v0.1.6 |
 | Maker | — | — | — | no SDK: it is the J3 GPIOs, use `kode_pin_*` with IO8–IO21 (v0.1.6) |
 
@@ -90,7 +90,7 @@ dependencies:
   kodediy/camera:                    # or camera_sys for the AO layer
     git: https://github.com/kodediy/kode-camera-sdk.git
     path: components/camera
-    version: v0.1.1
+    version: v0.1.2
 ```
 
 ```cmake

@@ -1,8 +1,11 @@
-date: 2026-12-11
+date: 2026-12-14
 kode-sdk: v0.1.6
 kodeos: v0.1.6
 kode-emu: v0.4.0 (main ahead, unreleased)
 kode-fck-sdk: v0.2.3
+kode-camera-sdk: v0.1.2
+kode-mesh-sdk: v0.1.1
+kode-robotics-sdk: v0.1.1
 esp-idf: v6.1.1
-docs: 2026-12-11 (unchanged since 2026-12-04; still v0.1.5 in its snippets)
+docs: 2026-12-14 (50 skill pages unchanged since 2026-12-04; still v0.1.5 in its snippets)
 template: kode-app-template main (pins v0.1.5)

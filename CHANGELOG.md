@@ -3,6 +3,17 @@
 All notable changes to this skill. The format follows Keep a Changelog and
 SemVer.
 
+## 1.2.6 — 2026-12-14
+
+### Changed
+
+- **kode-camera-sdk v0.1.2**, **kode-mesh-sdk v0.1.1** and
+  **kode-robotics-sdk v0.1.1** (14 Dec): all lend J3 by IO on kode-sdk
+  v0.1.6. Mesh also ends a listen with its packet. The "not run on a module
+  yet" caveats are unchanged.
+- Docs (50 skill pages, 176 sitemap URLs), kode-sdk/KodeOS v0.1.6,
+  kode-emu v0.4.0, kode-fck-sdk v0.2.3 and the catalog rules are unchanged.
+
 ## 1.2.5 — 2026-12-11
 
 ### Changed

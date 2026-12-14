@@ -1,6 +1,6 @@
 # Versions and compatibility
 
-Last verified: **2026-12-11**.
+Last verified: **2026-12-14**.
 
 | Thing | Version |
 |---|---|
@@ -10,7 +10,7 @@ Last verified: **2026-12-11**.
 | kode-emu | **v0.4.0** (main ahead: esp-emu 1.4.0, unreleased) |
 | ESP-IDF | **v6.1.1** (v6.1 or later) |
 | C5 firmware | **kode_c5 v0.1.4** (works with 0.1.4 or later) |
-| Docs site | 2026-12-11 (unchanged since 2026-12-04), still shows **v0.1.5** |
+| Docs site | 2026-12-14 (50 skill pages unchanged since 2026-12-04; 176 URLs), still shows **v0.1.5** |
 | Catalog rules | `kode-apps/develop`, B1: newest release **or the one before** |
 
 ## How to know which SDK a project uses
@@ -84,9 +84,9 @@ kodediy/kode_screen 0.1.6
 
 | Module | Latest tag | Notes |
 |---|---|---|
-| Camera | **v0.1.1** | some examples/video not run on a module |
-| Mesh | **v0.1.0** | RX + GNSS run; TX not yet |
-| Robotics | **v0.1.0** | not run on a module yet |
+| Camera | **v0.1.2** | lends J3 by IO on kode v0.1.6; some examples/video not run on a module |
+| Mesh | **v0.1.1** | lends J3 by IO on kode v0.1.6; RX + GNSS run; TX not yet |
+| Robotics | **v0.1.1** | lends J3 by IO on kode v0.1.6; not run on a module yet |
 | F\*CK | **v0.2.3** | sends each band through the leg the schematic labels; J3 by IO under kode v0.1.6 |
 
 The module SDKs work with kode v0.1.6; the app pins kode itself.
