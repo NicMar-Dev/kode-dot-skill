@@ -41,8 +41,9 @@ appeared, and writes `verdict.json` + PNGs. Exit 0 = pass.
 What it models (v0.4.0): P4 + 32 MB flash/PSRAM, screen 410×502, touch, six
 buttons, LED, haptics, charger/gauge, speaker + mic, IMU/magnetometer, microSD,
 Wi-Fi (`kode-emu` open network), BLE (virtual phone), NFC Type 2, 125 kHz RFID,
-IR, USB-OTG, and some J3 virtual parts. **Not yet**: 32 kHz crystal/light sleep;
-sensor fusion accuracy; some J3 hot-plug cases.
+IR, USB-OTG, and some J3 virtual parts. **Not yet in v0.4.0**: 32 kHz
+crystal/light sleep; sensor fusion accuracy; J3/microSD hot-plug (the main
+branch adds it with esp-emu 1.4.0, unreleased).
 
 Use it when:
 

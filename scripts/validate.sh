@@ -4,7 +4,7 @@
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-cd "$ROOT"
+cd "$ROOT" || exit 1
 FAIL=0
 
 python3 - <<'PY' || FAIL=1
@@ -82,7 +82,7 @@ PY
 for f in scripts/*.sh; do
   bash -n "$f" || { echo "syntax error: $f"; FAIL=1; }
   if command -v shellcheck >/dev/null 2>&1; then
-    shellcheck -S error "$f" || FAIL=1
+    shellcheck -S warning "$f" || FAIL=1
   fi
 done
 

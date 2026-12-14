@@ -75,7 +75,7 @@ KODE_APP_MANIFEST("My app", "tools");
 5. `idf.py build`, then `idf.py -p <port> flash monitor`.
 
 Display name ≤31 chars; categories are lowercase from `ai, communication,
-games, media, tools, wireless`, up to four. The first files the app in the
+games, media, tools, wireless`, up to four. The first category files the app in the
 launcher. Details: `references/project-setup.md`.
 
 ## Minimal app (plain C)

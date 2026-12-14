@@ -101,6 +101,7 @@ mkdir -p "$WORKSPACE" 2>/dev/null || die "No puedo crear $WORKSPACE"
 touch "$LOG" 2>/dev/null || die "No puedo escribir $LOG"
 exec > >(tee -a "$LOG") 2>&1
 
+rc=0
 trap 'rc=$?; printf "\n%sERROR%s código %s. Log: %s\n" "$C_RED" "$C_RESET" "$rc" "$LOG" >&2' ERR
 
 printf '%s\n' "kode-dot macOS setup v$SCRIPT_VERSION"

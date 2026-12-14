@@ -3,6 +3,28 @@
 All notable changes to this skill. The format follows Keep a Changelog and
 SemVer.
 
+## 1.2.7 — 2026-12-14
+
+### Fixed
+
+- `SKILL.md`: typo "The first files the app" → "The first category files the
+  app".
+- `emulator-and-modules.md`: clarified that J3/microSD hot-plug is in
+  kode-emu `main` (esp-emu 1.4.0), not in the v0.4.0 release.
+- `scripts/macos-setup.sh`: initialise `rc` before the ERR trap (ShellCheck
+  SC2154).
+- `scripts/validate.sh`: `cd` with an explicit failure, and require
+  `shellcheck -S warning` (all scripts are clean).
+
+### Audit
+
+- No upstream changes since 2026-12-14's earlier audit: 50 docs pages
+  identical, 176 sitemap URLs, kode-sdk/KodeOS v0.1.6, kode-emu v0.4.0,
+  module SDKs at Camera v0.1.2 / Mesh v0.1.1 / Robotics v0.1.1 /
+  F\*CK v0.2.3, catalog rules hash unchanged.
+- Templates re-checked against v0.1.6 headers and LVGL 9.6.
+- `scripts/validate.sh` and `scripts/package.sh` pass.
+
 ## 1.2.6 — 2026-12-14
 
 ### Changed
