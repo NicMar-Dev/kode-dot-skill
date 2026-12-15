@@ -4,8 +4,9 @@ Source: <https://docs.kode.diy/device/display>, `/sdk/kscreen`, `/sdk/kui`,
 `/internals/gui/*`, and the catalog's `RULES.md`.
 
 This page is the API reference. For layout, widgets, sheets, events, fonts,
-performance and recipes, read `references/lvgl-cookbook.md`. For the C dialect
-and memory rules, read `references/c-for-kode.md`. Complete projects:
+performance and recipes, read `references/lvgl-cookbook.md`. For Kody/Lottie
+and Kody animation packs, read `references/kody-and-assets.md`. For the C
+dialect and memory rules, read `references/c-for-kode.md`. Complete projects:
 `assets/app_minimal_c/`, `assets/app_canvas/`, `assets/app_lvgl_ui/`.
 
 ## Two ways to draw

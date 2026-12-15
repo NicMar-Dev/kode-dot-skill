@@ -3,6 +3,62 @@
 All notable changes to this skill. The format follows Keep a Changelog and
 SemVer.
 
+## 1.3.0 — 2026-12-15
+
+### Added
+
+- `references/kody-and-assets.md`: Kody/Lottie animation player (`kui_kody_*`),
+  pack reader/validator (`kui_pack_*`), `kode.json` schema, pack layout,
+  install/update workflow, limits, runtime memory/performance, Kconfig/CMake
+  requirements and examples. Calls out verified v0.1.6 discrepancies (built-in
+  animation list and official pack file count vs the docs).
+- `references/recipes.md`: new recipes for BLE HID mouse/keyboard, MQTT
+  (task and AO layers), RFID T5577 write/emulation, infrared NEC/raw
+  capture/replay, speaker streaming and low-power rest/sleep/off (`kode_rest`,
+  `kode_sys_rest`, `kode_sys_power_sleep`; no task-layer `kode_power_sleep` in
+  v0.1.6).
+- Four complete module templates: `assets/app_camera/`, `assets/app_mesh/`,
+  `assets/app_robotics/` and `assets/app_fck/`, each with pinned kode-sdk
+  v0.1.6 + module dependency, module Kconfig, `appdata/app.json`, README and a
+  safe button-triggered demo (Camera JPEG, Mesh receive-only LoRa, Robotics
+  watchdog-fed motor, F*CK passive Wi-Fi/BLE survey).
+- Full docs drift baseline: `scripts/check-docs.sh` and
+  `scripts/docs-manifest.tsv` cover all 176 sitemap URLs (174 hashed Markdown
+  pages + 2 landing URLs without `.md`), with read-only checks and an explicit
+  `--update` refresh; `scripts/check-upstream.sh` now runs it.
+- Real-build CI automation: `scripts/ci-build.sh` builds every `assets/app_*`
+  template in isolated copies with ESP-IDF 6.1.1 for `esp32p4`;
+  `ci/github-actions-build.yml` is a ready-to-enable GitHub Actions workflow
+  (official Espressif CI action / `espressif/idf:v6.1.1`) and `ci/README.md`
+  explains local and CI usage.
+
+### Changed
+
+- `SKILL.md`, `references/index.md`, `README.md`, `README.es.md`,
+  `assets/README.md` and `scripts/package.sh` route and package 20 references
+  and eight templates; `ci/` is included in the package. The skill description
+  now covers Kody/Lottie and the expansion modules.
+- `references/module-recipes.md`, `emulator-and-modules.md`,
+  `lvgl-cookbook.md`, `ui-and-display.md` and `recipes.md` cross-link the new
+  templates and references; `versions.md` and `LAST_VERIFIED` record the full
+  docs baseline and refresh workflow.
+- The GitHub Actions workflow is staged under `ci/` rather than
+  `.github/workflows/` because the current `gh` token lacks the `workflow`
+  scope; `ci/README.md` has the exact enable steps.
+
+### Verified
+
+- `bash scripts/validate.sh` and `bash scripts/package.sh` pass; every script
+  passes `bash -n` and `shellcheck -S warning`; all JSON/YAML and Markdown
+  links/fences validate.
+- Live docs check: 174 Markdown pages fetched and matched the manifest; the 2
+  landing URLs without `.md` are reported unchanged.
+- Base templates were syntax-checked against kode-sdk v0.1.6 + LVGL 9.6;
+  module templates and all new APIs were checked against the published module
+  and kode-sdk headers. A full `idf.py build` was not run here because ESP-IDF
+  is not installed; `scripts/ci-build.sh` is prepared for that check and the
+  workflow activates after `gh auth refresh -h github.com -s workflow`.
+
 ## 1.2.9 — 2026-12-15
 
 ### Added

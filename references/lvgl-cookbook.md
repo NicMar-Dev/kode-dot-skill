@@ -4,7 +4,8 @@ Source: `/sdk/kscreen`, `/sdk/kui`, `/device/display`, kui and kscreen v0.1.6,
 LVGL 9.6.
 
 This is the "how to build a screen" companion to `references/ui-and-display.md`
-(the API). It assumes C and the AO model.
+(the API). It assumes C and the AO model. For Kody/Lottie animation players and
+Kody packs (`kui_pack`), read `references/kody-and-assets.md`.
 
 ## 1. Choose the stack first
 

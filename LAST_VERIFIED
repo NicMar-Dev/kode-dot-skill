@@ -7,5 +7,5 @@ kode-camera-sdk: v0.1.2
 kode-mesh-sdk: v0.1.1
 kode-robotics-sdk: v0.1.1
 esp-idf: v6.1.1
-docs: 2026-12-15 (50 skill pages unchanged since 2026-12-04; still v0.1.5 in its snippets)
+docs: 2026-12-15 (176 sitemap URLs; 174 .md pages hashed in scripts/docs-manifest.tsv; 2 landing URLs without .md; site snippets still v0.1.5)
 template: kode-app-template main (pins v0.1.5)

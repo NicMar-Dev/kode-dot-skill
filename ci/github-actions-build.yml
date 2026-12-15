@@ -1,0 +1,51 @@
+# Ready-to-enable GitHub Actions workflow template.
+#
+# Pushing files under .github/workflows/ requires a GitHub token with the
+# `workflow` scope. This template lives under ci/ so it can be committed with
+# ordinary `repo` scope. To enable it, copy it to
+# .github/workflows/kode-build.yml after refreshing auth (see ci/README.md).
+name: Kode Dot CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate skill
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PyYAML
+        run: python3 -m pip install pyyaml
+      - name: Run scripts/validate.sh
+        run: bash scripts/validate.sh
+
+  build:
+    name: Build app templates (ESP-IDF v6.1.1, esp32p4)
+    runs-on: ubuntu-latest
+    needs: validate
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Build all assets/app_* templates
+        uses: espressif/esp-idf-ci-action@v1.2.0
+        with:
+          esp_idf_version: v6.1.1
+          target: esp32p4
+          command: bash scripts/ci-build.sh --skip-validate

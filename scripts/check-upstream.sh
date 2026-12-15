@@ -57,6 +57,9 @@ printf 'sitemap URLs: '
 curl -fsSL https://docs.kode.diy/sitemap.xml 2>/dev/null | grep -c '<loc>' || echo "unavailable"
 printf 'agents.md bytes: '
 curl -fsSL https://docs.kode.diy/agents.md 2>/dev/null | wc -c || echo "unavailable"
+if ! bash "$ROOT/scripts/check-docs.sh"; then
+  printf '\nDocs baseline drift detected; review changed pages before packaging.\n'
+fi
 
 say "Catalog rule B1"
 curl -fsSL https://raw.githubusercontent.com/kodediy/kode-apps/develop/RULES.md 2>/dev/null \
@@ -69,5 +72,7 @@ Next:
   2. If kode-sdk changed, diff kode.h, kode_sys.h, kscreen.h, kui.h.
   3. Update references/versions.md, standard-api.md, CHANGELOG.md,
      VERSION, LAST_VERIFIED and the template pins.
-  4. Run scripts/package.sh.
+  4. If docs drift is reported, review those pages and only run
+     scripts/check-docs.sh --update after updating the skill.
+  5. Run scripts/package.sh.
 EOF

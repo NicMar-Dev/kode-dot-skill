@@ -1,0 +1,24 @@
+# app_fck - this app's own settings.
+#
+# Everything about the board (flash, PSRAM, cache, the console) arrives from
+# kbsp's sdkconfig.board, fetched by CMakeLists.txt. Do not copy it here.
+
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="managed_components/kodediy__kbsp/partitions.csv"
+
+# An app: any reset returns to kodeOS.
+CONFIG_KODEOS_BOOT_ROLE_APP=y
+
+# The USB-C console, to watch the app from a computer.
+CONFIG_KODEOS_CONSOLE=y
+
+# J3's 3.3 V, the module's supply, is switched by a pin of the Dot's C5, so
+# the radio link stays in the image. Wi-Fi of the Dot itself and the network
+# stack stay off: nothing here opens a socket, and a Wi-Fi scan holds the C5
+# link for tens of seconds. BLE is left as kode-sdk sets it.
+CONFIG_KODEOS_RADIO=y
+CONFIG_KODEOS_WIFI=n
+CONFIG_KODEOS_NET=n
+CONFIG_KODEOS_CHANNEL=n
+
+# The module's UARTs keep their bytes while flash is written.
+CONFIG_UART_ISR_IN_IRAM=y

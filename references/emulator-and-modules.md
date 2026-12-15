@@ -101,13 +101,17 @@ idf_component_register(SRCS "app_main.c" INCLUDE_DIRS "."
 ```
 
 Module apps need `CONFIG_KODEOS_RADIO=y` (the C5 switches J3's supply and the
-SD card), plus the module's own Kconfig lines from its README. Copy
-`CMakeLists.txt` and `sdkconfig.defaults` from the module SDK's example.
+SD card), plus the module's own Kconfig lines from its README. Copy a complete
+template from `assets/app_camera/`, `assets/app_mesh/`, `assets/app_robotics/`
+or `assets/app_fck/`, or copy `CMakeLists.txt` and `sdkconfig.defaults` from
+the module SDK's example.
 
 ### Minimal shape
 
 These snippets only show the common start/end shape. Full task-layer and AO
-recipes are in `references/module-recipes.md`.
+recipes are in `references/module-recipes.md`; complete templates are
+`assets/app_camera/`, `assets/app_mesh/`, `assets/app_robotics/` and
+`assets/app_fck/`.
 
 ```c
 #include "kode.h"

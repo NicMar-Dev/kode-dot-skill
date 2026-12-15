@@ -1,6 +1,6 @@
 ---
 name: kode-dot
-description: Build, modify, debug, flash and publish apps for the Kode Dot (KodeOS) pocket device. Covers ESP-IDF 6.1 apps on the ESP32-P4 with the kode SDK (kode.h, kode_screen, kscreen, kui/LVGL), C patterns and memory rules, the display and touch, buttons, IMU/compass, audio, haptics, microSD, Wi-Fi/BLE/MQTT, NFC/RFID, infrared, power and the J3 expansion header, plus KODE_APP_MANIFEST packaging and apps.kode.diy publishing. Includes a C dialect reference, an LVGL/kui cookbook, complete buildable templates and recipes for the Camera, Mesh, Robotics and F*CK modules. Use for any mention of Kode Dot, KodeOS, kode-sdk, docs.kode.diy, kode_init, kode_screen, kscreen, kui, KODE_APP_MANIFEST, or a Kode `.bin` app.
+description: Build, modify, debug, flash and publish apps for the Kode Dot (KodeOS) pocket device. Covers ESP-IDF 6.1 apps on the ESP32-P4 with the kode SDK (kode.h, kode_screen, kscreen, kui/LVGL), C patterns and memory rules, the display and touch, buttons, IMU/compass, audio, haptics, microSD, Wi-Fi/BLE/MQTT, NFC/RFID, infrared, power and the J3 expansion header, plus KODE_APP_MANIFEST packaging and apps.kode.diy publishing. Includes a C dialect reference, an LVGL/kui cookbook, Kody/Lottie pack documentation, complete templates and recipes for the Camera, Mesh, Robotics and F*CK modules. Use for any mention of Kode Dot, KodeOS, kode-sdk, docs.kode.diy, kode_init, kode_screen, kscreen, kui, KODE_APP_MANIFEST, or a Kode `.bin` app.
 metadata:
   short-description: Build and publish Kode Dot (KodeOS) apps
 ---
@@ -145,20 +145,21 @@ complete project, copy `assets/app_minimal_c/`; for a canvas game,
 | Write correct C or look up a call | `references/c-for-kode.md`, `references/standard-api.md` |
 | Draw a value, button or canvas | `references/ui-and-display.md`, `assets/app_canvas/` |
 | Build a list, sheet or animation | `references/lvgl-cookbook.md`, `assets/app_lvgl_ui/` |
+| Animate Kody or build/install a Kody pack | `references/kody-and-assets.md` |
 | Build an AO, worker or event flow | `references/active-objects.md`, `references/kode-sys.md` |
 | Wire a sensor, LED, file or power call | `references/standard-api.md`, `references/hardware.md` |
-| Add BLE, HTTP, NFC, audio or IMU | `references/recipes.md`, `references/standard-api.md` |
-| Save power or handle secrets | `references/power-and-security.md` |
+| Add BLE (incl. HID), HTTP, MQTT, NFC, RFID, IR, audio or IMU | `references/recipes.md`, `references/standard-api.md` |
+| Save power/rest or handle secrets | `references/recipes.md`, `references/power-and-security.md` |
 | Use the console, test or debug | `references/console.md`, `references/testing-and-tools.md`, `references/troubleshooting.md` |
-| Use Camera, Mesh, Robotics or F\*CK | `references/module-recipes.md`, `references/emulator-and-modules.md` |
+| Use Camera, Mesh, Robotics or F\*CK | `references/module-recipes.md`, `references/emulator-and-modules.md`, `assets/README.md` |
 | Use the emulator, check module SDK versions or publish | `references/emulator-and-modules.md`, `references/publishing.md` |
 | Write an Arduino sketch | `references/arduino.md` |
 
-Full map of all 19 references: `references/index.md`.
+Full map of all 20 references: `references/index.md`.
 
 ## Before done
 
-1. `idf.py build` clean; `check_ram.sh` passes.
+1. `idf.py build` clean (or `scripts/ci-build.sh` for all templates); `check_ram.sh` passes.
 2. `kode-emu review` verdict `ok`, or every screen run on the board.
 3. `test component=mem` after the heaviest path.
 4. Back + Left returns to KodeOS; BOT hold is not trapped.
@@ -172,9 +173,15 @@ Full map of all 19 references: `references/index.md`.
 | `assets/app_canvas/` | full-glass bouncing ball, partial repaint |
 | `assets/app_lvgl_ui/` | `kscreen` + LVGL + `kui`: pills, level, sheet |
 | `assets/app_imu/` | IMU readout with `kode_screen` |
+| `assets/app_camera/` | Camera OV5640: top-button JPEG to `/sdcard/photo.jpg` |
+| `assets/app_mesh/` | Mesh: receive-only 868 MHz SF9 LoRa, packet stats |
+| `assets/app_robotics/` | Robotics: watchdog-fed motor A 50 % for 2 s on button |
+| `assets/app_fck/` | F\*CK: passive Wi-Fi channel + BLE survey, no transmit |
 
 Each is a complete ESP-IDF project. Copy it, change `project(...)` and
-`KODE_APP_MANIFEST(...)`, then `idf.py build`. See `assets/README.md`.
+`KODE_APP_MANIFEST(...)`, then `idf.py build`. The module templates pin their
+module component in `main/idf_component.yml`; see each template and
+`assets/README.md`.
 
 ## Scripts
 
@@ -182,17 +189,20 @@ Each is a complete ESP-IDF project. Copy it, change `project(...)` and
 |---|---|
 | `scripts/macos-setup.sh` | installs ESP-IDF 6.1.1 + Rust + kode-emu and builds the template |
 | `scripts/macos-preflight.sh` | read-only check on the Mac |
-| `scripts/check-upstream.sh` | prints the latest SDK, template pin, docs and module tags |
+| `scripts/check-upstream.sh` | prints the latest SDK, template pin, module tags and runs the full docs check |
+| `scripts/check-docs.sh` | compares all 176 docs URLs with `scripts/docs-manifest.tsv` (`--update` refreshes) |
+| `scripts/ci-build.sh` | builds every `assets/app_*` template with ESP-IDF 6.1.1 for `esp32p4` |
 | `scripts/validate.sh` | checks links, JSON/YAML, fences and script syntax |
 | `scripts/package.sh` | rebuilds the ZIP, tar.gz, single Markdown and checksums |
+| `ci/github-actions-build.yml` | ready-to-enable GitHub Actions workflow; see `ci/README.md` |
 
 ## References
 
 The full map, one line per file, is `references/index.md`. The task table
 above names the file for each job; the most used are `project-setup.md`,
 `versions.md`, `standard-api.md`, `c-for-kode.md`, `ui-and-display.md`,
-`lvgl-cookbook.md`, `active-objects.md`, `kode-sys.md`, `module-recipes.md` and
-`troubleshooting.md`.
+`lvgl-cookbook.md`, `kody-and-assets.md`, `active-objects.md`, `kode-sys.md`,
+`module-recipes.md` and `troubleshooting.md`.
 
 ## Provenance and working with the person
 

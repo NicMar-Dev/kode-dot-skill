@@ -24,6 +24,7 @@ cp -R \
   "$ROOT/references" \
   "$ROOT/assets" \
   "$ROOT/scripts" \
+  "$ROOT/ci" \
   "$STAGE/"
 
 # Never ship generated build output, caches or logs.
@@ -38,24 +39,26 @@ tar czf "kode-dot-$VERSION.tar.gz" kode-dot
 {
   printf '# Kode Dot — skill %s (single Markdown)\n\n' "$VERSION"
   printf 'Last verified: %s\n\n' "$(grep '^date:' "$ROOT/LAST_VERIFIED" | cut -d' ' -f2)"
-  printf 'The complete projects and scripts are in the ZIP, under `kode-dot/assets/` and `kode-dot/scripts/`.\n\n'
+  printf 'The complete projects, scripts and CI template are in the ZIP, under `kode-dot/assets/`, `kode-dot/scripts/` and `kode-dot/ci/`.\n\n'
   printf '## Index\n\n'
   for f in SKILL.md references/index.md references/project-setup.md references/versions.md \
            references/standard-api.md references/c-for-kode.md references/ui-and-display.md \
-           references/lvgl-cookbook.md references/active-objects.md references/kode-sys.md references/hardware.md \
+           references/lvgl-cookbook.md references/kody-and-assets.md references/active-objects.md references/kode-sys.md references/hardware.md \
            references/emulator-and-modules.md references/module-recipes.md references/recipes.md \
            references/power-and-security.md references/console.md \
            references/testing-and-tools.md references/publishing.md \
-           references/troubleshooting.md references/arduino.md assets/README.md; do
+           references/troubleshooting.md references/arduino.md assets/README.md \
+           ci/README.md; do
     printf -- '- %s\n' "$f"
   done
   for f in SKILL.md references/index.md references/project-setup.md references/versions.md \
            references/standard-api.md references/c-for-kode.md references/ui-and-display.md \
-           references/lvgl-cookbook.md references/active-objects.md references/kode-sys.md references/hardware.md \
+           references/lvgl-cookbook.md references/kody-and-assets.md references/active-objects.md references/kode-sys.md references/hardware.md \
            references/emulator-and-modules.md references/module-recipes.md references/recipes.md \
            references/power-and-security.md references/console.md \
            references/testing-and-tools.md references/publishing.md \
-           references/troubleshooting.md references/arduino.md assets/README.md; do
+           references/troubleshooting.md references/arduino.md assets/README.md \
+           ci/README.md; do
     printf '\n\n---\n\n# Archivo: %s\n\n' "$f"
     cat "$ROOT/$f"
   done

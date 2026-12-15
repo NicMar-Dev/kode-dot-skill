@@ -5,6 +5,10 @@ Source: the module SDK repositories at their published tags —
 **kode-robotics-sdk v0.1.1**, **kode-fck-sdk v0.2.3** — their public headers,
 READMEs and examples. Reviewed 2026-12-15. For install choices, version table,
 emulator notes and catalog rule B1, read `references/emulator-and-modules.md`.
+Complete projects to copy are `assets/app_camera/`, `assets/app_mesh/`,
+`assets/app_robotics/` and `assets/app_fck/`; they use the task layer and
+keep all actions behind an explicit button press (receive/passive or
+watchdog-guarded demos). The recipes below cover both task and AO layers.
 
 ## Shared setup
 

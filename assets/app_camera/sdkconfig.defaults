@@ -1,0 +1,32 @@
+# app_camera - this app's own settings.
+#
+# Everything about the board (flash, PSRAM, cache, the console) arrives from
+# kbsp's sdkconfig.board, fetched by CMakeLists.txt. Do not copy it here.
+
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="managed_components/kodediy__kbsp/partitions.csv"
+
+# An app: any reset returns to kodeOS.
+CONFIG_KODEOS_BOOT_ROLE_APP=y
+
+# The USB-C console, to watch the app from a computer.
+CONFIG_KODEOS_CONSOLE=y
+
+# J3's 3.3 V, which supplies the camera module and the microSD card, is
+# switched by a pin of the Dot's C5, so the radio link stays in the image.
+# Wi-Fi and the network stack stay off: a Wi-Fi scan holds the C5 link for
+# tens of seconds. BLE is left as kode-sdk sets it.
+CONFIG_KODEOS_RADIO=y
+CONFIG_KODEOS_WIFI=n
+CONFIG_KODEOS_NET=n
+CONFIG_KODEOS_CHANNEL=n
+
+# The OV5640 format tables the Camera SDK starts from (README.md, "Use it in
+# your project"). Every app using the Camera SDK carries these five lines.
+CONFIG_CAMERA_OV5640=y
+CONFIG_CAMERA_OV5640_AUTO_DETECT_DVP_INTERFACE_SENSOR=y
+CONFIG_CAMERA_OV5640_DVP_RGB565_800X600_10FPS=y
+CONFIG_CAMERA_OV5640_DVP_RGB565_BE_800X600_10FPS=y
+CONFIG_CAMERA_OV5640_DVP_DEFAULT_FMT_RGB565_BE_800X600_10FPS=y
+
+# The main task formats status lines for the console.
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192

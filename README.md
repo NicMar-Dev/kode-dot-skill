@@ -3,7 +3,8 @@
 An agent skill for building apps on the **Kode Dot**, the pocket ESP32-P4
 handheld running **KodeOS**. It covers C apps with the kode SDK, the simple
 screen (`kode_screen`), LVGL 9.6 with `kscreen`/`kui`, the sensors, audio,
-NFC/RFID/IR, Wi-Fi/BLE/HTTP/MQTT, the J3 expansion header, testing and
+NFC/RFID/IR, Wi-Fi/BLE/HTTP/MQTT, the J3 expansion header, the Camera, Mesh,
+Robotics and F\*CK modules, Kody/Lottie animation packs, testing and
 publishing.
 
 [Leer en español](README.es.md)
@@ -40,9 +41,10 @@ Kode `.bin` app.
 | Path | What it is |
 |---|---|
 | `SKILL.md` | the router: board, shapes, quickstart, hard rules, task table |
-| `references/` | 19 focused references (API, C, UI, AO, `kode_sys`, hardware, testing, console, module recipes, publishing, versions…) |
-| `assets/` | four complete, buildable ESP-IDF projects |
-| `scripts/` | macOS setup/preflight, upstream check, packaging |
+| `references/` | 20 focused references (API, C, UI, AO, `kode_sys`, Kody/Lottie packs, hardware, testing, console, module recipes, publishing, versions…) |
+| `assets/` | eight complete ESP-IDF projects: four base templates and four module templates |
+| `scripts/` | macOS setup/preflight, upstream and full-docs checks, CI build, packaging |
+| `ci/` | prepared GitHub Actions workflow and activation notes (`ci/README.md`) |
 | `VERSION`, `CHANGELOG.md`, `LAST_VERIFIED` | release metadata |
 | `scripts/validate.sh` | local validation (metadata, links, JSON/YAML, scripts) |
 
@@ -54,10 +56,17 @@ Kode `.bin` app.
 | `assets/app_canvas/` | full-glass bouncing ball, partial repaint |
 | `assets/app_lvgl_ui/` | `kscreen` + LVGL + `kui`: pills, level, sheet |
 | `assets/app_imu/` | IMU readout with `NAN` handling |
+| `assets/app_camera/` | Camera OV5640: top-button JPEG to `/sdcard/photo.jpg` |
+| `assets/app_mesh/` | Mesh: receive-only 868 MHz SF9 LoRa, packet stats |
+| `assets/app_robotics/` | Robotics: watchdog-fed motor A 50 % for 2 s on button |
+| `assets/app_fck/` | F\*CK: passive Wi-Fi channel + BLE survey, no transmit |
 
 Each is an ESP-IDF project with `CMakeLists.txt`, `sdkconfig.defaults`,
 `main/` and `appdata/`. Copy it, change `project(...)` and
-`KODE_APP_MANIFEST(...)`, then `idf.py build`.
+`KODE_APP_MANIFEST(...)`, then `idf.py build`. The four module templates add
+one task-layer module component at its published tag and require
+`CONFIG_KODEOS_RADIO=y` (Mesh and F\*CK also set `CONFIG_UART_ISR_IN_IRAM=y`);
+see `assets/README.md` and each template's README for wiring and safety.
 
 ## Version note
 
@@ -71,13 +80,22 @@ audio limits — are in [`references/versions.md`](references/versions.md).
 
 ```bash
 bash scripts/validate.sh                # metadata, links, JSON/YAML, scripts
-bash scripts/check-upstream.sh          # latest releases, template pin, docs
+bash scripts/check-upstream.sh          # releases, template pin, module tags, docs
+bash scripts/check-docs.sh              # all 176 docs URLs vs scripts/docs-manifest.tsv
+bash scripts/ci-build.sh                # real ESP-IDF 6.1.1 build of every assets/app_* template
 bash scripts/package.sh                 # ZIP + tar.gz + single Markdown
 ```
 
-The four templates were checked with `gcc -fsyntax-only -Wall -Wextra -Werror`
-against the real v0.1.6 headers and LVGL 9.6. A full `idf.py build` needs
-ESP-IDF 6.1 and is done on the Mac; see `references/project-setup.md`.
+The four base templates were checked with
+`gcc -fsyntax-only -Wall -Wextra -Werror` against the real v0.1.6 headers and
+LVGL 9.6. The four module templates were checked against the published
+kode-sdk v0.1.6 and module SDK headers (Camera v0.1.2, Mesh v0.1.1, Robotics
+v0.1.1, F\*CK v0.2.3). A full `idf.py build` needs ESP-IDF 6.1.1 and has not
+been run in this environment because ESP-IDF is not installed;
+`scripts/ci-build.sh` runs that build for all templates, and
+`ci/github-actions-build.yml` is ready to enable after
+`gh auth refresh -h github.com -s workflow` (see `ci/README.md`).
+`scripts/check-docs.sh --update` refreshes the 176-URL docs baseline.
 
 ## Licence
 

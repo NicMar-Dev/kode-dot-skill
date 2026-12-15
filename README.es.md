@@ -3,7 +3,8 @@
 Skill para crear apps en la **Kode Dot**, la consola portátil ESP32-P4 que
 ejecuta **KodeOS**. Cubre C con el SDK de Kode, la pantalla simple
 (`kode_screen`), LVGL 9.6 con `kscreen`/`kui`, sensores, audio, NFC/RFID/IR,
-Wi-Fi/BLE/HTTP/MQTT, la cabecera J3, pruebas y publicación.
+Wi-Fi/BLE/HTTP/MQTT, la cabecera J3, los módulos Camera, Mesh, Robotics y
+F\*CK, packs de animación Kody/Lottie, pruebas y publicación.
 
 [Read in English](README.md)
 
@@ -40,9 +41,10 @@ Recarga las skills. Se activa con Kode Dot, KodeOS, kode-sdk, `kode_init`,
 | Ruta | Qué es |
 |---|---|
 | `SKILL.md` | el router: placa, formas de app, inicio rápido, reglas duras, tabla de tareas |
-| `references/` | 19 referencias (API, C, UI, AO, `kode_sys`, hardware, pruebas, consola, recetas de módulos, publicación, versiones…) |
-| `assets/` | cuatro proyectos ESP-IDF completos y compilables |
-| `scripts/` | setup/preflight de macOS, comprobación de upstream, empaquetado |
+| `references/` | 20 referencias (API, C, UI, AO, `kode_sys`, packs Kody/Lottie, hardware, pruebas, consola, recetas de módulos, publicación, versiones…) |
+| `assets/` | ocho proyectos ESP-IDF completos: cuatro base y cuatro de módulos |
+| `scripts/` | setup/preflight de macOS, comprobación de upstream y docs, build CI, empaquetado |
+| `ci/` | workflow de GitHub Actions preparado y notas de activación (`ci/README.md`) |
 | `VERSION`, `CHANGELOG.md`, `LAST_VERIFIED` | versión y fecha |
 
 ### Plantillas
@@ -53,10 +55,18 @@ Recarga las skills. Se activa con Kode Dot, KodeOS, kode-sdk, `kode_init`,
 | `assets/app_canvas/` | pelota en el canvas completo, repintado parcial |
 | `assets/app_lvgl_ui/` | `kscreen` + LVGL + `kui`: pills, nivel, sheet |
 | `assets/app_imu/` | lectura del IMU con comprobación de `NAN` |
+| `assets/app_camera/` | Camera OV5640: botón superior guarda un JPEG en `/sdcard/photo.jpg` |
+| `assets/app_mesh/` | Mesh: LoRa 868 MHz SF9 solo recepción, estadísticas de paquetes |
+| `assets/app_robotics/` | Robotics: motor A al 50 % durante 2 s con watchdog |
+| `assets/app_fck/` | F\*CK: encuesta pasiva de canales Wi-Fi y BLE, sin transmitir |
 
 Cada una es un proyecto ESP-IDF con `CMakeLists.txt`, `sdkconfig.defaults`,
 `main/` y `appdata/`. Cópiala, cambia `project(...)` y
-`KODE_APP_MANIFEST(...)`, y ejecuta `idf.py build`.
+`KODE_APP_MANIFEST(...)`, y ejecuta `idf.py build`. Las cuatro plantillas de
+módulo añaden un componente de capa de tarea en su tag publicado y necesitan
+`CONFIG_KODEOS_RADIO=y` (Mesh y F\*CK también
+`CONFIG_UART_ISR_IN_IRAM=y`); ver `assets/README.md` y el README de cada
+plantilla para cableado y seguridad.
 
 ## Nota de versión
 
@@ -70,14 +80,22 @@ están en [`references/versions.md`](references/versions.md).
 
 ```bash
 bash scripts/validate.sh                # metadatos, enlaces, JSON/YAML, scripts
-bash scripts/check-upstream.sh          # últimas releases, pin de la plantilla, docs
+bash scripts/check-upstream.sh          # releases, pin de plantilla, módulos, docs
+bash scripts/check-docs.sh              # 176 URLs de docs contra scripts/docs-manifest.tsv
+bash scripts/ci-build.sh                # build real con ESP-IDF 6.1.1 de cada assets/app_*
 bash scripts/package.sh                 # ZIP + tar.gz + Markdown único
 ```
 
-Las cuatro plantillas se comprobaron con
+Las cuatro plantillas base se comprobaron con
 `gcc -fsyntax-only -Wall -Wextra -Werror` contra los headers reales de v0.1.6 y
-LVGL 9.6. Un `idf.py build` completo necesita ESP-IDF 6.1 y se hace en el Mac;
-ver `references/project-setup.md`.
+LVGL 9.6. Las cuatro de módulos se comprobaron contra los headers publicados de
+kode-sdk v0.1.6 y de los SDK de módulo (Camera v0.1.2, Mesh v0.1.1, Robotics
+v0.1.1, F\*CK v0.2.3). Un `idf.py build` completo necesita ESP-IDF 6.1.1 y no
+se ha ejecutado en este entorno porque ESP-IDF no está instalado;
+`scripts/ci-build.sh` lo ejecuta para todas las plantillas, y
+`ci/github-actions-build.yml` queda listo para activar tras
+`gh auth refresh -h github.com -s workflow` (ver `ci/README.md`).
+`scripts/check-docs.sh --update` refresca la base de las 176 URLs de docs.
 
 ## Licencia
 

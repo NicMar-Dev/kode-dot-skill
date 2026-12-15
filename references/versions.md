@@ -10,7 +10,7 @@ Last verified: **2026-12-15**.
 | kode-emu | **v0.4.0** (main ahead: esp-emu 1.4.0, unreleased) |
 | ESP-IDF | **v6.1.1** (v6.1 or later) |
 | C5 firmware | **kode_c5 v0.1.4** (works with 0.1.4 or later) |
-| Docs site | 2026-12-15 (50 skill pages unchanged since 2026-12-04; 176 URLs), still shows **v0.1.5** |
+| Docs site | 2026-12-15 (full baseline: 176 sitemap URLs, 174 Markdown pages hashed in `scripts/docs-manifest.tsv`; 2 landing URLs have no `.md`), still shows **v0.1.5** |
 | Catalog rules | `kode-apps/develop`, B1: newest release **or the one before** |
 
 ## Upstream `main` / `develop` ahead of the release
@@ -110,12 +110,16 @@ The module SDKs work with kode v0.1.6; the app pins kode itself.
 2. `git ls-remote --tags` for KodeOS, kode-emu and the module SDKs.
 3. Check the template pin:
    `curl -s https://raw.githubusercontent.com/kodediy/kode-app-template/main/main/idf_component.yml`.
-4. Check docs pages: `https://docs.kode.diy/sitemap.xml`, then fetch the
-   changed `.md` pages and `diff` them against the last local copies.
+4. Check docs pages: `scripts/check-docs.sh` compares all 176 sitemap URLs
+   against `scripts/docs-manifest.tsv` (about a minute because of the site's
+   rate limit); fetch and review the changed `.md` pages, update the skill,
+   then run `scripts/check-docs.sh --update`.
 5. Diff the public headers between the old and new tags:
    `kode.h`, `kode_sys.h`, `kscreen.h`, `kui.h`, `kdefs.h`, `kapp_desc.h`.
 6. Update `standard-api.md` (limits, signatures, new calls), `versions.md`,
    `CHANGELOG.md`, `LAST_VERIFIED`, and the template pins.
-7. Re-run `scripts/check-upstream.sh` and `scripts/package.sh`.
+7. Re-run `scripts/validate.sh`, `scripts/package.sh` and
+   `scripts/check-upstream.sh`.
 
-`scripts/check-upstream.sh` automates steps 1–4 and prints a checklist.
+`scripts/check-upstream.sh` automates steps 1–4 (including the full docs
+check) and prints a checklist.
