@@ -13,7 +13,7 @@ Wi-Fi/BLE/HTTP/MQTT, la cabecera J3, pruebas y publicación.
 > Verifica un pin, un límite o una llamada contra el tag del SDK antes de
 > confiar en ella. Ver [NOTICE.md](NOTICE.md).
 
-**Última verificación: 2026-12-14 · kode-sdk v0.1.6 · KodeOS v0.1.6.**
+**Última verificación: 2026-12-15 · kode-sdk v0.1.6 · KodeOS v0.1.6.**
 
 ## Instalar
 

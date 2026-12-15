@@ -317,6 +317,10 @@ typedef struct { uint32_t count; bool more; kode_file_entry_t entries[24]; } kod
 A file call waits up to 5 s for another task's file call. `sd/` calls can fail
 while the radio switches on/off; retry. Insert the card before opening the app.
 
+**v0.1.6 has only `sd/` and `flash/`.** The unreleased `develop` (15 Dec) adds
+`data/` for files installed with the app and a files block in `.kfw`; a
+v0.1.6 board refuses that package. Do not use `data/` with a v0.1.6 pin.
+
 ## Motion: IMU and compass
 
 ```c

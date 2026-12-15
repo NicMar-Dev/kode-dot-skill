@@ -3,6 +3,20 @@
 All notable changes to this skill. The format follows Keep a Changelog and
 SemVer.
 
+## 1.2.8 — 2026-12-15
+
+### Changed
+
+- Noted unreleased upstream work: **kode-sdk `develop` (15 Dec) adds an app
+  `data/` folder** packed into `.kfw` and read as `data/<name>`. kodeOS
+  v0.1.6 refuses such a package, so the skill says not to use `data/` with a
+  v0.1.6 pin.
+- `standard-api.md` now states v0.1.6 supports only `sd/` and `flash/`.
+- `testing-and-tools.md` adds `kmirror.py` for a live board mirror.
+- Dates refreshed to 2026-12-15. Docs (50 pages, 176 sitemap URLs) and
+  published releases are unchanged: kode-sdk/KodeOS v0.1.6, kode-emu v0.4.0,
+  Camera v0.1.2, Mesh v0.1.1, Robotics v0.1.1, F*CK v0.2.3.
+
 ## 1.2.7 — 2026-12-14
 
 ### Fixed

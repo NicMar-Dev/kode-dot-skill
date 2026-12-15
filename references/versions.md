@@ -1,6 +1,6 @@
 # Versions and compatibility
 
-Last verified: **2026-12-14**.
+Last verified: **2026-12-15**.
 
 | Thing | Version |
 |---|---|
@@ -10,8 +10,20 @@ Last verified: **2026-12-14**.
 | kode-emu | **v0.4.0** (main ahead: esp-emu 1.4.0, unreleased) |
 | ESP-IDF | **v6.1.1** (v6.1 or later) |
 | C5 firmware | **kode_c5 v0.1.4** (works with 0.1.4 or later) |
-| Docs site | 2026-12-14 (50 skill pages unchanged since 2026-12-04; 176 URLs), still shows **v0.1.5** |
+| Docs site | 2026-12-15 (50 skill pages unchanged since 2026-12-04; 176 URLs), still shows **v0.1.5** |
 | Catalog rules | `kode-apps/develop`, B1: newest release **or the one before** |
+
+## Upstream `main` / `develop` ahead of the release
+
+These are merged but **not in a release**; do not build an app on them unless
+you are testing the unreleased SDK.
+
+- **kode-sdk `develop` (15 Dec): app data folder.** A project's `data/` folder
+  is packed into the `.kfw` package, installed under the app, and read as
+  `data/<name>` by `kode_file_*`. kodeOS v0.1.6 refuses such a package
+  (`why=corrupt`); wait for the next release.
+- **kode-emu `main` (6 Dec):** esp-emu 1.4.0 and J3/microSD hot-plug; no
+  release since v0.4.0.
 
 ## How to know which SDK a project uses
 

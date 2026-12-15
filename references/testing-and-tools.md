@@ -17,6 +17,8 @@ kode-emu review build/<app>.bin --kodeos <KodeOS> --out review/
 - The terminal is the Dot's console: type `help`.
 - Wi-Fi is the open network `kode-emu`; behind it is the computer's connection.
 - `run --exit-on-crash` exits non-zero if the firmware crashes.
+- `kmirror.py -p PORT --open` shows a real board's glass live in a browser
+  tab (click is a tap); `-p` or `--ble` picks the link.
 - `review` is headless: fresh kodeOS, install, scenario, verdict.
 
 ### A review scenario
