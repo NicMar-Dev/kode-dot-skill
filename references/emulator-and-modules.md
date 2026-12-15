@@ -2,7 +2,7 @@
 
 Source: <https://github.com/kodediy/kode-emu>, the module SDK repositories, and
 <https://github.com/kodediy/kode-apps/blob/develop/RULES.md>. Reviewed
-2026-12-14.
+2026-12-15.
 
 ## kode-emu — run the Dot without the board
 
@@ -105,6 +105,9 @@ SD card), plus the module's own Kconfig lines from its README. Copy
 `CMakeLists.txt` and `sdkconfig.defaults` from the module SDK's example.
 
 ### Minimal shape
+
+These snippets only show the common start/end shape. Full task-layer and AO
+recipes are in `references/module-recipes.md`.
 
 ```c
 #include "kode.h"

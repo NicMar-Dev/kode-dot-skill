@@ -40,7 +40,7 @@ Recarga las skills. Se activa con Kode Dot, KodeOS, kode-sdk, `kode_init`,
 | Ruta | Qué es |
 |---|---|
 | `SKILL.md` | el router: placa, formas de app, inicio rápido, reglas duras, tabla de tareas |
-| `references/` | 17 referencias (API, C, UI, AO, hardware, pruebas, consola, recetas, publicación, versiones…) |
+| `references/` | 19 referencias (API, C, UI, AO, `kode_sys`, hardware, pruebas, consola, recetas de módulos, publicación, versiones…) |
 | `assets/` | cuatro proyectos ESP-IDF completos y compilables |
 | `scripts/` | setup/preflight de macOS, comprobación de upstream, empaquetado |
 | `VERSION`, `CHANGELOG.md`, `LAST_VERIFIED` | versión y fecha |

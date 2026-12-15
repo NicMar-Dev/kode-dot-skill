@@ -3,6 +3,37 @@
 All notable changes to this skill. The format follows Keep a Changelog and
 SemVer.
 
+## 1.2.9 — 2026-12-15
+
+### Added
+
+- `references/kode-sys.md`: complete map of every public `kode_sys` call in
+  kode-sdk v0.1.6 — 47 requests, 43 commands and 48 immediate calls — with
+  each request's answer signal, `kode_sys_*_answer_t` type and fields, plus
+  door/queue/lent-buffer rules and published events.
+- `references/module-recipes.md`: task-layer and AO recipes for the four
+  module SDKs: Camera (photos, video, autofocus, touch focus), Mesh (LoRa
+  receive/send, GNSS, AO requests), Robotics (motors, stepper, servo,
+  outputs, watchdog, faults), and F*CK (passive/active Wi-Fi and BLE, nRF
+  2.4 GHz, GNSS, sub-GHz listen/capture/decode and transmit cautions).
+
+### Changed
+
+- `SKILL.md`, `references/index.md`, `README.md`, `README.es.md` and
+  `scripts/package.sh` route and package 19 references; the skill
+  description now mentions the expansion modules.
+- `references/active-objects.md` and `references/emulator-and-modules.md`
+  point to the two new references; module review date is 2026-12-15.
+
+### Verified
+
+- All 47 request rows, answer signals and answer types were checked against
+  `kode_sys.h`/`kqp_signals.h` at kode-sdk v0.1.6; module recipes were built
+  from the published module SDK headers and examples.
+- `scripts/validate.sh` and `scripts/package.sh` pass. No new upstream
+  release or docs change since the 2026-12-15 audit: kode-sdk/KodeOS v0.1.6,
+  kode-emu v0.4.0, Camera v0.1.2, Mesh v0.1.1, Robotics v0.1.1, F*CK v0.2.3.
+
 ## 1.2.8 — 2026-12-15
 
 ### Changed

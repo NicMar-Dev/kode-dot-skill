@@ -13,11 +13,12 @@ not read them all for one task.
 | Draw a value, a button or a whole canvas | `ui-and-display.md`, `assets/app_canvas/` |
 | Build a list, a sheet, a settings screen or an animation | `lvgl-cookbook.md`, `assets/app_lvgl_ui/` |
 | React to events, run work off the AO step | `active-objects.md` |
+| Look up a `kode_sys` request, answer signal or answer struct | `kode-sys.md`, `active-objects.md` |
 | Read the IMU, compass, buttons, LED, files or power | `standard-api.md`, `hardware.md` |
 | Use Wi-Fi, BLE, HTTP, MQTT or the app's BLE service | `standard-api.md`, `recipes.md`, `power-and-security.md` |
 | Use NFC, RFID or infrared | `standard-api.md`, `recipes.md` |
 | Play or record audio | `standard-api.md`, `recipes.md` |
-| Use a Camera, Mesh, Robotics or F\*CK module | `emulator-and-modules.md` |
+| Use a Camera, Mesh, Robotics or F\*CK module | `module-recipes.md`, `emulator-and-modules.md` |
 | Run without a board | `emulator-and-modules.md` |
 | Debug a build, a boot loop, a black screen or a refused call | `troubleshooting.md`, `testing-and-tools.md` |
 | Use the kodeOS console or `kcli.py` | `console.md` |
@@ -36,9 +37,11 @@ not read them all for one task.
 | `c-for-kode.md` | C dialect, memory, strings, errors, FreeRTOS, style, debugging |
 | `ui-and-display.md` | `kode_screen`, canvases, `kscreen`, `kui`, tokens, fonts, glass |
 | `lvgl-cookbook.md` | LVGL 9.6 layout, widgets, sheets, events, performance, recipes |
-| `active-objects.md` | QP/C, `kode_sys`, workers, queues, signals, console registration |
+| `active-objects.md` | QP/C, workers, queues, signals, console registration |
+| `kode-sys.md` | Complete `kode_sys` map: 47 requests, 43 commands, 48 immediates, answer signals and structs |
 | `hardware.md` | Pins, buses, I2C addresses, power, modules, electrical limits |
-| `emulator-and-modules.md` | `kode-emu` and the Camera/Mesh/Robotics/F\*CK SDKs |
+| `emulator-and-modules.md` | `kode-emu`, module SDK versions/install and catalog B1 |
+| `module-recipes.md` | Task and AO recipes for Camera, Mesh, Robotics and F\*CK |
 | `recipes.md` | BLE, HTTP headers, NFC messages, audio, IMU |
 | `power-and-security.md` | Battery budget, TLS, BLE pairing, secrets, NVS |
 | `console.md` | kodeOS console verbs, `kcli.py`, BLE console |

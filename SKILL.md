@@ -1,6 +1,6 @@
 ---
 name: kode-dot
-description: Build, modify, debug, flash and publish apps for the Kode Dot (KodeOS) pocket device. Covers ESP-IDF 6.1 apps on the ESP32-P4 with the kode SDK (kode.h, kode_screen, kscreen, kui/LVGL), C patterns and memory rules, the display and touch, buttons, IMU/compass, audio, haptics, microSD, Wi-Fi/BLE/MQTT, NFC/RFID, infrared, power and the J3 expansion header, plus KODE_APP_MANIFEST packaging and apps.kode.diy publishing. Includes a C dialect reference, an LVGL/kui cookbook and complete buildable templates. Use for any mention of Kode Dot, KodeOS, kode-sdk, docs.kode.diy, kode_init, kode_screen, kscreen, kui, KODE_APP_MANIFEST, or a Kode `.bin` app.
+description: Build, modify, debug, flash and publish apps for the Kode Dot (KodeOS) pocket device. Covers ESP-IDF 6.1 apps on the ESP32-P4 with the kode SDK (kode.h, kode_screen, kscreen, kui/LVGL), C patterns and memory rules, the display and touch, buttons, IMU/compass, audio, haptics, microSD, Wi-Fi/BLE/MQTT, NFC/RFID, infrared, power and the J3 expansion header, plus KODE_APP_MANIFEST packaging and apps.kode.diy publishing. Includes a C dialect reference, an LVGL/kui cookbook, complete buildable templates and recipes for the Camera, Mesh, Robotics and F*CK modules. Use for any mention of Kode Dot, KodeOS, kode-sdk, docs.kode.diy, kode_init, kode_screen, kscreen, kui, KODE_APP_MANIFEST, or a Kode `.bin` app.
 metadata:
   short-description: Build and publish Kode Dot (KodeOS) apps
 ---
@@ -145,15 +145,16 @@ complete project, copy `assets/app_minimal_c/`; for a canvas game,
 | Write correct C or look up a call | `references/c-for-kode.md`, `references/standard-api.md` |
 | Draw a value, button or canvas | `references/ui-and-display.md`, `assets/app_canvas/` |
 | Build a list, sheet or animation | `references/lvgl-cookbook.md`, `assets/app_lvgl_ui/` |
-| Build an AO, worker or event flow | `references/active-objects.md` |
+| Build an AO, worker or event flow | `references/active-objects.md`, `references/kode-sys.md` |
 | Wire a sensor, LED, file or power call | `references/standard-api.md`, `references/hardware.md` |
 | Add BLE, HTTP, NFC, audio or IMU | `references/recipes.md`, `references/standard-api.md` |
 | Save power or handle secrets | `references/power-and-security.md` |
 | Use the console, test or debug | `references/console.md`, `references/testing-and-tools.md`, `references/troubleshooting.md` |
-| Use a module, the emulator or publish | `references/emulator-and-modules.md`, `references/publishing.md` |
+| Use Camera, Mesh, Robotics or F\*CK | `references/module-recipes.md`, `references/emulator-and-modules.md` |
+| Use the emulator, check module SDK versions or publish | `references/emulator-and-modules.md`, `references/publishing.md` |
 | Write an Arduino sketch | `references/arduino.md` |
 
-Full map of all 17 references: `references/index.md`.
+Full map of all 19 references: `references/index.md`.
 
 ## Before done
 
@@ -190,7 +191,8 @@ Each is a complete ESP-IDF project. Copy it, change `project(...)` and
 The full map, one line per file, is `references/index.md`. The task table
 above names the file for each job; the most used are `project-setup.md`,
 `versions.md`, `standard-api.md`, `c-for-kode.md`, `ui-and-display.md`,
-`lvgl-cookbook.md`, `active-objects.md` and `troubleshooting.md`.
+`lvgl-cookbook.md`, `active-objects.md`, `kode-sys.md`, `module-recipes.md` and
+`troubleshooting.md`.
 
 ## Provenance and working with the person
 

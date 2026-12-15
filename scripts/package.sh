@@ -42,8 +42,8 @@ tar czf "kode-dot-$VERSION.tar.gz" kode-dot
   printf '## Index\n\n'
   for f in SKILL.md references/index.md references/project-setup.md references/versions.md \
            references/standard-api.md references/c-for-kode.md references/ui-and-display.md \
-           references/lvgl-cookbook.md references/active-objects.md references/hardware.md \
-           references/emulator-and-modules.md references/recipes.md \
+           references/lvgl-cookbook.md references/active-objects.md references/kode-sys.md references/hardware.md \
+           references/emulator-and-modules.md references/module-recipes.md references/recipes.md \
            references/power-and-security.md references/console.md \
            references/testing-and-tools.md references/publishing.md \
            references/troubleshooting.md references/arduino.md assets/README.md; do
@@ -51,8 +51,8 @@ tar czf "kode-dot-$VERSION.tar.gz" kode-dot
   done
   for f in SKILL.md references/index.md references/project-setup.md references/versions.md \
            references/standard-api.md references/c-for-kode.md references/ui-and-display.md \
-           references/lvgl-cookbook.md references/active-objects.md references/hardware.md \
-           references/emulator-and-modules.md references/recipes.md \
+           references/lvgl-cookbook.md references/active-objects.md references/kode-sys.md references/hardware.md \
+           references/emulator-and-modules.md references/module-recipes.md references/recipes.md \
            references/power-and-security.md references/console.md \
            references/testing-and-tools.md references/publishing.md \
            references/troubleshooting.md references/arduino.md assets/README.md; do

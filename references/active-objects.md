@@ -4,8 +4,9 @@ Source: <https://docs.kode.diy/sdk/overview>, `/sdk/kqp`, `/sdk/kode`,
 `/internals/apps-and-examples`, `/sdk/events`, `/sdk/design-rules`.
 
 For the C types, memory rules, error shapes and style, read
-`references/c-for-kode.md`. For a complete AO with a UI, read
-`assets/app_lvgl_ui/`.
+`references/c-for-kode.md`. For every `kode_sys` request → answer signal →
+answer struct, read `references/kode-sys.md`. For a complete AO with a UI,
+read `assets/app_lvgl_ui/`.
 
 ## Why an Active Object
 
@@ -116,7 +117,8 @@ kode_status_t kode_sys_http_get(QActive *me, const char *url, void *buf, uint32_
 
 Answer signals are also published for the console and kodeOS's screens, so an
 AO must **not subscribe** to an answer signal it did not ask for; it would
-receive other askers' answers.
+receive other askers' answers. The complete request/signal/answer-struct map
+is in `references/kode-sys.md`.
 
 ## New in v0.1.6
 

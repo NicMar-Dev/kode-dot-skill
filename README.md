@@ -40,7 +40,7 @@ Kode `.bin` app.
 | Path | What it is |
 |---|---|
 | `SKILL.md` | the router: board, shapes, quickstart, hard rules, task table |
-| `references/` | 17 focused references (API, C, UI, AO, hardware, testing, console, recipes, publishing, versions…) |
+| `references/` | 19 focused references (API, C, UI, AO, `kode_sys`, hardware, testing, console, module recipes, publishing, versions…) |
 | `assets/` | four complete, buildable ESP-IDF projects |
 | `scripts/` | macOS setup/preflight, upstream check, packaging |
 | `VERSION`, `CHANGELOG.md`, `LAST_VERIFIED` | release metadata |
