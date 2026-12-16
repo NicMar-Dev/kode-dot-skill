@@ -194,6 +194,11 @@ screen colour, gamma-correct: `255 * powf(level / 255.0f, 2.2f)`.
 
 ## Display and touch (simple screen)
 
+> **v0.1.6 only:** upstream `develop` (16 Dec, PRs #396–#398) has unreleased
+> `kode_screen` additions (several screens, widget placement, new widgets,
+> `kode_screen_wait_frame()`, the `kstage` node stage). They are not in
+> v0.1.6 or the docs site; see `references/versions.md`.
+
 ```c
 bool kode_display_set_brightness(uint8_t pct);  /* 0, or 5..100; not stored */
 bool kode_display_sleep(bool sleep);            /* waits up to 2 s */

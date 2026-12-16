@@ -1,6 +1,6 @@
 # Versions and compatibility
 
-Last verified: **2026-12-15**.
+Last verified: **2026-12-16**.
 
 | Thing | Version |
 |---|---|
@@ -10,7 +10,7 @@ Last verified: **2026-12-15**.
 | kode-emu | **v0.4.0** (main ahead: esp-emu 1.4.0, unreleased) |
 | ESP-IDF | **v6.1.1** (v6.1 or later) |
 | C5 firmware | **kode_c5 v0.1.4** (works with 0.1.4 or later) |
-| Docs site | 2026-12-15 (full baseline: 176 sitemap URLs, 174 Markdown pages hashed in `scripts/docs-manifest.tsv`; 2 landing URLs have no `.md`), still shows **v0.1.5** |
+| Docs site | 2026-12-16 (full baseline: 176 sitemap URLs, 174 Markdown pages hashed in `scripts/docs-manifest.tsv`; 2 landing URLs have no `.md`), still shows **v0.1.5** |
 | Catalog rules | `kode-apps/develop`, B1: newest release **or the one before** |
 
 ## Upstream `main` / `develop` ahead of the release
@@ -22,6 +22,13 @@ you are testing the unreleased SDK.
   is packed into the `.kfw` package, installed under the app, and read as
   `data/<name>` by `kode_file_*`. kodeOS v0.1.6 refuses such a package
   (`why=corrupt`); wait for the next release.
+- **kode-sdk `develop` (16 Dec): `kode_screen` changes.** PRs #396–#398 keep
+  several screens and place their widgets, add switch, slider, progress bar,
+  list and icon widgets, background pictures and `kode_screen_wait_frame()`,
+  add a node stage (`kstage`) drawn by the P4's pixel accelerator, and draw
+  widgets with that engine. Not in v0.1.6: the released `kode_screen` is the
+  single-screen widget/canvas API documented in `standard-api.md`. Do not use
+  the new calls with a v0.1.6 pin; wait for the next release.
 - **kode-emu `main` (6 Dec):** esp-emu 1.4.0 and J3/microSD hot-plug; no
   release since v0.4.0.
 

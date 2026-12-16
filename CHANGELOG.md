@@ -3,6 +3,24 @@
 All notable changes to this skill. The format follows Keep a Changelog and
 SemVer.
 
+## 1.3.1 — 2026-12-16
+
+### Changed
+
+- Audit pass for 2026-12-16: docs baseline unchanged (176 sitemap URLs, 174
+  Markdown pages with 0 drift); kode-sdk/KodeOS v0.1.6, kode-emu v0.4.0,
+  Camera v0.1.2, Mesh v0.1.1, Robotics v0.1.1, F*CK v0.2.3, template pin
+  v0.1.5 and catalog rule B1/module list unchanged.
+- `references/versions.md` now records unreleased kode-sdk `develop` work
+  merged 16 Dec (PRs #396–#398): several `kode_screen` screens, widget
+  placement and new widgets, `kode_screen_wait_frame()`, the P4 pixel
+  accelerator node stage (`kstage`), and widgets drawn by that engine. It is
+  explicitly not part of v0.1.6.
+- `references/standard-api.md` adds a v0.1.6 warning beside the simple-screen
+  API so the unreleased calls are not mixed into a v0.1.6 project.
+- Dates refreshed to 2026-12-16 (`SKILL.md`, `README*`, `versions.md`,
+  `emulator-and-modules.md`, `LAST_VERIFIED`).
+
 ## 1.3.0 — 2026-12-15
 
 ### Added
