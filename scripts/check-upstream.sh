@@ -46,7 +46,7 @@ say "kode-app-template pin"
 curl -fsSL https://raw.githubusercontent.com/kodediy/kode-app-template/main/main/idf_component.yml 2>/dev/null \
   | grep -E 'version:' | head -3 || echo "unavailable"
 
-say "Module SDKs (latest 3 tags)"
+say "Module SDKs (latest tags)"
 for r in kode-camera-sdk kode-mesh-sdk kode-robotics-sdk kode-fck-sdk; do
   printf '\n%s\n' "$r"
   tags "$r"
@@ -57,7 +57,9 @@ printf 'sitemap URLs: '
 curl -fsSL https://docs.kode.diy/sitemap.xml 2>/dev/null | grep -c '<loc>' || echo "unavailable"
 printf 'agents.md bytes: '
 curl -fsSL https://docs.kode.diy/agents.md 2>/dev/null | wc -c || echo "unavailable"
-if ! bash "$ROOT/scripts/check-docs.sh"; then
+docs_status=0
+bash "$ROOT/scripts/check-docs.sh" || docs_status=$?
+if [ "$docs_status" -ne 0 ]; then
   printf '\nDocs baseline drift detected; review changed pages before packaging.\n'
 fi
 
@@ -65,14 +67,5 @@ say "Catalog rule B1"
 curl -fsSL https://raw.githubusercontent.com/kodediy/kode-apps/develop/RULES.md 2>/dev/null \
   | grep '^| B1 ' | cut -c1-220 || echo "unavailable"
 
-cat <<'EOF'
-
-Next:
-  1. Compare with VERSION/LAST_VERIFIED.
-  2. If kode-sdk changed, diff kode.h, kode_sys.h, kscreen.h, kui.h.
-  3. Update references/versions.md, standard-api.md, CHANGELOG.md,
-     VERSION, LAST_VERIFIED and the template pins.
-  4. If docs drift is reported, review those pages and only run
-     scripts/check-docs.sh --update after updating the skill.
-  5. Run scripts/package.sh.
-EOF
+printf '\nReview results against LAST_VERIFIED. Follow references/maintenance.md before refreshing or packaging.\n'
+exit "$docs_status"

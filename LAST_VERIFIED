@@ -1,7 +1,7 @@
 date: 2026-12-16
 kode-sdk: v0.1.6
 kodeos: v0.1.6
-kode-emu: v0.4.0 (main ahead, unreleased)
+kode-emu: v0.5.0 (esp-emu 1.6.0)
 kode-fck-sdk: v0.2.3
 kode-camera-sdk: v0.1.2
 kode-mesh-sdk: v0.1.1

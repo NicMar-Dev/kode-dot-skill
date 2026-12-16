@@ -1,6 +1,6 @@
 # Testing, emulator and bench tools
 
-Source: `/internals/host-tests`, `/internals/bench-tools`, `/internals/test-pipeline`,
+Source: [internals/host-tests](https://docs.kode.diy/internals/host-tests), [internals/bench-tools](https://docs.kode.diy/internals/bench-tools), [internals/test-pipeline](https://docs.kode.diy/internals/test-pipeline),
 `kode-emu/docs/GUIDE.md`, `kode-sdk/tools`.
 
 ## The fastest loop: `kode-emu`

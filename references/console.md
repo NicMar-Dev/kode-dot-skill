@@ -1,7 +1,7 @@
 # The kodeOS console and bench clients
 
-Source: `/internals/command-set`, `/internals/console-protocol`,
-`/internals/variables-and-functions`, `/internals/bench-tools`.
+Source: [internals/command-set](https://docs.kode.diy/internals/command-set), [internals/console-protocol](https://docs.kode.diy/internals/console-protocol),
+[internals/variables-and-functions](https://docs.kode.diy/internals/variables-and-functions), [internals/bench-tools](https://docs.kode.diy/internals/bench-tools).
 
 ## The protocol in one screen
 

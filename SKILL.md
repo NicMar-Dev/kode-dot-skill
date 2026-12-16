@@ -120,7 +120,7 @@ Raise PROJECT_VER for published updates.
 | Use the emulator, check module SDK versions or publish | `references/emulator-and-modules.md`, `references/publishing.md` |
 | Write an Arduino sketch | `references/arduino.md` |
 
-Full map of all 20 references: `references/index.md`.
+Use `references/index.md` for local guides, `references/official.md` for official component links and `references/maintenance.md` for updates.
 
 ## Verify the requested change
 
@@ -163,7 +163,7 @@ module component in `main/idf_component.yml`; see each template and
 | `scripts/macos-setup.sh` | installs ESP-IDF 6.1.1 + Rust + kode-emu and builds the template |
 | `scripts/macos-preflight.sh` | read-only check on the Mac |
 | `scripts/check-upstream.sh` | prints the latest SDK, template pin, module tags and runs the full docs check |
-| `scripts/check-docs.sh` | compares all 176 docs URLs with `scripts/docs-manifest.tsv` (`--update` refreshes) |
+| `scripts/check-docs.sh` | compares all docs URLs with `scripts/docs-manifest.tsv` (`--update` refreshes) |
 | `scripts/ci-build.sh` | builds every `assets/app_*` template with ESP-IDF 6.1.1 for `esp32p4` |
 | `scripts/validate.sh` | checks links, JSON/YAML, fences and script syntax |
 | `scripts/package.sh` | rebuilds the ZIP, tar.gz, single Markdown and checksums |

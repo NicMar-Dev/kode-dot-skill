@@ -1,7 +1,7 @@
 # Project setup, build and flash
 
-Source: <https://docs.kode.diy/build/setup>, `/build/first-build`, `/build/flash`,
-`/internals/apps-and-examples`.
+Source: <https://docs.kode.diy/build/setup>, [build/first-build](https://docs.kode.diy/build/first-build), [build/flash](https://docs.kode.diy/build/flash),
+[internals/apps-and-examples](https://docs.kode.diy/internals/apps-and-examples).
 
 ## Requirements
 
@@ -44,7 +44,7 @@ For `kode-emu` (running apps without the board) also install:
 ```bash
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 source "$HOME/.cargo/env"
-# Chrome or Microsoft Edge must be installed for the window
+# Chrome or Edge provides a dedicated window, otherwise the default browser opens
 git clone https://github.com/kodediy/kode-emu.git
 cd kode-emu && cargo build --release
 ln -sf "$PWD/target/release/kode-emu" ~/.local/bin/kode-emu

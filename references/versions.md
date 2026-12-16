@@ -7,7 +7,7 @@ Last verified: **2026-12-16**.
 | kode-sdk | **v0.1.6** (3 Dec 2026) |
 | KodeOS | **v0.1.6** (3 Dec 2026) |
 | kode-app-template | still pins **v0.1.5** |
-| kode-emu | **v0.4.0** (main ahead: esp-emu 1.4.0, unreleased) |
+| kode-emu | [v0.5.0](https://github.com/kodediy/kode-emu/releases/tag/v0.5.0) (esp-emu 1.6.0) |
 | ESP-IDF | **v6.1.1** (v6.1 or later) |
 | C5 firmware | **kode_c5 v0.1.4** (works with 0.1.4 or later) |
 | Docs site | 2026-12-16 (full baseline: 176 sitemap URLs, 174 Markdown pages hashed in `scripts/docs-manifest.tsv`; 2 landing URLs have no `.md`), still shows **v0.1.5** |
@@ -29,8 +29,6 @@ you are testing the unreleased SDK.
   widgets with that engine. Not in v0.1.6: the released `kode_screen` is the
   single-screen widget/canvas API documented in `standard-api.md`. Do not use
   the new calls with a v0.1.6 pin; wait for the next release.
-- **kode-emu `main` (6 Dec):** esp-emu 1.4.0 and J3/microSD hot-plug; no
-  release since v0.4.0.
 
 ## How to know which SDK a project uses
 
@@ -110,23 +108,8 @@ kodediy/kode_screen 0.1.6
 
 The module SDKs work with kode v0.1.6; the app pins kode itself.
 
-## How to refresh this skill
+## Maintenance
 
-1. `gh release list -R kodediy/kode-sdk --limit 5` and
-   `git ls-remote --tags https://github.com/kodediy/kode-sdk.git`.
-2. `git ls-remote --tags` for KodeOS, kode-emu and the module SDKs.
-3. Check the template pin:
-   `curl -s https://raw.githubusercontent.com/kodediy/kode-app-template/main/main/idf_component.yml`.
-4. Check docs pages: `scripts/check-docs.sh` compares all 176 sitemap URLs
-   against `scripts/docs-manifest.tsv` (about a minute because of the site's
-   rate limit); fetch and review the changed `.md` pages, update the skill,
-   then run `scripts/check-docs.sh --update`.
-5. Diff the public headers between the old and new tags:
-   `kode.h`, `kode_sys.h`, `kscreen.h`, `kui.h`, `kdefs.h`, `kapp_desc.h`.
-6. Update `standard-api.md` (limits, signatures, new calls), `versions.md`,
-   `CHANGELOG.md`, `LAST_VERIFIED`, and the template pins.
-7. Re-run `scripts/validate.sh`, `scripts/package.sh` and
-   `scripts/check-upstream.sh`.
-
-`scripts/check-upstream.sh` automates steps 1–4 (including the full docs
-check) and prints a checklist.
+Follow the [maintenance guide](maintenance.md). When the SDK changes, diff
+`kode.h`, `kode_sys.h`, `kscreen.h`, `kui.h`, `kdefs.h` and `kapp_desc.h`
+between release tags before adjusting API guidance or template pins.

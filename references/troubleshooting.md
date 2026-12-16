@@ -1,7 +1,7 @@
 # Troubleshooting
 
-Source: gotchas sections of <https://docs.kode.diy/build/*>, `/device/*`,
-`/sdk/*`, `/internals/apps-and-examples`.
+Source: gotchas sections of [build setup](https://docs.kode.diy/build/setup), [device/*](official.md),
+[sdk/*](official.md), [internals/apps-and-examples](https://docs.kode.diy/internals/apps-and-examples).
 
 Work from the first error, not the last. The log's first lines — the four-line
 boot banner — say which image booted, the SDK version and why it reset.

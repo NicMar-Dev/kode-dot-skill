@@ -1,7 +1,7 @@
 # Active Objects, events and workers
 
-Source: <https://docs.kode.diy/sdk/overview>, `/sdk/kqp`, `/sdk/kode`,
-`/internals/apps-and-examples`, `/sdk/events`, `/sdk/design-rules`.
+Source: <https://docs.kode.diy/sdk/overview>, [sdk/kqp](https://docs.kode.diy/sdk/kqp), [sdk/kode](https://docs.kode.diy/sdk/kode),
+[internals/apps-and-examples](https://docs.kode.diy/internals/apps-and-examples), [sdk/events](https://docs.kode.diy/sdk/events), [sdk/design-rules](https://docs.kode.diy/sdk/design-rules).
 
 For the C types, memory rules, error shapes and style, read
 `references/c-for-kode.md`. For every `kode_sys` request → answer signal →
@@ -158,7 +158,7 @@ static QState AppAo_initial(AppAo * const me, void const * const par)
   temporarily. Size the queue for the burst: `KQP_AO_QUEUE_LEN` (16) suits an
   AO above AO_Storage; an AO below it that lists files needs 32+.
 
-Signals are listed in `/sdk/events`; the important ones:
+Signals are listed in [sdk/events](https://docs.kode.diy/sdk/events); the important ones:
 
 | Signal | Meaning |
 |---|---|

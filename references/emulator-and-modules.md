@@ -11,12 +11,14 @@ Source: <https://github.com/kodediy/kode-emu>, the module SDK repositories, and
 in a window. **A binary built for the board runs unchanged**; there is one
 build.
 
-- Latest release: **v0.4.0** (2026-11-28), GPL-3.0-or-later, Rust.
-  `main` is ahead (6 Dec): esp-emu 1.4.0 and hot-plug for J3/microSD, with
-  no new release yet. Pin v0.4.0 for reproducibility.
-- Requirements: **ESP-IDF v6.1** in `~/.espressif`, **Rust stable**, and
-  Chrome/Edge for the window. On first run v0.4.0 installs `esp-emu 1.3.0` and
-  builds `kode_slave_c5` with your ESP-IDF.
+- [v0.5.0](https://github.com/kodediy/kode-emu/releases/tag/v0.5.0)
+  (2026-12-16) uses esp-emu 1.6.0. Running a project boots the official
+  KodeOS release and installs the app. A reset returns to the launcher.
+  The emulator accepts J3 IO names and supports changing virtual parts and
+  microSD while running. See the [versioned guide](https://github.com/kodediy/kode-emu/blob/v0.5.0/docs/GUIDE.md).
+- Install ESP-IDF v6.1 in `~/.espressif` and stable Rust. First launch installs
+  esp-emu and builds `kode_slave_c5`. Chrome or Edge provides a dedicated
+  window. The default browser works as a fallback. Linux also needs `mtools`.
 - Platform: made for **macOS on Apple silicon**. Host suites run on Linux, but
   building/running firmware there has not been tried. It runs each emulator on
   one core, so a small machine is slow.
@@ -38,12 +40,11 @@ flash, installs the app, runs a JSON scenario (buttons, taps, console lines,
 screenshots), checks that kodeOS returns and that no crash/forbidden log line
 appeared, and writes `verdict.json` + PNGs. Exit 0 = pass.
 
-What it models (v0.4.0): P4 + 32 MB flash/PSRAM, screen 410×502, touch, six
+What it models (v0.5.0): P4 + 32 MB flash/PSRAM, screen 410×502, touch, six
 buttons, LED, haptics, charger/gauge, speaker + mic, IMU/magnetometer, microSD,
 Wi-Fi (`kode-emu` open network), BLE (virtual phone), NFC Type 2, 125 kHz RFID,
-IR, USB-OTG, and some J3 virtual parts. **Not yet in v0.4.0**: 32 kHz
-crystal/light sleep; sensor fusion accuracy; J3/microSD hot-plug (the main
-branch adds it with esp-emu 1.4.0, unreleased).
+IR, USB-OTG, and some J3 virtual parts. The 32 kHz crystal
+and light sleep are not modeled. Verify timing and sensor accuracy on hardware.
 
 Use it when:
 

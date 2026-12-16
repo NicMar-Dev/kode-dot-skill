@@ -1,6 +1,6 @@
 # Arduino sketches
 
-Source: `/internals/arduino`, `kode-sdk/examples/arduino_hello`,
+Source: [internals/arduino](https://docs.kode.diy/internals/arduino), `kode-sdk/examples/arduino_hello`,
 `kode-emu` and the `arduino-esp32` fork.
 
 ## What it is

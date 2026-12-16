@@ -3,6 +3,13 @@
 All notable changes to this skill. The format follows Keep a Changelog and
 SemVer.
 
+## 1.5.0 — 2026-12-16
+
+- Add a bilingual official directory generated from the reviewed sitemap and link local guides by task.
+- Add a maintenance guide, offline directory checks and automatic inclusion of new references in the Markdown package.
+- Update kode-emu to v0.5.0 in the guides and correct browser fallback checks.
+- Propagate documentation check failures to the upstream audit.
+
 ## 1.4.0 — 2026-12-16
 
 - Generate projects from eight bundled templates with scripts/new-app.py.

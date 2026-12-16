@@ -1,5 +1,7 @@
 # kode-dot — agent skill
 
+[Local guides](references/index.md) · [Components and drivers](references/hardware.md) · [Official directory](references/official.md) · [Maintenance](references/maintenance.md) · [Compatibility](references/versions.md)
+
 An agent skill for building apps on the **Kode Dot**, the pocket ESP32-P4
 handheld running **KodeOS**. It covers C apps with the kode SDK, the simple
 screen (`kode_screen`), LVGL 9.6 with `kscreen`/`kui`, the sensors, audio,
@@ -49,7 +51,7 @@ python3 scripts/new-app.py ../contador --title "Contador" --description "Cuenta 
 | Path | What it is |
 |---|---|
 | `SKILL.md` | the router: board, shapes, quickstart, hard rules, task table |
-| `references/` | 20 focused references (API, C, UI, AO, `kode_sys`, Kody/Lottie packs, hardware, testing, console, module recipes, publishing, versions…) |
+| `references/` | Focused references (API, C, UI, AO, `kode_sys`, Kody/Lottie packs, hardware, testing, console, module recipes, publishing, versions…) |
 | `assets/` | eight complete ESP-IDF projects: four base templates and four module templates |
 | `scripts/` | macOS setup/preflight, upstream and full-docs checks, CI build, packaging |
 | `ci/` | prepared GitHub Actions workflow and activation notes (`ci/README.md`) |
@@ -89,7 +91,7 @@ audio limits — are in [`references/versions.md`](references/versions.md).
 ```bash
 bash scripts/validate.sh                # metadata, links, JSON/YAML, scripts
 bash scripts/check-upstream.sh          # releases, template pin, module tags, docs
-bash scripts/check-docs.sh              # all 176 docs URLs vs scripts/docs-manifest.tsv
+bash scripts/check-docs.sh              # all docs URLs vs scripts/docs-manifest.tsv
 bash scripts/ci-build.sh                # real ESP-IDF 6.1.1 build of every assets/app_* template
 bash scripts/package.sh                 # ZIP + tar.gz + single Markdown
 ```
@@ -103,7 +105,7 @@ been run in this environment because ESP-IDF is not installed;
 `scripts/ci-build.sh` runs that build for all templates, and
 `ci/github-actions-build.yml` is ready to enable after
 `gh auth refresh -h github.com -s workflow` (see `ci/README.md`).
-`scripts/check-docs.sh --update` refreshes the 176-URL docs baseline.
+`scripts/check-docs.sh --update` refreshes the docs baseline. Then run `python3 scripts/docs-index.py`.
 
 ## Licence
 

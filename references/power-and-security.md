@@ -1,7 +1,7 @@
 # Power and security
 
-Source: `/device/power`, `/device/expansion`, `/sdk/design-rules`,
-`/sdk/kode`, `kode-apps/RULES.md`.
+Source: [device/power](https://docs.kode.diy/device/power), [device/expansion](https://docs.kode.diy/device/expansion), [sdk/design-rules](https://docs.kode.diy/sdk/design-rules),
+[sdk/kode](https://docs.kode.diy/sdk/kode), `kode-apps/RULES.md`.
 
 ## Power budget
 

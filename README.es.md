@@ -1,5 +1,7 @@
 # kode-dot — skill para agentes
 
+[Guías locales](references/index.md) · [Componentes y controladores](references/hardware.md) · [Directorio oficial](references/official.md) · [Mantenimiento](references/maintenance.md) · [Compatibilidad](references/versions.md)
+
 Skill para crear apps en la **Kode Dot**, la consola portátil ESP32-P4 que
 ejecuta **KodeOS**. Cubre C con el SDK de Kode, la pantalla simple
 (`kode_screen`), LVGL 9.6 con `kscreen`/`kui`, sensores, audio, NFC/RFID/IR,
@@ -49,7 +51,7 @@ python3 scripts/new-app.py ../contador --title "Contador" --description "Cuenta 
 | Ruta | Qué es |
 |---|---|
 | `SKILL.md` | el router: placa, formas de app, inicio rápido, reglas duras, tabla de tareas |
-| `references/` | 20 referencias (API, C, UI, AO, `kode_sys`, packs Kody/Lottie, hardware, pruebas, consola, recetas de módulos, publicación, versiones…) |
+| `references/` | Referencias (API, C, UI, AO, `kode_sys`, packs Kody/Lottie, hardware, pruebas, consola, recetas de módulos, publicación, versiones…) |
 | `assets/` | ocho proyectos ESP-IDF completos: cuatro base y cuatro de módulos |
 | `scripts/` | setup/preflight de macOS, comprobación de upstream y docs, build CI, empaquetado |
 | `ci/` | workflow de GitHub Actions preparado y notas de activación (`ci/README.md`) |
@@ -89,7 +91,7 @@ están en [`references/versions.md`](references/versions.md).
 ```bash
 bash scripts/validate.sh                # metadatos, enlaces, JSON/YAML, scripts
 bash scripts/check-upstream.sh          # releases, pin de plantilla, módulos, docs
-bash scripts/check-docs.sh              # 176 URLs de docs contra scripts/docs-manifest.tsv
+bash scripts/check-docs.sh              # URLs de docs contra scripts/docs-manifest.tsv
 bash scripts/ci-build.sh                # build real con ESP-IDF 6.1.1 de cada assets/app_*
 bash scripts/package.sh                 # ZIP + tar.gz + Markdown único
 ```
@@ -103,7 +105,7 @@ se ha ejecutado en este entorno porque ESP-IDF no está instalado;
 `scripts/ci-build.sh` lo ejecuta para todas las plantillas, y
 `ci/github-actions-build.yml` queda listo para activar tras
 `gh auth refresh -h github.com -s workflow` (ver `ci/README.md`).
-`scripts/check-docs.sh --update` refresca la base de las 176 URLs de docs.
+`scripts/check-docs.sh --update` refresca la base de las URLs de docs.
 
 ## Licencia
 

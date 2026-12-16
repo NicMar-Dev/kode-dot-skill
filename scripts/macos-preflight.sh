@@ -123,7 +123,7 @@ if [ -d "/Applications/Google Chrome.app" ]; then
 elif [ -d "/Applications/Microsoft Edge.app" ]; then
   ok "Microsoft Edge instalado"
 else
-  bad "Ni Chrome ni Edge en /Applications"
+  ok "kode-emu v0.5.0 usará el navegador predeterminado"
 fi
 
 section "Kode Dot por USB"

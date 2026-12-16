@@ -81,6 +81,7 @@ if errors:
 print(f"metadata, links and fences OK (version {version})")
 PY
 
+python3 scripts/docs-index.py --check || FAIL=1
 python3 scripts/test-new-app.py || FAIL=1
 for f in scripts/*.sh; do
   bash -n "$f" || { echo "syntax error: $f"; FAIL=1; }

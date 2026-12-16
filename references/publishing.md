@@ -1,6 +1,6 @@
 # Packaging and publishing
 
-Source: <https://docs.kode.diy/ecosystem/marketplace>, `/internals/apps-region`,
+Source: <https://docs.kode.diy/ecosystem/marketplace>, [internals/apps-region](https://docs.kode.diy/internals/apps-region),
 `https://github.com/kodediy/kode-apps/blob/main/RULES.md`,
 `https://docs.kode.diy/agents.md`.
 
@@ -207,5 +207,5 @@ python3 tools/check_app.py check \
 ## Recovering KodeOS
 
 If a non-template project overwrote KodeOS, reinstall it from
-`/ecosystem/marketplace#recover-kodeos`. **This erases the whole device** —
+[ecosystem/marketplace#recover-kodeos](https://docs.kode.diy/ecosystem/marketplace#recover-kodeos). **This erases the whole device** —
 apps, settings and storage. Never use `idf.py erase-flash` as a shortcut.

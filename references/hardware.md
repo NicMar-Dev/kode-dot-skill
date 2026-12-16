@@ -1,7 +1,7 @@
 # Hardware reference
 
-Source: <https://docs.kode.diy/device/overview>, `/device/*`, `/modules/overview`,
-`/hardware/overview`.
+Source: <https://docs.kode.diy/device/overview>, [device/*](official.md), [modules/overview](https://docs.kode.diy/modules/overview),
+[hardware/overview](https://docs.kode.diy/hardware/overview).
 
 ## The board
 
@@ -24,6 +24,38 @@ Source: <https://docs.kode.diy/device/overview>, `/device/*`, `/modules/overview
 | IR | 2× SFH4045N emitters + TSOP75338 receiver, **driven by the C5** |
 | Storage | microSD over SDIO, FAT32; 2 MB internal FAT |
 | Expansion | J3: 14 GPIOs, 3.3 V, 5 V, I2C/SPI/UART, 20 contacts |
+
+## Component documentation / Documentación por componente
+
+| Componente | Dispositivo · ES | KAOS | Driver |
+|---|---|---|
+| Procesador | [soc](https://docs.kode.diy/es/device/soc) | — | [clocks](https://docs.kode.diy/sdk/kdrv/clocks) |
+| Radio | [soc](https://docs.kode.diy/es/device/soc) | [radio](https://docs.kode.diy/sdk/kaos/radio) · [net](https://docs.kode.diy/sdk/kaos/net) | [c5](https://docs.kode.diy/sdk/kdrv/c5) · [radio](https://docs.kode.diy/sdk/kdrv/radio) |
+| Pantalla | [display](https://docs.kode.diy/es/device/display) | [display](https://docs.kode.diy/sdk/kaos/display) | [co5300](https://docs.kode.diy/sdk/kdrv/co5300) |
+| Táctil | [display](https://docs.kode.diy/es/device/display) | [touch](https://docs.kode.diy/sdk/kaos/touch) | [cst820](https://docs.kode.diy/sdk/kdrv/cst820) |
+| Botones | [input](https://docs.kode.diy/es/device/input) | [buttons](https://docs.kode.diy/sdk/kaos/buttons) | [buttons](https://docs.kode.diy/sdk/kdrv/buttons) |
+| Expansor | [input](https://docs.kode.diy/es/device/input) | [ioexp](https://docs.kode.diy/sdk/kaos/ioexp) | [tca6408a](https://docs.kode.diy/sdk/kdrv/tca6408a) |
+| Movimiento | [imu](https://docs.kode.diy/es/device/imu) | [imu](https://docs.kode.diy/sdk/kaos/imu) | [qmi8658a](https://docs.kode.diy/sdk/kdrv/qmi8658a) |
+| Brújula | [magnetometer](https://docs.kode.diy/es/device/magnetometer) | [imu](https://docs.kode.diy/sdk/kaos/imu) | [qmc5883p](https://docs.kode.diy/sdk/kdrv/qmc5883p) |
+| Audio | [microphone](https://docs.kode.diy/es/device/microphone) · [speaker](https://docs.kode.diy/es/device/speaker) | [audio](https://docs.kode.diy/sdk/kaos/audio) | [es8311](https://docs.kode.diy/sdk/kdrv/es8311) |
+| Batería | [power](https://docs.kode.diy/es/device/power) | [power](https://docs.kode.diy/sdk/kaos/power) · [lowpower](https://docs.kode.diy/sdk/kaos/lowpower) | [bq25896](https://docs.kode.diy/sdk/kdrv/bq25896) · [cw2217](https://docs.kode.diy/sdk/kdrv/cw2217) |
+| LED | [led](https://docs.kode.diy/es/device/led) | [led](https://docs.kode.diy/sdk/kaos/led) | [ktd2026](https://docs.kode.diy/sdk/kdrv/ktd2026) |
+| Vibración | [haptic](https://docs.kode.diy/es/device/haptic) | [haptic](https://docs.kode.diy/sdk/kaos/haptic) | [aw86233](https://docs.kode.diy/sdk/kdrv/aw86233) |
+| NFC | [nfc](https://docs.kode.diy/es/device/nfc) | [nfc](https://docs.kode.diy/sdk/kaos/nfc) | [st25r3916](https://docs.kode.diy/sdk/kdrv/st25r3916) |
+| RFID | [rfid](https://docs.kode.diy/es/device/rfid) | [rfid](https://docs.kode.diy/sdk/kaos/rfid) | [rfid](https://docs.kode.diy/sdk/kdrv/rfid) |
+| Infrarrojos | [infrared](https://docs.kode.diy/es/device/infrared) | [ir](https://docs.kode.diy/sdk/kaos/ir) | [ir](https://docs.kode.diy/sdk/kdrv/ir) |
+| Almacenamiento | [storage](https://docs.kode.diy/es/device/storage) | [storage](https://docs.kode.diy/sdk/kaos/storage) | [storage](https://docs.kode.diy/sdk/kdrv/storage) |
+| J3 | [expansion](https://docs.kode.diy/es/device/expansion) | — | — |
+
+## Modules / Módulos
+
+| Módulo | Guía · ES | Esquema · ES | SDK |
+|---|---|---|
+| Camera | [Guía](https://docs.kode.diy/es/modules/camera) | [Esquema](https://docs.kode.diy/es/hardware/camera) | [kode-camera-sdk](https://github.com/kodediy/kode-camera-sdk) |
+| Maker | [Guía](https://docs.kode.diy/es/modules/maker) | [Esquema](https://docs.kode.diy/es/hardware/maker) | [J3](https://docs.kode.diy/es/device/expansion) |
+| Mesh | [Guía](https://docs.kode.diy/es/modules/mesh) | [Esquema](https://docs.kode.diy/es/hardware/mesh) | [kode-mesh-sdk](https://github.com/kodediy/kode-mesh-sdk) |
+| Robotics | [Guía](https://docs.kode.diy/es/modules/robotics) | [Esquema](https://docs.kode.diy/es/hardware/robotics) | [kode-robotics-sdk](https://github.com/kodediy/kode-robotics-sdk) |
+| Fck | [Guía](https://docs.kode.diy/es/modules/fck) | [Esquema](https://docs.kode.diy/es/hardware/fck) | [kode-fck-sdk](https://github.com/kodediy/kode-fck-sdk) |
 
 ## Shared I2C bus
 
@@ -190,7 +222,7 @@ GPIOs), **Robotics** (2 DC motors, servo, I2C, sensor pins), **Camera** (5 MP
 OV5640), **Mesh** (LoRa + GNSS) and **F\*CK** (four radios up to Wi-Fi 6).
 
 Their SDKs, versions and maturity are in `emulator-and-modules.md`; the
-electrical details are in `/modules/<name>.md`. A module's firmware takes the
+electrical details are in [the official module directory](official.md). A module's firmware takes the
 J3 pins with `kode_sys_exp_lend()` and every other call on them is refused.
 
 ## Things that bite

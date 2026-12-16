@@ -320,7 +320,7 @@ if [ "$SKIP_EMU" -eq 0 ]; then
   elif [ -d "/Applications/Microsoft Edge.app" ]; then
     ok "Microsoft Edge"
   else
-    warn "kode-emu necesita Chrome o Edge para la ventana. Instala uno antes de 'kode-emu run'."
+    ok "kode-emu v0.5.0 usará el navegador predeterminado"
   fi
 else
   warn "kode-emu omitido; no hace falta navegador para compilar."

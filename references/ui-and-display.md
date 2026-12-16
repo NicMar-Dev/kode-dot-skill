@@ -1,7 +1,7 @@
 # Display and UI
 
-Source: <https://docs.kode.diy/device/display>, `/sdk/kscreen`, `/sdk/kui`,
-`/internals/gui/*`, and the catalog's `RULES.md`.
+Source: <https://docs.kode.diy/device/display>, [sdk/kscreen](https://docs.kode.diy/sdk/kscreen), [sdk/kui](https://docs.kode.diy/sdk/kui),
+[internals/gui/*](official.md), and the catalog's `RULES.md`.
 
 This page is the API reference. For layout, widgets, sheets, events, fonts,
 performance and recipes, read `references/lvgl-cookbook.md`. For Kody/Lottie

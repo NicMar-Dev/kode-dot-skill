@@ -1,7 +1,7 @@
 # C for the kode SDK
 
-Source: `kode.h` / `kode_sys.h` v0.1.6, `/sdk/design-rules`,
-`/internals/memory-budget`, `kode-apps/RULES.md` (section E).
+Source: `kode.h` / `kode_sys.h` v0.1.6, [sdk/design-rules](https://docs.kode.diy/sdk/design-rules),
+[internals/memory-budget](https://docs.kode.diy/internals/memory-budget), `kode-apps/RULES.md` (section E).
 
 This is not a C course. It is the C dialect the Kode Dot expects, the traps
 that cost time on this board, and the style the catalog checks.

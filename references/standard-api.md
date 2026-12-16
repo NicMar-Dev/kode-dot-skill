@@ -1,6 +1,6 @@
 # The standard API (`kode.h`)
 
-Source: <https://docs.kode.diy/sdk/kode>, `/device/*`, and `kode.h` v0.1.6.
+Source: <https://docs.kode.diy/sdk/kode>, [device/*](official.md), and `kode.h` v0.1.6.
 
 `kode.h` is for **tasks**: `app_main()` or a task you create. Every call blocks
 until the owner answers. A call from an Active Object or an ISR is refused, and

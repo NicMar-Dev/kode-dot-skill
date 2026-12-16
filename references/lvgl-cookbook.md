@@ -1,6 +1,6 @@
 # LVGL and kui cookbook
 
-Source: `/sdk/kscreen`, `/sdk/kui`, `/device/display`, kui and kscreen v0.1.6,
+Source: [sdk/kscreen](https://docs.kode.diy/sdk/kscreen), [sdk/kui](https://docs.kode.diy/sdk/kui), [device/display](https://docs.kode.diy/device/display), kui and kscreen v0.1.6,
 LVGL 9.6.
 
 This is the "how to build a screen" companion to `references/ui-and-display.md`
