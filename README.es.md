@@ -25,6 +25,7 @@ Copia la raíz del repositorio en la carpeta de skills de tu agente.
 | OpenCode, global | `~/.config/opencode/skills/kode-dot/` |
 | OpenCode, por proyecto | `<proyecto>/.opencode/skills/kode-dot/` |
 | Agentes con `~/.agents` | `~/.agents/skills/kode-dot/` |
+| Codex | `~/.agents/skills/kode-dot/` |
 | Claude Code | `~/.claude/skills/kode-dot/` |
 
 ```bash
@@ -35,6 +36,13 @@ git clone https://github.com/NicMar-Dev/kode-dot-skill.git \
 Recarga las skills. Se activa con Kode Dot, KodeOS, kode-sdk, `kode_init`,
 `kode_screen`, `kscreen`, `kui`, `KODE_APP_MANIFEST`, `docs.kode.diy` o una app
 `.bin` de Kode.
+
+## Crear un proyecto con Python 3.8+ desde la raíz de la skill
+
+```bash
+python3 scripts/new-app.py --help
+python3 scripts/new-app.py ../contador --title "Contador" --description "Cuenta pulsaciones."
+```
 
 ## Contenido
 

@@ -3,6 +3,12 @@
 All notable changes to this skill. The format follows Keep a Changelog and
 SemVer.
 
+## 1.4.0 — 2026-12-16
+
+- Generate projects from eight bundled templates with scripts/new-app.py.
+- Separate project editing, building, device flashing and publication.
+- Parse skill metadata as YAML and check both YAML extensions.
+
 ## 1.3.1 — 2026-12-16
 
 ### Changed

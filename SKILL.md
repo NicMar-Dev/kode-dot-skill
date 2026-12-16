@@ -1,6 +1,6 @@
 ---
 name: kode-dot
-description: Build, modify, debug, flash and publish apps for the Kode Dot (KodeOS) pocket device. Covers ESP-IDF 6.1 apps on the ESP32-P4 with the kode SDK (kode.h, kode_screen, kscreen, kui/LVGL), C patterns and memory rules, the display and touch, buttons, IMU/compass, audio, haptics, microSD, Wi-Fi/BLE/MQTT, NFC/RFID, infrared, power and the J3 expansion header, plus KODE_APP_MANIFEST packaging and apps.kode.diy publishing. Includes a C dialect reference, an LVGL/kui cookbook, Kody/Lottie pack documentation, complete templates and recipes for the Camera, Mesh, Robotics and F*CK modules. Use for any mention of Kode Dot, KodeOS, kode-sdk, docs.kode.diy, kode_init, kode_screen, kscreen, kui, KODE_APP_MANIFEST, or a Kode `.bin` app.
+description: Create, adapt, build and debug Kode Dot apps for KodeOS on ESP32-P4. Use for kode-sdk projects, kode_screen or kscreen/kui interfaces, hardware modules, Kody packs, emulator tests, flashing and KODE_APP_MANIFEST publishing. Applies to Spanish requests such as crear una app para Kode Dot or depurar KodeOS.
 metadata:
   short-description: Build and publish Kode Dot (KodeOS) apps
 ---
@@ -51,65 +51,30 @@ The differences that break code are in `references/versions.md`.
 Start with the plain loop unless the app needs a real UI or concurrency.
 `kode_screen` is limited: 32 widgets, 4 canvases, text, value, button, PNG.
 
-## Quickstart
+## Start from the user's project
+
+- **Existing app** — inspect root and main CMake files, SDK pins, sdkconfig.defaults
+  and app_main before editing. Preserve project identity, SDK tag and renderer
+  unless a migration is requested. For build failures, start with the first
+  actionable error and consult `references/troubleshooting.md`.
+- **New ESP-IDF app** — choose the closest template below. Run the bundled
+  generator from the intended parent directory with SKILL_DIR set to the
+  directory containing this SKILL.md. It requires Python 3.8+ and a new path.
+- **Questions, Arduino or Kody packs** — go directly to the relevant reference.
 
 ```bash
-. ~/.espressif/tools/activate_idf_v6.1.1.sh
-
-git clone https://github.com/kodediy/kode-app-template my_app
-cd my_app
+python3 "$SKILL_DIR/scripts/new-app.py" contador --template minimal_c --title "Contador" --category tools --description "Cuenta pulsaciones."
+cd contador
+idf.py build
 ```
 
-1. In the **root** `CMakeLists.txt`, change `project(my_app)` to a name of
-   `a-z`, `0-9`, `_`, 1–31 chars.
-2. Set `PROJECT_VER` (raise it for every published version).
-3. In `main/idf_component.yml`, pin `kodediy/kode` at **v0.1.6** (or keep
-   v0.1.5; both pass catalog B1). Add `kodediy/kode_screen` for simple screens
-   or `kodediy/kscreen` for LVGL, at the same tag.
-4. In `main/app_main.c`, set the launcher name and category:
-
-```c
-KODE_APP_MANIFEST("My app", "tools");
-```
-
-5. `idf.py build`, then `idf.py -p <port> flash monitor`.
-
-Display name ≤31 chars; categories are lowercase from `ai, communication,
-games, media, tools, wireless`, up to four. The first category files the app in the
-launcher. Details: `references/project-setup.md`.
-
-## Minimal app (plain C)
-
-```c
-/* SPDX-License-Identifier: GPL-3.0-or-later */
-#include "kode.h"
-
-KODE_APP_MANIFEST("Hello", "tools");
-
-void app_main(void)
-{
-    kode_init();                      /* first, always */
-
-    (void)kode_screen_new("Hello");
-    kode_widget_t value = kode_screen_add_value("0", "presses");
-    (void)kode_led_set_color(KODE_BLUE);
-
-    while ( true )
-    {
-        if ( kode_button_was_pressed("top") )
-        {
-            static uint32_t n;
-            n++;
-            (void)kode_widget_set_text(value, "%u", (unsigned)n);
-        }
-        kode_delay(30);
-    }
-}
-```
-
-Build with `REQUIRES kode kode_screen` and the `kode_screen` dependency. For a
-complete project, copy `assets/app_minimal_c/`; for a canvas game,
-`assets/app_canvas/`; for LVGL, `assets/app_lvgl_ui/`.
+Activate ESP-IDF first if needed (see `references/project-setup.md`). Template
+keys omit the app_ prefix. The destination basename becomes the project ID
+([a-z0-9_], 1–31 characters). The generator sets the launcher title (conservative
+31-byte UTF-8 limit), preserving the template category unless overridden.
+Adapt the actual UI strings, logic, README and appdata to the requested behavior.
+For multiple categories edit the manifest directly (up to four, primary first).
+Raise PROJECT_VER for published updates.
 
 ## Rules
 
@@ -157,13 +122,20 @@ complete project, copy `assets/app_minimal_c/`; for a canvas game,
 
 Full map of all 20 references: `references/index.md`.
 
-## Before done
+## Verify the requested change
 
-1. `idf.py build` clean (or `scripts/ci-build.sh` for all templates); `check_ram.sh` passes.
-2. `kode-emu review` verdict `ok`, or every screen run on the board.
-3. `test component=mem` after the heaviest path.
-4. Back + Left returns to KodeOS; BOT hold is not trapped.
-5. Screenshots are 410 x 502; icon is square and opaque.
+- For firmware changes build the affected project with `idf.py build`. Check
+  RAM diagnostics and identify the resulting build/<project>.bin. Reserve
+  `scripts/ci-build.sh` for validating all templates.
+- For UI changes use `kode-emu review` or exercise the changed screens on a
+  board. For memory-sensitive changes run `test component=mem` after peak use.
+- Flash only when requested, after a successful build and identifying the
+  intended device. Use `idf.py -p <port> flash monitor`. Verify boot and
+  Back + Left (2 s). Check the data cable if the board is missing.
+- For publication check 410 × 502 screenshots and a square opaque icon.
+  Preparing the package does not authorize submission.
+- Report checks actually run, expected visible behavior and any unverified
+  hardware paths. For documentation-only edits run the skill validator.
 
 ## Templates
 
@@ -187,6 +159,7 @@ module component in `main/idf_component.yml`; see each template and
 
 | File | Use |
 |---|---|
+| `scripts/new-app.py` | creates a project from a bundled template |
 | `scripts/macos-setup.sh` | installs ESP-IDF 6.1.1 + Rust + kode-emu and builds the template |
 | `scripts/macos-preflight.sh` | read-only check on the Mac |
 | `scripts/check-upstream.sh` | prints the latest SDK, template pin, module tags and runs the full docs check |
@@ -196,24 +169,12 @@ module component in `main/idf_component.yml`; see each template and
 | `scripts/package.sh` | rebuilds the ZIP, tar.gz, single Markdown and checksums |
 | `ci/github-actions-build.yml` | ready-to-enable GitHub Actions workflow; see `ci/README.md` |
 
-## References
-
-The full map, one line per file, is `references/index.md`. The task table
-above names the file for each job; the most used are `project-setup.md`,
-`versions.md`, `standard-api.md`, `c-for-kode.md`, `ui-and-display.md`,
-`lvgl-cookbook.md`, `kody-and-assets.md`, `active-objects.md`, `kode-sys.md`,
-`module-recipes.md` and `troubleshooting.md`.
-
 ## Provenance and working with the person
 
 This skill is **AI-assisted**: it was assembled and checked against the
 official docs and repositories, but it is not an official Kode product. Verify
 a pin, a limit or a call against the SDK tag before relying on it.
 
-- Ask whether the Kode Dot is on a **data** USB-C cable before flashing.
-- Build first; building needs no board. Use `kode-emu` if no board is present.
-- Tell them what they should see: the boot banner, the app line,
-  `Project build complete`, and Back + Left (2 s) to return to KodeOS.
 - If you cannot open the docs, ask for the `.md` page; never invent a call,
   pin or address.
 - The cloud is not public: you cannot install an app remotely or send commands

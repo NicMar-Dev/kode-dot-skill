@@ -30,7 +30,7 @@ for path in root.rglob("*.json"):
     except Exception as exc:
         errors.append(f"{path}: invalid JSON: {exc}")
 
-for path in root.rglob("*.yml"):
+for path in list(root.rglob("*.yml")) + list(root.rglob("*.yaml")):
     try:
         yaml.safe_load(path.read_text(encoding="utf-8"))
     except Exception as exc:
@@ -65,13 +65,15 @@ for script in sorted((root / "scripts").glob("*.sh")):
         errors.append(f"{script}: not executable")
 
 skill = (root / "SKILL.md").read_text(encoding="utf-8")
-if not skill.startswith("---\n"):
-    errors.append("SKILL.md: missing YAML frontmatter")
-else:
-    front = skill.split("---", 2)[1]
-    for key in ("name:", "description:"):
-        if key not in front:
-            errors.append(f"SKILL.md: frontmatter has no {key}")
+try:
+    header = re.match(r"^---\n(.*?)^---[ \t]*$", skill, re.M | re.S)
+    meta = yaml.safe_load(header[1]) if header else None
+    if not isinstance(meta, dict) or meta.get("name") != "kode-dot":
+        errors.append("SKILL.md: expected YAML frontmatter with name kode-dot")
+    elif not isinstance(meta.get("description"), str) or not meta["description"].strip():
+        errors.append("SKILL.md: expected a nonempty description")
+except yaml.YAMLError as exc:
+    errors.append(f"SKILL.md: invalid YAML: {exc}")
 
 if errors:
     print("\n".join(errors))
@@ -79,6 +81,7 @@ if errors:
 print(f"metadata, links and fences OK (version {version})")
 PY
 
+python3 scripts/test-new-app.py || FAIL=1
 for f in scripts/*.sh; do
   bash -n "$f" || { echo "syntax error: $f"; FAIL=1; }
   if command -v shellcheck >/dev/null 2>&1; then
