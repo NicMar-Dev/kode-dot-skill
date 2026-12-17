@@ -3,6 +3,12 @@
 All notable changes to this skill. The format follows Keep a Changelog and
 SemVer.
 
+## 2.0.0 — 2026-12-17
+
+- Add NFC UID reading, text writing with read-back verification, configurable
+  NEC transmission and numbered NEC capture files on microSD.
+- Index all twenty templates. Hardware validation remains pending.
+
 ## 1.9.0 — 2026-12-17
 
 - Add four microSD templates for WAV playback, recording, read-only browsing

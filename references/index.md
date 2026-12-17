@@ -74,6 +74,10 @@ not read them all for one task.
 | [assets/app_recorder/](../assets/app_recorder/) | Record up to ten seconds and save a new WAV file. |
 | [assets/app_file_manager/](../assets/app_file_manager/) | Browse microSD folders and inspect file sizes. |
 | [assets/app_data_logger/](../assets/app_data_logger/) | Log three acceleration axes to a new CSV file. |
+| [assets/app_nfc_reader/](../assets/app_nfc_reader/) | NFC reader |
+| [assets/app_nfc_writer/](../assets/app_nfc_writer/) | NFC writer |
+| [assets/app_ir_remote/](../assets/app_ir_remote/) | IR remote |
+| [assets/app_ir_learning/](../assets/app_ir_learning/) | IR learning |
 | [assets/app_camera/](../assets/app_camera/) | Camera: button-triggered JPEG |
 | [assets/app_mesh/](../assets/app_mesh/) | Mesh: receive-only LoRa |
 | [assets/app_robotics/](../assets/app_robotics/) | Robotics: watchdog-fed motor demo |
