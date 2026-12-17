@@ -3,6 +3,13 @@
 All notable changes to this skill. The format follows Keep a Changelog and
 SemVer.
 
+## 1.9.0 — 2026-12-17
+
+- Add four microSD templates for WAV playback, recording, read-only browsing
+  and CSV motion logs. Recording and logging require an explicit button press.
+- Correct three template headers and check all five template indexes for
+  missing, duplicate or stale rows.
+
 ## 1.8.1 — 2026-12-17
 
 ### Fixed

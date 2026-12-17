@@ -1,4 +1,4 @@
-# app_minimal_c - this app's own settings.
+# app_imu - this app's own settings.
 #
 # Everything about the board (flash, PSRAM, cache, the console) arrives from
 # kbsp's sdkconfig.board, fetched by CMakeLists.txt. Do not copy it here.

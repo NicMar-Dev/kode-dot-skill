@@ -1,7 +1,7 @@
 # Kode Dot app templates
 
-Twelve complete ESP-IDF projects to copy instead of starting from an empty
-folder: four base templates, four sensor/network examples and four module templates. All are
+Sixteen complete ESP-IDF projects to copy instead of starting from an empty
+folder: four base templates, four sensor/network examples, four audio/storage examples and four module templates. All are
 written against **kode SDK v0.1.6** and **ESP-IDF 6.1**.
 
 | Folder | What it shows | Stack / wiring |
@@ -14,6 +14,10 @@ written against **kode SDK v0.1.6** and **ESP-IDF 6.1**.
 | `app_wifi_http/` | HTTPS GET and JSON title parsing | kode_screen + radio |
 | `app_mqtt/` | MQTT battery publishing and inbox | kode_screen + radio |
 | `app_ble/` | Bluetooth LE scanner with RSSI | kode_screen + radio |
+| `app_audio_player/` | Play and stop WAV files from the microSD root. | kode_screen + microSD |
+| `app_recorder/` | Record up to ten seconds and save a new WAV file. | kode_screen + microSD |
+| `app_file_manager/` | Browse microSD folders and inspect file sizes. | kode_screen + microSD |
+| `app_data_logger/` | Log three acceleration axes to a new CSV file. | kode_screen + microSD |
 | `app_camera/` | button-triggered 800 x 600 JPEG to `/sdcard/photo.jpg` | Camera on J3, task loop |
 | `app_mesh/` | receive-only 868 MHz SF9 LoRa, packet RSSI/SNR/CRC log | Mesh on J3, task loop |
 | `app_robotics/` | watchdog-fed motor A at 50 % for 2 s on button | Robotics on J3, task loop |
@@ -74,7 +78,7 @@ The four base templates are checked against the v0.1.6 headers (`kode.h`,
 `gcc -fsyntax-only -Wall -Wextra -Werror`. The four module templates are
 checked against the published kode-sdk v0.1.6 and module SDK headers (Camera
 v0.1.2, Mesh v0.1.1, Robotics v0.1.1, F\*CK v0.2.3) and the existing
-`scripts/validate.sh` checks. GitHub Actions built all twelve templates with
+`scripts/validate.sh` checks. GitHub Actions built the first twelve templates in v1.8.1 with
 ESP-IDF 6.1.1 for ESP32-P4. Hardware behavior remains unverified. Run
 `scripts/ci-build.sh` (ESP-IDF 6.1.1, target `esp32p4`) or use
 GitHub Actions (see `ci/README.md`) for the real `idf.py build`
