@@ -188,6 +188,10 @@ Use `references/index.md` for local guides, `references/official.md` for officia
 | `assets/app_recorder/` | Record up to ten seconds and save a new WAV file. |
 | `assets/app_file_manager/` | Browse microSD folders and inspect file sizes. |
 | `assets/app_data_logger/` | Log three acceleration axes to a new CSV file. |
+| `assets/app_nfc_reader/` | NFC reader |
+| `assets/app_nfc_writer/` | NFC writer |
+| `assets/app_ir_remote/` | IR remote |
+| `assets/app_ir_learning/` | IR learning |
 | `assets/app_camera/` | Camera OV5640: top-button JPEG to `/sdcard/photo.jpg` |
 | `assets/app_mesh/` | Mesh: receive-only 868 MHz SF9 LoRa, packet stats |
 | `assets/app_robotics/` | Robotics: watchdog-fed motor A 50 % for 2 s on button |

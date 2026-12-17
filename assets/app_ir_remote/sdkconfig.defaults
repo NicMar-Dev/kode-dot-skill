@@ -1,0 +1,17 @@
+# app_ir_remote - this app's own settings.
+#
+# Everything about the board (flash, PSRAM, cache, the console) arrives from
+# kbsp's sdkconfig.board, fetched by CMakeLists.txt. Do not copy it here.
+
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="managed_components/kodediy__kbsp/partitions.csv"
+
+# An app: any reset returns to kodeOS.
+CONFIG_KODEOS_BOOT_ROLE_APP=y
+
+# The USB-C console, to watch the app from a computer.
+CONFIG_KODEOS_CONSOLE=y
+
+# No radio: this app uses none. The three lines must agree.
+CONFIG_KODEOS_RADIO=y
+CONFIG_ESP_HOSTED_ENABLED=y
+CONFIG_BT_ENABLED=n

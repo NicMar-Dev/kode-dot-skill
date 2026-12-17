@@ -52,7 +52,7 @@ python3 scripts/new-app.py ../contador --title "Contador" --description "Cuenta 
 |---|---|
 | `SKILL.md` | el router: placa, formas de app, inicio rápido, reglas duras, tabla de tareas |
 | `references/` | Referencias (API, C, UI, AO, `kode_sys`, packs Kody/Lottie, hardware, pruebas, consola, recetas de módulos, publicación, versiones…) |
-| `assets/` | dieciséis proyectos ESP-IDF con audio, almacenamiento, sensores, redes y módulos |
+| `assets/` | veinte proyectos ESP-IDF con audio, almacenamiento, sensores, redes y módulos |
 | `scripts/` | setup/preflight de macOS, comprobación de upstream y docs, build CI, empaquetado |
 | `ci/` | Compilación, auditoría semanal y publicación con GitHub Actions |
 | `VERSION`, `CHANGELOG.md`, `LAST_VERIFIED` | versión y fecha |
@@ -73,6 +73,10 @@ python3 scripts/new-app.py ../contador --title "Contador" --description "Cuenta 
 | `assets/app_recorder/` | Graba hasta diez segundos y guarda un WAV nuevo. |
 | `assets/app_file_manager/` | Explora carpetas de la microSD y consulta tamaños. |
 | `assets/app_data_logger/` | Registra los tres ejes de aceleración en un CSV nuevo. |
+| `assets/app_nfc_reader/` | NFC reader |
+| `assets/app_nfc_writer/` | NFC writer |
+| `assets/app_ir_remote/` | IR remote |
+| `assets/app_ir_learning/` | IR learning |
 | `assets/app_camera/` | Camera OV5640: botón superior guarda un JPEG en `/sdcard/photo.jpg` |
 | `assets/app_mesh/` | Mesh: LoRa 868 MHz SF9 solo recepción, estadísticas de paquetes |
 | `assets/app_robotics/` | Robotics: motor A al 50 % durante 2 s con watchdog |
@@ -123,7 +127,7 @@ Las cuatro plantillas base se comprobaron con
 LVGL 9.6. Las cuatro de módulos se comprobaron contra los headers publicados de
 kode-sdk v0.1.6 y de los SDK de módulo (Camera v0.1.2, Mesh v0.1.1, Robotics
 v0.1.1, F\*CK v0.2.3). GitHub Actions compiló las doce plantillas de v1.8.1 para ESP32-P4
-con ESP-IDF 6.1.1. Para compilar las dieciséis plantillas usa `scripts/ci-build.sh`.
+con ESP-IDF 6.1.1. Para compilar las veinte plantillas usa `scripts/ci-build.sh`.
 [Pruebas y publicación](ci/README.md) con GitHub Actions.
 `scripts/check-docs.sh --update` refresca la base de las URLs de docs.
 

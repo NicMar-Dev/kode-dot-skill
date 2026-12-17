@@ -1,6 +1,6 @@
 # Kode Dot app templates
 
-Sixteen complete ESP-IDF projects to copy instead of starting from an empty
+Twenty complete ESP-IDF projects to copy instead of starting from an empty
 folder: four base templates, four sensor/network examples, four audio/storage examples and four module templates. All are
 written against **kode SDK v0.1.6** and **ESP-IDF 6.1**.
 
@@ -18,6 +18,10 @@ written against **kode SDK v0.1.6** and **ESP-IDF 6.1**.
 | `app_recorder/` | Record up to ten seconds and save a new WAV file. | kode_screen + microSD |
 | `app_file_manager/` | Browse microSD folders and inspect file sizes. | kode_screen + microSD |
 | `app_data_logger/` | Log three acceleration axes to a new CSV file. | kode_screen + microSD |
+| `app_nfc_reader/` | NFC reader | kode_screen |
+| `app_nfc_writer/` | NFC writer | kode_screen |
+| `app_ir_remote/` | IR remote | kode_screen |
+| `app_ir_learning/` | IR learning | kode_screen |
 | `app_camera/` | button-triggered 800 x 600 JPEG to `/sdcard/photo.jpg` | Camera on J3, task loop |
 | `app_mesh/` | receive-only 868 MHz SF9 LoRa, packet RSSI/SNR/CRC log | Mesh on J3, task loop |
 | `app_robotics/` | watchdog-fed motor A at 50 % for 2 s on button | Robotics on J3, task loop |
