@@ -16,10 +16,10 @@ jobs:
     outputs:
       templates: ${{ steps.matrix.outputs.templates }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - run: python -m pip install pyyaml
@@ -28,7 +28,12 @@ jobs:
         run: |
           echo "templates=$(python -c 'import json,pathlib; print(json.dumps(sorted(p.name for p in pathlib.Path("assets").glob("app_*") if p.is_dir())))')" >> "$GITHUB_OUTPUT"
       - run: bash scripts/package.sh && (cd dist && sha256sum -c SHA256SUMS)
-      - uses: actions/upload-artifact@v4
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - run: npm install --global @openai/codex@0.178.0
+      - run: python scripts/test-package.py
+      - uses: actions/upload-artifact@v6
         with:
           name: distribution
           path: |
@@ -47,7 +52,7 @@ jobs:
         template: ${{ fromJSON(needs.validate.outputs.templates) }}
     container: espressif/idf:v6.1.1
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - shell: bash
@@ -64,10 +69,10 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: distribution
           path: dist

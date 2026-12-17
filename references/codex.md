@@ -80,3 +80,29 @@ The generator copies a template. Ask Codex to implement and test the behavior.
 |---|---|---|
 | OpenCode | `~/.config/opencode/skills/kode-dot/` | `.opencode/skills/kode-dot/` |
 | Claude Code | `~/.claude/skills/kode-dot/` | `.claude/skills/kode-dot/` |
+
+## Diagnósticos / Diagnostics
+
+| Command | Español | English |
+|---|---|---|
+| `doctor.py` | Comprueba la terminal activa y muestra herramientas ausentes. | Check the active shell for missing tools. |
+| `inspect-app.py <ruta>` | Inspecciona CMake, destino y dependencias sin ejecutar la app. | Inspect CMake files, target and dependencies without running the app. |
+| `audit.py` | Valida la skill y consulta versiones y documentación. | Validate the skill and check releases and documentation. |
+
+Los tres aceptan `--json`. El código 0 indica éxito, 1 indica hallazgos y
+2 indica una comprobación incompleta o argumentos incorrectos. Una versión
+distinta puede seguir siendo compatible. La inspección requiere PyYAML.
+La auditoría requiere Bash y permite `--offline` para omitir consultas externas.
+
+All three accept `--json`. Exit 0 means success, 1 reports findings and 2
+indicates an incomplete check or invalid arguments. A different version can
+still be compatible. Inspection requires PyYAML. Auditing requires Bash and
+accepts `--offline` to skip external checks.
+
+> $kode-dot Previsualiza una app de movimiento llamada nivel con la plantilla imu. No escribas archivos.
+
+> $kode-dot Diagnose the first build error in this app and preserve its SDK pin.
+
+> $kode-dot Compara el SDK actual con v0.1.6 y explica qué cambios requiere la migración antes de editar.
+
+> $kode-dot Add a reset button to this counter without changing its renderer.

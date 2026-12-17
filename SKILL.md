@@ -65,6 +65,24 @@ target device and app partition are known.
 Start with the plain loop unless the app needs a real UI or concurrency.
 `kode_screen` is limited: 32 widgets, 4 canvases, text, value, button, PNG.
 
+## Choose a workflow
+
+Run scripts by absolute path from the loaded skill. Use the user's language.
+
+- **Create / crear** — list keys with `new-app.py --list`. Choose minimal_c
+  for a counter, canvas for drawing, lvgl_ui for multi-screen controls, imu
+  for motion or the named module for J3. Preview the same arguments with
+  `--dry-run` before generating. Implement the requested behavior after copying.
+- **Modify / modificar** — run `inspect-app.py <project> --json`. Keep the
+  renderer and pins. A difference from the reviewed version is advisory.
+- **Migrate / migrar** — compare the original SDK with the requested release
+  in `references/versions.md`, check module dependencies and API differences,
+  then inspect and build again. Keep unrelated project settings intact.
+- **Debug / depurar** — run `doctor.py --json` in the active shell. Check
+  missing CMake registrations and the target before resolving dependency
+  errors. For memory failures inspect the linker map and RAM diagnostics.
+  Consult `references/troubleshooting.md` before changing configuration.
+
 ## Start from the user's project
 
 - **Existing app** — inspect root and main CMake files, SDK pins, sdkconfig.defaults
@@ -181,7 +199,11 @@ module component in `main/idf_component.yml`; see each template and
 | `scripts/ci-build.sh` | builds every `assets/app_*` template with ESP-IDF 6.1.1 for `esp32p4` |
 | `scripts/validate.sh` | checks links, JSON/YAML, fences and script syntax |
 | `scripts/package.sh` | rebuilds the ZIP, tar.gz, single Markdown and checksums |
-| `ci/github-actions-build.yml` | ready-to-enable GitHub Actions workflow; see `ci/README.md` |
+| `scripts/doctor.py` | checks the active ESP-IDF build environment |
+| `scripts/inspect-app.py` | reads a project without running its code |
+| `scripts/audit.py` | runs local validation and optional upstream checks |
+| `scripts/test-package.py` | checks archive parity and Codex discovery |
+| `ci/README.md` | CI, weekly audit and tag release procedure |
 
 ## Provenance and working with the person
 

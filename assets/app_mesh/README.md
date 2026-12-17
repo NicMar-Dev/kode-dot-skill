@@ -63,8 +63,8 @@ idf.py -p /dev/cu.usbmodem* flash monitor
 Mesh SDK v0.1.1 validation: the module was found, the radio was begun, both
 bands received and GNSS NMEA streamed on a module; **transmitting has not
 been run on a module with this version**. This template is receive-only and
-was checked against the v0.1.1 headers, but it has not been built with
-ESP-IDF or run on a board in this environment.
+was checked against the v0.1.1 headers and built for ESP32-P4
+with ESP-IDF 6.1.1 in CI. Hardware testing remains pending.
 
 ## References
 

@@ -54,7 +54,7 @@ python3 scripts/new-app.py ../contador --title "Contador" --description "Cuenta 
 | `references/` | Focused references (API, C, UI, AO, `kode_sys`, Kody/Lottie packs, hardware, testing, console, module recipes, publishing, versions…) |
 | `assets/` | eight complete ESP-IDF projects: four base templates and four module templates |
 | `scripts/` | macOS setup/preflight, upstream and full-docs checks, CI build, packaging |
-| `ci/` | prepared GitHub Actions workflow and activation notes (`ci/README.md`) |
+| `ci/` | Builds, weekly audits and publishing with GitHub Actions |
 | `VERSION`, `CHANGELOG.md`, `LAST_VERIFIED` | release metadata |
 | `scripts/validate.sh` | local validation (metadata, links, JSON/YAML, scripts) |
 
@@ -86,6 +86,20 @@ accepts the newest release or the one before it, so both pass. The differences
 that break code — J3 pins `1–14` vs `IO8–IO21`, HTTP signatures, NFC limits,
 audio limits — are in [`references/versions.md`](references/versions.md).
 
+## Diagnostics and preview
+
+From the skill root with Python 3.8+ and PyYAML. Replace the example app path.
+
+```bash
+python3 scripts/doctor.py --json
+python3 scripts/new-app.py --list
+python3 scripts/new-app.py ../demo --template imu --dry-run
+python3 scripts/inspect-app.py ../contador --json
+python3 scripts/audit.py --offline --json
+```
+
+Omit `--offline` to check upstream sources. [Examples and exit codes](references/codex.md).
+
 ## Validate
 
 ```bash
@@ -100,10 +114,9 @@ The four base templates were checked with
 `gcc -fsyntax-only -Wall -Wextra -Werror` against the real v0.1.6 headers and
 LVGL 9.6. The four module templates were checked against the published
 kode-sdk v0.1.6 and module SDK headers (Camera v0.1.2, Mesh v0.1.1, Robotics
-v0.1.1, F\*CK v0.2.3). Codex built `app_minimal_c` and `app_camera` for ESP32-P4 with
+v0.1.1, F\*CK v0.2.3). GitHub Actions built all eight templates for ESP32-P4 with
 ESP-IDF 6.1.1. Run `scripts/ci-build.sh` to build all eight templates.
-`ci/github-actions-build.yml` is ready to enable after
-`gh auth refresh -h github.com -s workflow` (see `ci/README.md`).
+[Testing and publishing](ci/README.md) with GitHub Actions.
 `scripts/check-docs.sh --update` refreshes the docs baseline. Then run `python3 scripts/docs-index.py`.
 
 ## Licence
