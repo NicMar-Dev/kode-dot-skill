@@ -52,7 +52,7 @@ python3 scripts/new-app.py ../contador --title "Contador" --description "Cuenta 
 |---|---|
 | `SKILL.md` | el router: placa, formas de app, inicio rápido, reglas duras, tabla de tareas |
 | `references/` | Referencias (API, C, UI, AO, `kode_sys`, packs Kody/Lottie, hardware, pruebas, consola, recetas de módulos, publicación, versiones…) |
-| `assets/` | ocho proyectos ESP-IDF completos: cuatro base y cuatro de módulos |
+| `assets/` | doce proyectos ESP-IDF con sensores, redes y módulos |
 | `scripts/` | setup/preflight de macOS, comprobación de upstream y docs, build CI, empaquetado |
 | `ci/` | Compilación, auditoría semanal y publicación con GitHub Actions |
 | `VERSION`, `CHANGELOG.md`, `LAST_VERIFIED` | versión y fecha |
@@ -65,6 +65,10 @@ python3 scripts/new-app.py ../contador --title "Contador" --description "Cuenta 
 | `assets/app_canvas/` | pelota en el canvas completo, repintado parcial |
 | `assets/app_lvgl_ui/` | `kscreen` + LVGL + `kui`: pills, nivel, sheet |
 | `assets/app_imu/` | lectura del IMU con comprobación de `NAN` |
+| `assets/app_dashboard/` | Panel LVGL con batería, rumbo y aceleración |
+| `assets/app_wifi_http/` | Consulta HTTPS y lectura de JSON |
+| `assets/app_mqtt/` | Telemetría MQTT con envío y recepción |
+| `assets/app_ble/` | Explorador Bluetooth LE con señal RSSI |
 | `assets/app_camera/` | Camera OV5640: botón superior guarda un JPEG en `/sdcard/photo.jpg` |
 | `assets/app_mesh/` | Mesh: LoRa 868 MHz SF9 solo recepción, estadísticas de paquetes |
 | `assets/app_robotics/` | Robotics: motor A al 50 % durante 2 s con watchdog |
@@ -114,8 +118,8 @@ Las cuatro plantillas base se comprobaron con
 `gcc -fsyntax-only -Wall -Wextra -Werror` contra los headers reales de v0.1.6 y
 LVGL 9.6. Las cuatro de módulos se comprobaron contra los headers publicados de
 kode-sdk v0.1.6 y de los SDK de módulo (Camera v0.1.2, Mesh v0.1.1, Robotics
-v0.1.1, F\*CK v0.2.3). GitHub Actions compiló las ocho plantillas para ESP32-P4
-con ESP-IDF 6.1.1. Para compilar las ocho plantillas usa `scripts/ci-build.sh`.
+v0.1.1, F\*CK v0.2.3). GitHub Actions compiló las doce plantillas para ESP32-P4
+con ESP-IDF 6.1.1. Para compilar las doce plantillas usa `scripts/ci-build.sh`.
 [Pruebas y publicación](ci/README.md) con GitHub Actions.
 `scripts/check-docs.sh --update` refresca la base de las URLs de docs.
 

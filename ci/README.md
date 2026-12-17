@@ -63,7 +63,7 @@ build anything.
 ## GitHub Actions
 
 The source repository defines Kode Dot CI in `.github/workflows/kode-build.yml`.
-Pull requests to main, pushes to main, manual runs and version tags validate
+Pull requests to any branch, pushes to main, manual runs and version tags validate
 the skill, compare ZIP and tar.gz, and test discovery with Codex CLI in an
 isolated project. Each template then builds in the ESP-IDF 6.1.1 container.
 Check individual jobs for the first compiler error. Jobs run independently.

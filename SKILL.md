@@ -71,7 +71,8 @@ Run scripts by absolute path from the loaded skill. Use the user's language.
 
 - **Create / crear** — list keys with `new-app.py --list`. Choose minimal_c
   for a counter, canvas for drawing, lvgl_ui for multi-screen controls, imu
-  for motion or the named module for J3. Preview the same arguments with
+  for motion, dashboard for live LVGL sensors, wifi_http for JSON, mqtt for
+  telemetry, ble for discovery or the named module for J3. Preview the same arguments with
   `--dry-run` before generating. Implement the requested behavior after copying.
 - **Modify / modificar** — run `inspect-app.py <project> --json`. Keep the
   renderer and pins. A difference from the reviewed version is advisory.
@@ -177,6 +178,10 @@ Use `references/index.md` for local guides, `references/official.md` for officia
 | `assets/app_canvas/` | full-glass bouncing ball, partial repaint |
 | `assets/app_lvgl_ui/` | `kscreen` + LVGL + `kui`: pills, level, sheet |
 | `assets/app_imu/` | IMU readout with `kode_screen` |
+| `assets/app_dashboard/` | LVGL battery, heading and live acceleration bars |
+| `assets/app_wifi_http/` | HTTPS GET and JSON title parsing |
+| `assets/app_mqtt/` | MQTT battery publishing and inbox |
+| `assets/app_ble/` | Bluetooth LE scanner with RSSI |
 | `assets/app_camera/` | Camera OV5640: top-button JPEG to `/sdcard/photo.jpg` |
 | `assets/app_mesh/` | Mesh: receive-only 868 MHz SF9 LoRa, packet stats |
 | `assets/app_robotics/` | Robotics: watchdog-fed motor A 50 % for 2 s on button |
