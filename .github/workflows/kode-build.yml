@@ -1,0 +1,93 @@
+name: Kode Dot CI
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    outputs:
+      templates: ${{ steps.matrix.outputs.templates }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pyyaml
+      - run: bash scripts/validate.sh
+      - id: matrix
+        run: |
+          echo "templates=$(python -c 'import json,pathlib; print(json.dumps(sorted(p.name for p in pathlib.Path("assets").glob("app_*") if p.is_dir())))')" >> "$GITHUB_OUTPUT"
+      - run: bash scripts/package.sh && (cd dist && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: distribution
+          path: |
+            dist/*.zip
+            dist/*.tar.gz
+            dist/*.md
+            dist/SHA256SUMS
+
+  build:
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        template: ${{ fromJSON(needs.validate.outputs.templates) }}
+    container: espressif/idf:v6.1.1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - shell: bash
+        env:
+          TEMPLATE: ${{ matrix.template }}
+        run: |
+          source "$IDF_PATH/export.sh"
+          bash scripts/ci-build.sh --skip-validate "$TEMPLATE"
+
+  publish:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: [validate, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: distribution
+          path: dist
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="$GITHUB_REF_NAME"
+          version=$(cat VERSION)
+          test "$tag" = "v$version"
+          (cd dist && sha256sum -c SHA256SUMS)
+          awk -v v="$version" '/^## / {if (found) exit; found=($2==v); next} found' CHANGELOG.md > notes.md
+          grep -q '[^[:space:]]' notes.md
+          if gh release view "$tag" --json isDraft --jq .isDraft > draft; then
+            grep -qx true draft
+          else
+            gh release create "$tag" --verify-tag --draft --title "kode-dot skill $tag" --notes-file notes.md
+          fi
+          gh release upload "$tag" dist/* --clobber
+          gh release download "$tag" --dir verify
+          cmp dist/SHA256SUMS verify/SHA256SUMS
+          (cd verify && sha256sum -c SHA256SUMS)
+          gh release edit "$tag" --draft=false --latest
