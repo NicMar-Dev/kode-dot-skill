@@ -32,7 +32,48 @@ for line in (root / "LAST_VERIFIED").read_text(encoding="utf-8").splitlines():
     if key.endswith("-sdk"):
         pins[key] = value
 
-for template in sorted((root / "assets").glob("app_*")):
+templates = sorted(p for p in (root / "assets").glob("app_*") if p.is_dir())
+expected = {p.name for p in templates}
+
+# Only count the folder column. Mentions in examples or routing tables
+# must not hide a missing template entry.
+for index in ("README.md", "README.es.md", "SKILL.md", "assets/README.md", "references/index.md"):
+    path = root / index
+    if not path.is_file():
+        errors.append(f"{index}: missing template index")
+        continue
+    folders = set()
+    for line in path.read_text(encoding="utf-8").splitlines():
+        cells = line.strip().split("|", 2)
+        if len(cells) != 3 or cells[0]:
+            continue
+        cell = cells[1].strip()
+        if index == "references/index.md":
+            match = re.fullmatch(r"\[assets/(app_[^/]+)/\]\(\.\./assets/\1/\)", cell)
+        elif index == "assets/README.md":
+            match = re.fullmatch(r"`(app_[^/]+)/`", cell)
+        else:
+            match = re.fullmatch(r"`assets/(app_[^/]+)/`", cell)
+        if match:
+            name = match[1]
+            if name in folders:
+                errors.append(f"{index}: duplicate template row for {name}")
+            folders.add(name)
+    for name in sorted(expected - folders):
+        errors.append(f"{index}: missing template row for {name}")
+    for name in sorted(folders - expected):
+        errors.append(f"{index}: unknown template {name}")
+
+for template in templates:
+    defaults = template / "sdkconfig.defaults"
+    if not defaults.is_file():
+        errors.append(f"{defaults}: missing configuration")
+    else:
+        with defaults.open(encoding="utf-8") as config:
+            header = config.readline().split()
+        if header[:2] != ["#", template.name]:
+            errors.append(f"{defaults}: expected header starting with '# {template.name}'")
+
     path = template / "main/idf_component.yml"
     try:
         deps = yaml.safe_load(path.read_text(encoding="utf-8"))["dependencies"]
