@@ -27,9 +27,11 @@ archives. The standalone Markdown is for reference.
 
 ## 1. Comprobar sin modificar
 
-Desde la raíz, ejecuta `bash scripts/check-upstream.sh`. Compara las versiones
-y etiquetas con [LAST_VERIFIED](../LAST_VERIFIED). El comando incluye el
-análisis del mapa web. Para revisar solo la documentación usa
+Desde la raíz, ejecuta `bash scripts/check-upstream.sh`. El comando compara las versiones
+publicadas y el pin de la plantilla con [LAST_VERIFIED](../LAST_VERIFIED). El comando incluye el
+análisis del mapa web. Devuelve 0 si las comprobaciones pasan, 1 si hay
+diferencias o fallos de páginas y 2 si no se completa una consulta de versiones
+o una comprobación general. Revisa manualmente el texto de B1. Para revisar solo la documentación usa
 `bash scripts/check-docs.sh`. Si una fuente aparece como “unavailable”, vuelve
 a consultarla antes de marcarla como verificada. Un error 429 requiere esperar.
 
@@ -72,7 +74,9 @@ Markdown y SHA256SUMS. Verifica las descargas y comunica las pruebas pendientes.
 
 ## English quick reference
 
-Run `bash scripts/check-upstream.sh` and compare releases with LAST_VERIFIED.
+Run `bash scripts/check-upstream.sh` to compare releases and the template pin with
+LAST_VERIFIED. Exit 1 flags drift or failed pages. Exit 2 flags incomplete
+upstream checks. Review the printed B1 rule manually.
 Review changed pages and update the linked guides before accepting a new
 baseline. Run the commands in sections 2 and 3 in order. Skip section 2 when
 the sitemap and hashes are unchanged. Keep release tags aligned with VERSION.

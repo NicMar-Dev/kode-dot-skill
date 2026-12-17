@@ -24,6 +24,38 @@ version = (root / "VERSION").read_text(encoding="utf-8").strip()
 if not re.fullmatch(r"\d+\.\d+\.\d+", version):
     errors.append(f"VERSION is not semver: {version!r}")
 
+# Bundled templates track the reviewed pins, even when the catalog also
+# accepts an older release. Leave user projects outside this check.
+pins = {}
+for line in (root / "LAST_VERIFIED").read_text(encoding="utf-8").splitlines():
+    key, _, value = line.partition(": ")
+    if key.endswith("-sdk"):
+        pins[key] = value
+
+for template in sorted((root / "assets").glob("app_*")):
+    path = template / "main/idf_component.yml"
+    try:
+        deps = yaml.safe_load(path.read_text(encoding="utf-8"))["dependencies"]
+        module = template.name[4:]
+        required = {"kodediy/kode"}
+        if f"kode-{module}-sdk" in pins:
+            required.add(f"kodediy/{module}")
+        for missing in required.difference(deps):
+            errors.append(f"{path}: missing {missing}")
+        for name, spec in deps.items():
+            if not name.startswith("kodediy/"):
+                continue
+            component = name.split("/", 1)[1]
+            repo = f"kode-{component}-sdk"
+            if repo not in pins:
+                repo = "kode-sdk"
+            expected = {"git": f"https://github.com/kodediy/{repo}.git",
+                        "path": f"components/{component}", "version": pins[repo]}
+            if "override_path" in spec or any(spec.get(k) != v for k, v in expected.items()):
+                errors.append(f"{path}: {name} must match {expected} without override_path")
+    except (OSError, KeyError, TypeError, AttributeError, yaml.YAMLError) as exc:
+        errors.append(f"{path}: invalid dependency manifest: {exc}")
+
 for path in root.rglob("*.json"):
     try:
         json.loads(path.read_text(encoding="utf-8"))

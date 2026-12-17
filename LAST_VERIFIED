@@ -1,4 +1,4 @@
-date: 2026-12-16
+date: 2026-12-17
 kode-sdk: v0.1.6
 kodeos: v0.1.6
 kode-emu: v0.5.0 (esp-emu 1.6.0)
@@ -7,5 +7,5 @@ kode-camera-sdk: v0.1.2
 kode-mesh-sdk: v0.1.1
 kode-robotics-sdk: v0.1.1
 esp-idf: v6.1.1
-docs: 2026-12-16 (176 sitemap URLs; 174 .md pages hashed in scripts/docs-manifest.tsv; 2 landing URLs without .md; site snippets still v0.1.5)
+docs: 2026-12-17 (176 sitemap URLs; 174 .md pages hashed in scripts/docs-manifest.tsv; 2 landing URLs without .md; site snippets still v0.1.5)
 template: kode-app-template main (pins v0.1.5)

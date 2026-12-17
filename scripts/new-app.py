@@ -21,8 +21,8 @@ title = dest.name if args.title is None else args.title.strip()
 if not title.isprintable() or not 1 <= len(title.encode()) <= 31:
     parser.error("Use a printable title of 1–31 UTF-8 bytes")
 source = templates[args.template]
-if source in dest.parents:
-    parser.error("Choose a destination outside the source template")
+if assets in dest.resolve().parents:
+    parser.error("Choose a destination outside the bundled assets directory")
 
 def read(path):
     return (source / path).read_text(encoding="utf-8")

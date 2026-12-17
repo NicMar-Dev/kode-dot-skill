@@ -16,7 +16,7 @@ publishing.
 > repositories. It is **not an official Kode product**. Verify a pin, a limit
 > or a call against the SDK tag before relying on it. See [NOTICE.md](NOTICE.md).
 
-**Last verified: 2026-12-16 · kode-sdk v0.1.6 · KodeOS v0.1.6.**
+**Last verified: 2026-12-17 · kode-sdk v0.1.6 · KodeOS v0.1.6.**
 
 ## Install in Codex
 
@@ -90,7 +90,7 @@ audio limits — are in [`references/versions.md`](references/versions.md).
 
 ```bash
 bash scripts/validate.sh                # metadata, links, JSON/YAML, scripts
-bash scripts/check-upstream.sh          # releases, template pin, module tags, docs
+bash scripts/check-upstream.sh          # releases, template pin, module releases, docs
 bash scripts/check-docs.sh              # all docs URLs vs scripts/docs-manifest.tsv
 bash scripts/ci-build.sh                # real ESP-IDF 6.1.1 build of every assets/app_* template
 bash scripts/package.sh                 # ZIP + tar.gz + single Markdown
@@ -100,7 +100,7 @@ The four base templates were checked with
 `gcc -fsyntax-only -Wall -Wextra -Werror` against the real v0.1.6 headers and
 LVGL 9.6. The four module templates were checked against the published
 kode-sdk v0.1.6 and module SDK headers (Camera v0.1.2, Mesh v0.1.1, Robotics
-v0.1.1, F\*CK v0.2.3). Codex built `app_minimal_c` for ESP32-P4 with
+v0.1.1, F\*CK v0.2.3). Codex built `app_minimal_c` and `app_camera` for ESP32-P4 with
 ESP-IDF 6.1.1. Run `scripts/ci-build.sh` to build all eight templates.
 `ci/github-actions-build.yml` is ready to enable after
 `gh auth refresh -h github.com -s workflow` (see `ci/README.md`).

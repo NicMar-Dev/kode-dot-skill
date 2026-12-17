@@ -1,6 +1,6 @@
 # Versions and compatibility
 
-Last verified: **2026-12-16**.
+Last verified: **2026-12-17**.
 
 | Thing | Version |
 |---|---|
@@ -10,7 +10,7 @@ Last verified: **2026-12-16**.
 | kode-emu | [v0.5.0](https://github.com/kodediy/kode-emu/releases/tag/v0.5.0) (esp-emu 1.6.0) |
 | ESP-IDF | **v6.1.1** (v6.1 or later) |
 | C5 firmware | **kode_c5 v0.1.4** (works with 0.1.4 or later) |
-| Docs site | 2026-12-16 (full baseline: 176 sitemap URLs, 174 Markdown pages hashed in `scripts/docs-manifest.tsv`; 2 landing URLs have no `.md`), still shows **v0.1.5** |
+| Docs site | 2026-12-17 (full baseline: 176 sitemap URLs, 174 Markdown pages hashed in `scripts/docs-manifest.tsv`; 2 landing URLs have no `.md`), still shows **v0.1.5** |
 | Catalog rules | `kode-apps/develop`, B1: newest release **or the one before** |
 
 ## Upstream `main` / `develop` ahead of the release

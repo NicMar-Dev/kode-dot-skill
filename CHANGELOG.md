@@ -3,8 +3,17 @@
 All notable changes to this skill. The format follows Keep a Changelog and
 SemVer.
 
-## Unreleased
+## 1.6.0 — 2026-12-17
 
+- Rechecked 176 sitemap entries, 174 Markdown hashes, two HTML landing pages,
+  the upstream template pin, catalog rule B1 and seven published releases.
+  SDK and module versions remain unchanged.
+- Compare upstream releases and the template pin with LAST_VERIFIED. Return
+  a nonzero status on drift or failed queries and show the full catalog rule.
+- Check bundled dependency pins offline. Reject generator destinations within
+  bundled assets, including symlink aliases.
+
+- Built app_camera for ESP32-P4 with ESP-IDF 6.1.1. Hardware testing remains pending.
 - Add Codex interface metadata, bilingual installation and invocation examples,
   workspace guidance, package support and metadata validation.
 

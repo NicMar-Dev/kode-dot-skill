@@ -12,7 +12,7 @@ The Kode Dot is a pocket ESP32-P4 handheld running **KodeOS**. An app is a
 kode SDK, calls `kode_init()` and runs on the board. KodeOS installs the built
 `.bin` into its apps region and starts it; any reset returns to KodeOS.
 
-**Last verified: 2026-12-16, kode-sdk v0.1.6.** The docs site and the upstream
+**Last verified: 2026-12-17, kode-sdk v0.1.6.** The docs site and the upstream
 template still show v0.1.5 in places. Check the project's pin before writing a
 pin number or a limit:
 
@@ -176,7 +176,7 @@ module component in `main/idf_component.yml`; see each template and
 | `scripts/new-app.py` | creates a project from a bundled template |
 | `scripts/macos-setup.sh` | installs ESP-IDF 6.1.1 + Rust + kode-emu and builds the template |
 | `scripts/macos-preflight.sh` | read-only check on the Mac |
-| `scripts/check-upstream.sh` | prints the latest SDK, template pin, module tags and runs the full docs check |
+| `scripts/check-upstream.sh` | checks published releases and the template pin against LAST_VERIFIED and verifies the docs baseline |
 | `scripts/check-docs.sh` | compares all docs URLs with `scripts/docs-manifest.tsv` (`--update` refreshes) |
 | `scripts/ci-build.sh` | builds every `assets/app_*` template with ESP-IDF 6.1.1 for `esp32p4` |
 | `scripts/validate.sh` | checks links, JSON/YAML, fences and script syntax |

@@ -16,7 +16,7 @@ F\*CK, packs de animación Kody/Lottie, pruebas y publicación.
 > Verifica un pin, un límite o una llamada contra el tag del SDK antes de
 > confiar en ella. Ver [NOTICE.md](NOTICE.md).
 
-**Última verificación: 2026-12-16 · kode-sdk v0.1.6 · KodeOS v0.1.6.**
+**Última verificación: 2026-12-17 · kode-sdk v0.1.6 · KodeOS v0.1.6.**
 
 ## Instalar en Codex
 
@@ -100,7 +100,7 @@ Las cuatro plantillas base se comprobaron con
 `gcc -fsyntax-only -Wall -Wextra -Werror` contra los headers reales de v0.1.6 y
 LVGL 9.6. Las cuatro de módulos se comprobaron contra los headers publicados de
 kode-sdk v0.1.6 y de los SDK de módulo (Camera v0.1.2, Mesh v0.1.1, Robotics
-v0.1.1, F\*CK v0.2.3). En Codex se compiló `app_minimal_c` para ESP32-P4
+v0.1.1, F\*CK v0.2.3). En Codex se compilaron `app_minimal_c` y `app_camera` para ESP32-P4
 con ESP-IDF 6.1.1. Para compilar las ocho plantillas usa `scripts/ci-build.sh`.
 `ci/github-actions-build.yml` queda listo para activar tras
 `gh auth refresh -h github.com -s workflow` (ver `ci/README.md`).

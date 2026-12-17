@@ -65,8 +65,8 @@ and `settings` examples ran on a module, while `viewer`, `video`,
 `console_actions`, a v1.1 module and the movie audio offset against picture
 had not run on a module with this version when reviewed. This template uses
 the task-layer preview photo-save path; it was checked against the v0.1.2
-headers, but it has not been built with ESP-IDF or run on a board in this
-environment.
+headers and built with ESP-IDF 6.1.1 for ESP32-P4. This template has
+not been tested on a board in this environment.
 
 ## References
 

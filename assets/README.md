@@ -70,8 +70,8 @@ The four base templates are checked against the v0.1.6 headers (`kode.h`,
 `gcc -fsyntax-only -Wall -Wextra -Werror`. The four module templates are
 checked against the published kode-sdk v0.1.6 and module SDK headers (Camera
 v0.1.2, Mesh v0.1.1, Robotics v0.1.1, F\*CK v0.2.3) and the existing
-`scripts/validate.sh` checks. None has been linked with ESP-IDF in this
-environment because ESP-IDF is not installed here; run
+`scripts/validate.sh` checks. Codex built `app_minimal_c` and `app_camera` with
+ESP-IDF 6.1.1 for ESP32-P4. Hardware behavior remains unverified. Run
 `scripts/ci-build.sh` (ESP-IDF 6.1.1, target `esp32p4`) or enable
 `ci/github-actions-build.yml` (see `ci/README.md`) for the real `idf.py build`
 of every template. The macOS setup script builds the minimal template.

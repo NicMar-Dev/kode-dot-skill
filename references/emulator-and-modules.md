@@ -2,7 +2,7 @@
 
 Source: <https://github.com/kodediy/kode-emu>, the module SDK repositories, and
 <https://github.com/kodediy/kode-apps/blob/develop/RULES.md>. Reviewed
-2026-12-16.
+2026-12-17.
 
 ## kode-emu — run the Dot without the board
 
