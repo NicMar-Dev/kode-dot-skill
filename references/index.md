@@ -23,6 +23,7 @@ not read them all for one task.
 | Use NFC, RFID or infrared | [standard-api.md](standard-api.md), [recipes.md](recipes.md) |
 | Play/stream or record audio | [standard-api.md](standard-api.md), [recipes.md](recipes.md) |
 | Rest parts of the board or sleep/power off | [recipes.md](recipes.md), [power-and-security.md](power-and-security.md) |
+| Start from a sensor or network template | [app_dashboard](../assets/app_dashboard/), [app_wifi_http](../assets/app_wifi_http/), [app_mqtt](../assets/app_mqtt/), [app_ble](../assets/app_ble/) |
 | Use a Camera, Mesh, Robotics or F\*CK module | [module-recipes.md](module-recipes.md), [emulator-and-modules.md](emulator-and-modules.md), [assets/README.md](../assets/README.md) |
 | Run without a board | [emulator-and-modules.md](emulator-and-modules.md) |
 | Debug a build, a boot loop, a black screen or a refused call | [troubleshooting.md](troubleshooting.md), [testing-and-tools.md](testing-and-tools.md) |
@@ -64,6 +65,10 @@ not read them all for one task.
 | [assets/app_canvas/](../assets/app_canvas/) | full-glass canvas, partial repaint |
 | [assets/app_lvgl_ui/](../assets/app_lvgl_ui/) | `kscreen` + LVGL + `kui`: pills, level, sheet |
 | [assets/app_imu/](../assets/app_imu/) | IMU readout with `kode_screen` |
+| [assets/app_dashboard/](../assets/app_dashboard/) | LVGL battery, heading and live acceleration bars |
+| [assets/app_wifi_http/](../assets/app_wifi_http/) | HTTPS GET and JSON title parsing |
+| [assets/app_mqtt/](../assets/app_mqtt/) | MQTT battery publishing and inbox |
+| [assets/app_ble/](../assets/app_ble/) | Bluetooth LE scanner with RSSI |
 | [assets/app_camera/](../assets/app_camera/) | Camera: button-triggered JPEG |
 | [assets/app_mesh/](../assets/app_mesh/) | Mesh: receive-only LoRa |
 | [assets/app_robotics/](../assets/app_robotics/) | Robotics: watchdog-fed motor demo |

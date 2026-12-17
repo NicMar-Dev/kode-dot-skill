@@ -3,6 +3,15 @@
 All notable changes to this skill. The format follows Keep a Changelog and
 SemVer.
 
+## 1.8.1 — 2026-12-17
+
+### Fixed
+
+- `references/index.md`: added `app_dashboard`, `app_wifi_http`, `app_mqtt`
+  and `app_ble` to the intent routing and Templates table.
+- `assets/app_dashboard/sdkconfig.defaults`: corrected the header comment
+  from `app_minimal_c` to `app_dashboard`.
+
 ## 1.8.0 — 2026-12-17
 
 - Add four standalone templates for an LVGL sensor dashboard, HTTPS JSON,
