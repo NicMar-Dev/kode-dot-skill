@@ -118,7 +118,7 @@ Las cuatro plantillas base se comprobaron con
 `gcc -fsyntax-only -Wall -Wextra -Werror` contra los headers reales de v0.1.6 y
 LVGL 9.6. Las cuatro de módulos se comprobaron contra los headers publicados de
 kode-sdk v0.1.6 y de los SDK de módulo (Camera v0.1.2, Mesh v0.1.1, Robotics
-v0.1.1, F\*CK v0.2.3). GitHub Actions compiló las ocho plantillas originales para ESP32-P4
+v0.1.1, F\*CK v0.2.3). GitHub Actions compiló las doce plantillas para ESP32-P4
 con ESP-IDF 6.1.1. Para compilar las doce plantillas usa `scripts/ci-build.sh`.
 [Pruebas y publicación](ci/README.md) con GitHub Actions.
 `scripts/check-docs.sh --update` refresca la base de las URLs de docs.

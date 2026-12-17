@@ -6,7 +6,7 @@ SemVer.
 ## 1.8.0 — 2026-12-17
 
 - Add four standalone templates for an LVGL sensor dashboard, HTTPS JSON,
-  MQTT telemetry and BLE discovery. Keep connection settings out of source.
+  MQTT telemetry and BLE discovery. Use saved Wi-Fi networks without embedding credentials.
 - Exercise all twelve projects in the generator and CI matrix.
 - Include setup instructions and manual test scenarios in English and Spanish.
 

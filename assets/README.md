@@ -74,7 +74,7 @@ The four base templates are checked against the v0.1.6 headers (`kode.h`,
 `gcc -fsyntax-only -Wall -Wextra -Werror`. The four module templates are
 checked against the published kode-sdk v0.1.6 and module SDK headers (Camera
 v0.1.2, Mesh v0.1.1, Robotics v0.1.1, F\*CK v0.2.3) and the existing
-`scripts/validate.sh` checks. GitHub Actions built the original eight templates with
+`scripts/validate.sh` checks. GitHub Actions built all twelve templates with
 ESP-IDF 6.1.1 for ESP32-P4. Hardware behavior remains unverified. Run
 `scripts/ci-build.sh` (ESP-IDF 6.1.1, target `esp32p4`) or use
 GitHub Actions (see `ci/README.md`) for the real `idf.py build`

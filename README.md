@@ -118,7 +118,7 @@ The four base templates were checked with
 `gcc -fsyntax-only -Wall -Wextra -Werror` against the real v0.1.6 headers and
 LVGL 9.6. The four module templates were checked against the published
 kode-sdk v0.1.6 and module SDK headers (Camera v0.1.2, Mesh v0.1.1, Robotics
-v0.1.1, F\*CK v0.2.3). GitHub Actions built the original eight templates for ESP32-P4 with
+v0.1.1, F\*CK v0.2.3). GitHub Actions built all twelve templates for ESP32-P4 with
 ESP-IDF 6.1.1. Run `scripts/ci-build.sh` to build all twelve templates.
 [Testing and publishing](ci/README.md) with GitHub Actions.
 `scripts/check-docs.sh --update` refreshes the docs baseline. Then run `python3 scripts/docs-index.py`.

@@ -11,6 +11,15 @@ KODE_APP_MANIFEST("MQTT telemetry", "wireless");
 #define INBOX "kode/demo/in"
 #define OUTBOX "kode/demo/battery"
 
+// Set once before listener registration. Never replace the screen.
+static kode_widget_t last;
+
+static void on_message(const kode_event_t *event)
+{
+    if (strcmp(event->source, INBOX) == 0)
+        kode_widget_set_text(last, "%.120s", event->text);
+}
+
 static bool connect_and_subscribe(kode_widget_t status)
 {
     if (!kode_wifi_is_connected() || kode_time_unix() < 0) {
@@ -40,9 +49,13 @@ void app_main(void)
     kode_init();
     kode_screen_new("MQTT telemetry");
     kode_widget_t status = kode_screen_add_text("Disconnected");
-    kode_widget_t last = kode_screen_add_text("No messages");
+    last = kode_screen_add_text("No messages");
     kode_widget_t toggle = kode_screen_add_button("Connect / Stop");
     kode_widget_t send = kode_screen_add_button("Send battery");
+    if (!kode_event_add_listener(KODE_EVENT_MQTT_MESSAGE, on_message)) {
+        kode_widget_set_text(status, "Listener unavailable");
+        return;
+    }
     bool online = false;
     for (;;) {
         if (online && (!kode_wifi_is_connected() || !kode_mqtt_is_connected())) {
@@ -70,9 +83,6 @@ void app_main(void)
                 kode_widget_set_text(status, "Connect first");
             }
         }
-        kode_event_t event;
-        if (!online) kode_delay(50);
-        else if (kode_event_wait(KODE_EVENT_MQTT_MESSAGE, 100, &event) && strcmp(event.source, INBOX) == 0)
-            kode_widget_set_text(last, "%.120s", event.text);
+        kode_delay(50);
     }
 }

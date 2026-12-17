@@ -5,7 +5,7 @@ certificate. The placeholder intentionally makes no connection. Use a broker
 that allows this client without embedded credentials. Choose unique INBOX and
 OUTBOX topics on your own test network. Keep the system channel disabled.
 Enable a remembered Wi-Fi network in KodeOS and wait for clock sync.
-Connect subscribes to kode/demo/in. Send battery queues a JSON percentage on
+Connect subscribes to kode/demo/in. The listener displays the latest message (up to 120 bytes). Send battery queues a JSON percentage on
 kode/demo/battery. Publish a short test message to the inbox from a second
 client. Verify receipt, Stop and manual reconnection after Wi-Fi loss.
 Connection and disconnect calls can each wait up to 20 seconds.
