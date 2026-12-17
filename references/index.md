@@ -21,7 +21,8 @@ not read them all for one task.
 | Read the IMU, compass, buttons, LED, files or power | [standard-api.md](standard-api.md), [hardware.md](hardware.md) |
 | Use Wi-Fi, BLE (incl. HID), HTTP or MQTT | [standard-api.md](standard-api.md), [recipes.md](recipes.md), [power-and-security.md](power-and-security.md) |
 | Use NFC, RFID or infrared | [standard-api.md](standard-api.md), [recipes.md](recipes.md) |
-| Play/stream or record audio | [standard-api.md](standard-api.md), [recipes.md](recipes.md) |
+| Browse microSD or log sensor readings | [app_file_manager](../assets/app_file_manager/), [app_data_logger](../assets/app_data_logger/) |
+| Play/stream or record audio | [app_audio_player](../assets/app_audio_player/), [app_recorder](../assets/app_recorder/), [standard-api.md](standard-api.md), [recipes.md](recipes.md) |
 | Rest parts of the board or sleep/power off | [recipes.md](recipes.md), [power-and-security.md](power-and-security.md) |
 | Start from a sensor or network template | [app_dashboard](../assets/app_dashboard/), [app_wifi_http](../assets/app_wifi_http/), [app_mqtt](../assets/app_mqtt/), [app_ble](../assets/app_ble/) |
 | Use a Camera, Mesh, Robotics or F\*CK module | [module-recipes.md](module-recipes.md), [emulator-and-modules.md](emulator-and-modules.md), [assets/README.md](../assets/README.md) |
@@ -69,6 +70,10 @@ not read them all for one task.
 | [assets/app_wifi_http/](../assets/app_wifi_http/) | HTTPS GET and JSON title parsing |
 | [assets/app_mqtt/](../assets/app_mqtt/) | MQTT battery publishing and inbox |
 | [assets/app_ble/](../assets/app_ble/) | Bluetooth LE scanner with RSSI |
+| [assets/app_audio_player/](../assets/app_audio_player/) | Play and stop WAV files from the microSD root. |
+| [assets/app_recorder/](../assets/app_recorder/) | Record up to ten seconds and save a new WAV file. |
+| [assets/app_file_manager/](../assets/app_file_manager/) | Browse microSD folders and inspect file sizes. |
+| [assets/app_data_logger/](../assets/app_data_logger/) | Log three acceleration axes to a new CSV file. |
 | [assets/app_camera/](../assets/app_camera/) | Camera: button-triggered JPEG |
 | [assets/app_mesh/](../assets/app_mesh/) | Mesh: receive-only LoRa |
 | [assets/app_robotics/](../assets/app_robotics/) | Robotics: watchdog-fed motor demo |

@@ -52,7 +52,7 @@ python3 scripts/new-app.py ../contador --title "Contador" --description "Cuenta 
 |---|---|
 | `SKILL.md` | the router: board, shapes, quickstart, hard rules, task table |
 | `references/` | Focused references (API, C, UI, AO, `kode_sys`, Kody/Lottie packs, hardware, testing, console, module recipes, publishing, versions…) |
-| `assets/` | twelve ESP-IDF projects including sensors, networks and modules |
+| `assets/` | sixteen ESP-IDF projects including audio, storage, sensors, networks and modules |
 | `scripts/` | macOS setup/preflight, upstream and full-docs checks, CI build, packaging |
 | `ci/` | Builds, weekly audits and publishing with GitHub Actions |
 | `VERSION`, `CHANGELOG.md`, `LAST_VERIFIED` | release metadata |
@@ -70,6 +70,10 @@ python3 scripts/new-app.py ../contador --title "Contador" --description "Cuenta 
 | `assets/app_wifi_http/` | HTTPS GET and JSON title parsing |
 | `assets/app_mqtt/` | MQTT battery publishing and inbox |
 | `assets/app_ble/` | Bluetooth LE scanner with RSSI |
+| `assets/app_audio_player/` | Play and stop WAV files from the microSD root. |
+| `assets/app_recorder/` | Record up to ten seconds and save a new WAV file. |
+| `assets/app_file_manager/` | Browse microSD folders and inspect file sizes. |
+| `assets/app_data_logger/` | Log three acceleration axes to a new CSV file. |
 | `assets/app_camera/` | Camera OV5640: top-button JPEG to `/sdcard/photo.jpg` |
 | `assets/app_mesh/` | Mesh: receive-only 868 MHz SF9 LoRa, packet stats |
 | `assets/app_robotics/` | Robotics: watchdog-fed motor A 50 % for 2 s on button |
@@ -118,8 +122,8 @@ The four base templates were checked with
 `gcc -fsyntax-only -Wall -Wextra -Werror` against the real v0.1.6 headers and
 LVGL 9.6. The four module templates were checked against the published
 kode-sdk v0.1.6 and module SDK headers (Camera v0.1.2, Mesh v0.1.1, Robotics
-v0.1.1, F\*CK v0.2.3). GitHub Actions built all twelve templates for ESP32-P4 with
-ESP-IDF 6.1.1. Run `scripts/ci-build.sh` to build all twelve templates.
+v0.1.1, F\*CK v0.2.3). GitHub Actions built the first twelve templates in v1.8.1 for ESP32-P4 with
+ESP-IDF 6.1.1. Run `scripts/ci-build.sh` to build all sixteen templates.
 [Testing and publishing](ci/README.md) with GitHub Actions.
 `scripts/check-docs.sh --update` refreshes the docs baseline. Then run `python3 scripts/docs-index.py`.
 

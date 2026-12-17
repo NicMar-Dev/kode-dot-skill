@@ -72,7 +72,9 @@ Run scripts by absolute path from the loaded skill. Use the user's language.
 - **Create / crear** — list keys with `new-app.py --list`. Choose minimal_c
   for a counter, canvas for drawing, lvgl_ui for multi-screen controls, imu
   for motion, dashboard for live LVGL sensors, wifi_http for JSON, mqtt for
-  telemetry, ble for discovery or the named module for J3. Preview the same arguments with
+  telemetry, ble for discovery or the named module for J3. Use audio_player
+  for WAV playback, recorder for microphone capture, file_manager for
+  read-only browsing and data_logger for CSV sensor logs. Preview the same arguments with
   `--dry-run` before generating. Implement the requested behavior after copying.
 - **Modify / modificar** — run `inspect-app.py <project> --json`. Keep the
   renderer and pins. A difference from the reviewed version is advisory.
@@ -182,6 +184,10 @@ Use `references/index.md` for local guides, `references/official.md` for officia
 | `assets/app_wifi_http/` | HTTPS GET and JSON title parsing |
 | `assets/app_mqtt/` | MQTT battery publishing and inbox |
 | `assets/app_ble/` | Bluetooth LE scanner with RSSI |
+| `assets/app_audio_player/` | Play and stop WAV files from the microSD root. |
+| `assets/app_recorder/` | Record up to ten seconds and save a new WAV file. |
+| `assets/app_file_manager/` | Browse microSD folders and inspect file sizes. |
+| `assets/app_data_logger/` | Log three acceleration axes to a new CSV file. |
 | `assets/app_camera/` | Camera OV5640: top-button JPEG to `/sdcard/photo.jpg` |
 | `assets/app_mesh/` | Mesh: receive-only 868 MHz SF9 LoRa, packet stats |
 | `assets/app_robotics/` | Robotics: watchdog-fed motor A 50 % for 2 s on button |
