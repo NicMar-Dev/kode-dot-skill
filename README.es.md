@@ -54,7 +54,7 @@ python3 scripts/new-app.py ../contador --title "Contador" --description "Cuenta 
 | `references/` | Referencias (API, C, UI, AO, `kode_sys`, packs Kody/Lottie, hardware, pruebas, consola, recetas de módulos, publicación, versiones…) |
 | `assets/` | ocho proyectos ESP-IDF completos: cuatro base y cuatro de módulos |
 | `scripts/` | setup/preflight de macOS, comprobación de upstream y docs, build CI, empaquetado |
-| `ci/` | workflow de GitHub Actions preparado y notas de activación (`ci/README.md`) |
+| `ci/` | Compilación, auditoría semanal y publicación con GitHub Actions |
 | `VERSION`, `CHANGELOG.md`, `LAST_VERIFIED` | versión y fecha |
 
 ### Plantillas
@@ -86,6 +86,20 @@ acepta la última release o la anterior, así que ambas pasan. Los cambios que
 rompen código —pines J3 `1–14` vs `IO8–IO21`, firmas HTTP, límites NFC y audio—
 están en [`references/versions.md`](references/versions.md).
 
+## Diagnóstico y vista previa
+
+Desde la raíz de la skill con Python 3.8+ y PyYAML. Sustituye la ruta por la de tu app.
+
+```bash
+python3 scripts/doctor.py --json
+python3 scripts/new-app.py --list
+python3 scripts/new-app.py ../demo --template imu --dry-run
+python3 scripts/inspect-app.py ../contador --json
+python3 scripts/audit.py --offline --json
+```
+
+Omite `--offline` para consultar las fuentes oficiales. [Ejemplos y códigos de salida](references/codex.md).
+
 ## Validar
 
 ```bash
@@ -100,10 +114,9 @@ Las cuatro plantillas base se comprobaron con
 `gcc -fsyntax-only -Wall -Wextra -Werror` contra los headers reales de v0.1.6 y
 LVGL 9.6. Las cuatro de módulos se comprobaron contra los headers publicados de
 kode-sdk v0.1.6 y de los SDK de módulo (Camera v0.1.2, Mesh v0.1.1, Robotics
-v0.1.1, F\*CK v0.2.3). En Codex se compilaron `app_minimal_c` y `app_camera` para ESP32-P4
+v0.1.1, F\*CK v0.2.3). GitHub Actions compiló las ocho plantillas para ESP32-P4
 con ESP-IDF 6.1.1. Para compilar las ocho plantillas usa `scripts/ci-build.sh`.
-`ci/github-actions-build.yml` queda listo para activar tras
-`gh auth refresh -h github.com -s workflow` (ver `ci/README.md`).
+[Pruebas y publicación](ci/README.md) con GitHub Actions.
 `scripts/check-docs.sh --update` refresca la base de las URLs de docs.
 
 ## Licencia

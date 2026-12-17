@@ -8,12 +8,22 @@ import shutil
 assets = Path(__file__).resolve().parents[1] / "assets"
 templates = {p.name[4:]: p for p in assets.glob("app_*") if p.is_dir()}
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument("destination", type=Path, help="New directory, basename is the project ID")
+mode = parser.add_mutually_exclusive_group()
+mode.add_argument("--list", action="store_true", help="List available template keys")
+mode.add_argument("--dry-run", action="store_true", help="Validate and preview without writing")
+parser.add_argument("destination", nargs="?", type=Path, help="New directory, basename is the project ID")
 parser.add_argument("--template", choices=sorted(templates), default="minimal_c")
 parser.add_argument("--title", help="Launcher title, defaults to project ID")
 parser.add_argument("--category", choices="ai communication games media tools wireless".split())
 parser.add_argument("--description", help="Replace the template description in appdata/app.json")
 args = parser.parse_args()
+if args.list:
+    if args.destination is not None:
+        parser.error("--list takes no destination")
+    print("\n".join(sorted(templates)))
+    parser.exit()
+if args.destination is None:
+    parser.error("Provide a destination or use --list")
 dest = args.destination.absolute()
 if not re.fullmatch("[a-z0-9_]{1,31}", dest.name):
     parser.error("Use 1–31 lowercase ASCII letters, digits or underscores for the project ID")
@@ -44,6 +54,12 @@ if args.description is not None:
     data = json.loads(read("appdata/app.json"))
     data["description"] = args.description
     changes["appdata/app.json"] = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+
+if args.dry_run:
+    if dest.exists() or dest.is_symlink() or not dest.parent.is_dir():
+        parser.error("Use a new directory under an existing parent")
+    print(f"Would create {dest} from {args.template} (title={title!r}, category={category})")
+    parser.exit()
 
 try:
     dest.mkdir()

@@ -71,8 +71,8 @@ idf.py -p /dev/cu.usbmodem* flash monitor
 
 F\*CK SDK v0.2.3 release notes fix each band passing through the leg the
 schematic labels, and the module lends J3 by IO under kode-sdk v0.1.6. This
-template is passive-only and was checked against the v0.2.3 headers, but it
-has not been built with ESP-IDF or run on a board in this environment. Radio
+template is passive-only and was checked against the v0.2.3 headers and built for ESP32-P4
+with ESP-IDF 6.1.1 in CI. Hardware testing remains pending. Radio
 tests and any later transmit path need a real module, antennas as appropriate
 and local legal review.
 

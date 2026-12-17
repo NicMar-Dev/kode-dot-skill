@@ -65,12 +65,15 @@ verificados. Para validar necesitas Python 3.8+, PyYAML y Bash.
 bash scripts/validate.sh
 bash scripts/package.sh
 (cd dist && sha256sum -c SHA256SUMS)
+python3 scripts/test-package.py
 ```
 
 Si cambian plantillas o dependencias, ejecuta `bash scripts/ci-build.sh` con
 ESP-IDF. El empaquetado reemplaza el directorio dist. Publica desde un commit
-limpio con la etiqueta v seguida del contenido de VERSION. Adjunta ZIP, tar.gz,
-Markdown y SHA256SUMS. Verifica las descargas y comunica las pruebas pendientes.
+limpio con la etiqueta v seguida del contenido de VERSION. GitHub Actions
+adjunta y verifica ZIP, tar.gz, Markdown y SHA256SUMS antes de publicar.
+Consulta la [guía de CI](../ci/README.md) si queda un borrador. La prueba
+local de paquetes requiere Codex CLI, Git, unzip, tar y diff.
 
 ## English quick reference
 

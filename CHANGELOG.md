@@ -3,6 +3,15 @@
 All notable changes to this skill. The format follows Keep a Changelog and
 SemVer.
 
+## 1.7.0 — 2026-12-17
+
+- Preview projects without writing files and list available templates.
+- Add JSON environment diagnostics, read-only project inspection and audits.
+- Test archive parity and Codex discovery. Build each ESP32-P4 template in
+  a separate CI job and run a weekly read-only audit.
+- Verify downloaded assets in a draft before publishing a version tag.
+- Expand English and Spanish usage examples and Codex troubleshooting guidance.
+
 ## 1.6.0 — 2026-12-17
 
 - Rechecked 176 sitemap entries, 174 Markdown hashes, two HTML landing pages,

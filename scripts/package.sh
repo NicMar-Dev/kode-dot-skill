@@ -40,7 +40,7 @@ tar czf "kode-dot-$VERSION.tar.gz" kode-dot
 {
   printf '# Kode Dot — skill %s (single Markdown)\n\n' "$VERSION"
   printf 'Last verified: %s\n\n' "$(grep '^date:' "$ROOT/LAST_VERIFIED" | cut -d' ' -f2)"
-  printf 'The complete projects, scripts and CI template are in the ZIP, under `kode-dot/assets/`, `kode-dot/scripts/` and `kode-dot/ci/`.\n\n'
+  printf 'The complete projects, scripts and CI guide are in the ZIP, under `kode-dot/assets/`, `kode-dot/scripts/` and `kode-dot/ci/`.\n\n'
   printf '## Index\n\n'
   files=(SKILL.md references/index.md)
   for f in "$ROOT"/references/*.md; do

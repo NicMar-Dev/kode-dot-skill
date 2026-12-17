@@ -1,8 +1,7 @@
 # CI build validation
 
 `scripts/ci-build.sh` performs the real ESP-IDF build check for every template
-under `assets/app_*` that has a top-level `CMakeLists.txt`. This directory holds
-the ready-to-enable GitHub Actions workflow that runs it in CI.
+under `assets/app_*` that has a top-level `CMakeLists.txt`. GitHub Actions runs each template in a separate job.
 
 ## Local usage
 
@@ -61,67 +60,32 @@ What the build does:
 ESP-IDF, then exits 0 when ready or 1 when something is missing. It does not
 build anything.
 
-## Enabling the GitHub Actions workflow
+## GitHub Actions
 
-The workflow template is `ci/github-actions-build.yml`. It is intentionally
-not under `.github/workflows/` yet: the authenticated `gh` token used for this
-work has only `gist`, `read:org` and `repo` scopes, and GitHub rejects pushes
-that add workflow files without the `workflow` scope.
+The source repository defines Kode Dot CI in `.github/workflows/kode-build.yml`.
+Pull requests to main, pushes to main, manual runs and version tags validate
+the skill, compare ZIP and tar.gz, and test discovery with Codex CLI in an
+isolated project. Each template then builds in the ESP-IDF 6.1.1 container.
+Check individual jobs for the first compiler error. Jobs run independently.
 
-To enable it, the maintainer must refresh the token with the `workflow` scope
-or create the file in the GitHub web UI:
+The weekly audit runs Mondays at 06:17 UTC on the default branch. Download
+the audit artifact to compare published releases and documentation hashes.
+This job never writes to the repository. Run it locally with
+`python3 scripts/audit.py --json` or add `--offline` to skip network requests.
+
+## Release procedure
+
+After merging and reviewing the CI results, create and push an annotated
+v-prefixed tag matching VERSION on the reviewed commit. Only a tag push
+starts publication. The release job creates a draft from the changelog,
+uploads the three packages and SHA256SUMS, downloads them and verifies the
+hashes before publishing. Failed uploads leave a draft. Re-run the failed job
+to replace incomplete draft assets. A published release cannot be overwritten
+by this workflow. Creating or changing workflows requires workflow write access.
+
+Local package test on Linux or macOS with Git, unzip, tar, diff and Codex CLI:
 
 ```bash
-gh auth refresh -h github.com -s workflow
-mkdir -p .github/workflows
-cp ci/github-actions-build.yml .github/workflows/kode-build.yml
-git add .github/workflows/kode-build.yml
-git commit -m "ci: add ESP-IDF template build workflow"
-git push origin main    # or master, depending on the default branch
+bash scripts/package.sh
+python3 scripts/test-package.py
 ```
-
-Alternatively, create `.github/workflows/kode-build.yml` in GitHub's web UI
-and paste the contents of `ci/github-actions-build.yml`; after that the
-workflow can also be started with **Actions → Kode Dot CI → Run workflow**
-(`workflow_dispatch`).
-
-### What the workflow runs
-
-- `validate` job: checks out the repo, sets up Python 3.12, installs PyYAML
-  with pip, and runs `bash scripts/validate.sh`.
-- `build` job (after `validate`): checks out the repo and uses Espressif's
-  official composite action `espressif/esp-idf-ci-action@v1.2.0` with
-  `esp_idf_version: v6.1.1` and `target: esp32p4`. The action runs the official
-  Docker image `espressif/idf:v6.1.1` and executes
-  `bash scripts/ci-build.sh --skip-validate` inside it, building every
-  `assets/app_*` template in isolated temporary copies.
-
-Verified upstream references (checked while preparing this template):
-
-- Docker Hub `espressif/idf:v6.1.1` exists (linux/amd64 and linux/arm64,
-  published 2026-11-13, digest
-  `sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91`).
-  The image sets `IDF_PATH=/opt/esp/idf` and its entrypoint activates the
-  toolchain, as documented in Espressif's v6.1.1 IDF Docker Image guide.
-- `espressif/esp-idf-ci-action` release `v1.2.0` exists and takes
-  `esp_idf_version`, `target` and `command` inputs, running the matching
-  `espressif/idf:<version>` image.
-- ESP-IDF git tag `v6.1.1` exists upstream.
-
-The workflow triggers on push and pull requests to `main` and `master`, plus
-manual `workflow_dispatch`. Build failures and compiler logs appear in the
-normal Actions job log for the `build` job; no artifacts are uploaded and no
-cache is configured because each isolated build runs in a fresh container and
-the component manager populates `managed_components/` per template. If builds
-become slow, a future change can cache the Docker image or the component
-manager cache without changing the validation logic.
-
-## Notes
-
-- The workflow file is valid YAML. PyYAML's `safe_load` uses YAML 1.1, which
-  parses the bare `on:` key as boolean `True`; GitHub uses YAML 1.2 and reads
-  it as the string `on`. To validate syntax without YAML 1.1 key coercion, use
-  `python3 -c "import yaml; yaml.load(open('ci/github-actions-build.yml'), Loader=yaml.BaseLoader)"`.
-- Do not run `ci-build.sh` against the working tree directly; it always builds
-  from temporary copies so `sdkconfig`, `managed_components/`, `build/` and
-  `PROJECT_VER` changes never touch the repo.
