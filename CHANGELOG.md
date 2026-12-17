@@ -3,6 +3,11 @@
 All notable changes to this skill. The format follows Keep a Changelog and
 SemVer.
 
+## Unreleased
+
+- Add Codex interface metadata, bilingual installation and invocation examples,
+  workspace guidance, package support and metadata validation.
+
 ## 1.5.0 — 2026-12-16
 
 - Add a bilingual official directory generated from the reviewed sitemap and link local guides by task.

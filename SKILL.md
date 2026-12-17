@@ -22,6 +22,20 @@ grep -n 'version:' main/idf_component.yml
 
 The differences that break code are in `references/versions.md`.
 
+## Working in Codex
+
+Use `$kode-dot` for Kode Dot tasks in English or Spanish. Respond in the
+user’s language. For installation and discovery see [Codex](references/codex.md).
+Resolve `SKILL_DIR` from the loaded SKILL.md, including when installed via a
+symlink. It is not a predefined variable. Keep the app workspace separate
+from the skill files. Run project commands from the app root. For a new app,
+generate into a fresh directory in the user's workspace.
+
+Check `idf.py --version` before building. If the toolchain is unavailable,
+continue with source checks and identify what remains unverified. Distinguish
+a successful build from a device test. Only flash when requested and the
+target device and app partition are known.
+
 ## The board in one table
 
 | Part | Value |

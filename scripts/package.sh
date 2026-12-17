@@ -22,6 +22,7 @@ cp -R \
   "$ROOT/VERSION" \
   "$ROOT/LAST_VERIFIED" \
   "$ROOT/references" \
+  "$ROOT/agents" \
   "$ROOT/assets" \
   "$ROOT/scripts" \
   "$ROOT/ci" \

@@ -1,4 +1,4 @@
-# kode-dot — agent skill
+# kode-dot — Codex skill
 
 [Local guides](references/index.md) · [Components and drivers](references/hardware.md) · [Official directory](references/official.md) · [Maintenance](references/maintenance.md) · [Compatibility](references/versions.md)
 
@@ -18,28 +18,28 @@ publishing.
 
 **Last verified: 2026-12-16 · kode-sdk v0.1.6 · KodeOS v0.1.6.**
 
-## Install
+## Install in Codex
 
-Copy the repository root into the skills directory your agent reads.
-
-| Agent / scope | Destination |
-|---|---|
-| OpenCode, global | `~/.config/opencode/skills/kode-dot/` |
-| OpenCode, per project | `<project>/.opencode/skills/kode-dot/` |
-| Agents that use `~/.agents` | `~/.agents/skills/kode-dot/` |
-| Codex | `~/.agents/skills/kode-dot/` |
-| Claude Code | `~/.claude/skills/kode-dot/` |
+Choose one location. To use the skill across your projects, run
 
 ```bash
-git clone https://github.com/NicMar-Dev/kode-dot-skill.git \
-  ~/.config/opencode/skills/kode-dot
+git clone https://github.com/NicMar-Dev/kode-dot-skill.git ~/.agents/skills/kode-dot
 ```
 
-Reload skills. It triggers on Kode Dot, KodeOS, kode-sdk, `kode_init`,
-`kode_screen`, `kscreen`, `kui`, `KODE_APP_MANIFEST`, `docs.kode.diy`, or a
-Kode `.bin` app.
+For a project-only installation, run this from the project root.
 
-## Create a project with Python 3.8+ from the skill root
+```bash
+git clone https://github.com/NicMar-Dev/kode-dot-skill.git .agents/skills/kode-dot
+```
+
+Open the project in Codex. If the skill does not appear when you type `$`,
+restart Codex. Try this prompt in a directory without an existing `contador`.
+
+> $kode-dot Create a minimal_c app called contador. Count button presses and display the total. Build if ESP-IDF is available. Do not flash.
+
+[Codex guide](references/codex.md) · [Skill configuration](agents/openai.yaml)
+
+## Create a project from the skill root with Python 3.8+
 
 ```bash
 python3 scripts/new-app.py --help
@@ -100,9 +100,8 @@ The four base templates were checked with
 `gcc -fsyntax-only -Wall -Wextra -Werror` against the real v0.1.6 headers and
 LVGL 9.6. The four module templates were checked against the published
 kode-sdk v0.1.6 and module SDK headers (Camera v0.1.2, Mesh v0.1.1, Robotics
-v0.1.1, F\*CK v0.2.3). A full `idf.py build` needs ESP-IDF 6.1.1 and has not
-been run in this environment because ESP-IDF is not installed;
-`scripts/ci-build.sh` runs that build for all templates, and
+v0.1.1, F\*CK v0.2.3). Codex built `app_minimal_c` for ESP32-P4 with
+ESP-IDF 6.1.1. Run `scripts/ci-build.sh` to build all eight templates.
 `ci/github-actions-build.yml` is ready to enable after
 `gh auth refresh -h github.com -s workflow` (see `ci/README.md`).
 `scripts/check-docs.sh --update` refreshes the docs baseline. Then run `python3 scripts/docs-index.py`.

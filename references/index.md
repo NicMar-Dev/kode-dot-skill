@@ -9,6 +9,7 @@ not read them all for one task.
 
 | The person wants to… | Read, in this order |
 |---|---|
+| Install, invoke or update the skill in Codex | [Codex · ES / EN](codex.md) |
 | Install the toolchain, create a project, build, flash | [project-setup.md](project-setup.md) |
 | Understand which SDK version a project uses | [versions.md](versions.md) |
 | Write a first C app | [c-for-kode.md](c-for-kode.md), [standard-api.md](standard-api.md), [assets/app_minimal_c/](../assets/app_minimal_c/) |

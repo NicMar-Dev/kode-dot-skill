@@ -75,6 +75,19 @@ try:
 except yaml.YAMLError as exc:
     errors.append(f"SKILL.md: invalid YAML: {exc}")
 
+try:
+    config = yaml.safe_load((root / "agents/openai.yaml").read_text(encoding="utf-8"))
+    interface = config["interface"]
+    for field in ("display_name", "short_description", "default_prompt"):
+        if not isinstance(interface[field], str) or not interface[field].strip():
+            errors.append(f"agents/openai.yaml: expected nonempty {field}")
+    if "$kode-dot" not in str(interface["default_prompt"]).split():
+        errors.append("agents/openai.yaml: default_prompt must invoke $kode-dot")
+    if config["policy"]["allow_implicit_invocation"] is not True:
+        errors.append("agents/openai.yaml: expected implicit invocation enabled")
+except (OSError, KeyError, TypeError, yaml.YAMLError) as exc:
+    errors.append(f"agents/openai.yaml: {exc}")
+
 if errors:
     print("\n".join(errors))
     sys.exit(1)

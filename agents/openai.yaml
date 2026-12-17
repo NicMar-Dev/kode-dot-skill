@@ -1,0 +1,6 @@
+interface:
+  display_name: "Kode Dot"
+  short_description: "Build and debug KodeOS apps for ESP32-P4"
+  default_prompt: "Use $kode-dot to inspect this KodeOS project, check its SDK version and explain how to build it."
+policy:
+  allow_implicit_invocation: true

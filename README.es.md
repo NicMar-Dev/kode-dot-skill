@@ -1,4 +1,4 @@
-# kode-dot — skill para agentes
+# kode-dot — skill para Codex
 
 [Guías locales](references/index.md) · [Componentes y controladores](references/hardware.md) · [Directorio oficial](references/official.md) · [Mantenimiento](references/maintenance.md) · [Compatibilidad](references/versions.md)
 
@@ -18,28 +18,28 @@ F\*CK, packs de animación Kody/Lottie, pruebas y publicación.
 
 **Última verificación: 2026-12-16 · kode-sdk v0.1.6 · KodeOS v0.1.6.**
 
-## Instalar
+## Instalar en Codex
 
-Copia la raíz del repositorio en la carpeta de skills de tu agente.
-
-| Agente / ámbito | Destino |
-|---|---|
-| OpenCode, global | `~/.config/opencode/skills/kode-dot/` |
-| OpenCode, por proyecto | `<proyecto>/.opencode/skills/kode-dot/` |
-| Agentes con `~/.agents` | `~/.agents/skills/kode-dot/` |
-| Codex | `~/.agents/skills/kode-dot/` |
-| Claude Code | `~/.claude/skills/kode-dot/` |
+Elige una ubicación. Para usar la skill en todos tus proyectos, ejecuta
 
 ```bash
-git clone https://github.com/NicMar-Dev/kode-dot-skill.git \
-  ~/.config/opencode/skills/kode-dot
+git clone https://github.com/NicMar-Dev/kode-dot-skill.git ~/.agents/skills/kode-dot
 ```
 
-Recarga las skills. Se activa con Kode Dot, KodeOS, kode-sdk, `kode_init`,
-`kode_screen`, `kscreen`, `kui`, `KODE_APP_MANIFEST`, `docs.kode.diy` o una app
-`.bin` de Kode.
+Desde la raíz de un proyecto, puedes limitar la instalación a ese proyecto.
 
-## Crear un proyecto con Python 3.8+ desde la raíz de la skill
+```bash
+git clone https://github.com/NicMar-Dev/kode-dot-skill.git .agents/skills/kode-dot
+```
+
+Abre el proyecto en Codex. Si la skill no aparece al escribir `$`, reinicia
+Codex. Prueba con este mensaje en un directorio donde no exista `contador`.
+
+> $kode-dot Crea una app llamada contador con minimal_c. Cuenta las pulsaciones del botón y muestra el total. Compila si está disponible ESP-IDF. No flashees.
+
+[Guía de Codex](references/codex.md) · [Configuración de la skill](agents/openai.yaml)
+
+## Crear un proyecto desde la raíz de la skill con Python 3.8+
 
 ```bash
 python3 scripts/new-app.py --help
@@ -100,9 +100,8 @@ Las cuatro plantillas base se comprobaron con
 `gcc -fsyntax-only -Wall -Wextra -Werror` contra los headers reales de v0.1.6 y
 LVGL 9.6. Las cuatro de módulos se comprobaron contra los headers publicados de
 kode-sdk v0.1.6 y de los SDK de módulo (Camera v0.1.2, Mesh v0.1.1, Robotics
-v0.1.1, F\*CK v0.2.3). Un `idf.py build` completo necesita ESP-IDF 6.1.1 y no
-se ha ejecutado en este entorno porque ESP-IDF no está instalado;
-`scripts/ci-build.sh` lo ejecuta para todas las plantillas, y
+v0.1.1, F\*CK v0.2.3). En Codex se compiló `app_minimal_c` para ESP32-P4
+con ESP-IDF 6.1.1. Para compilar las ocho plantillas usa `scripts/ci-build.sh`.
 `ci/github-actions-build.yml` queda listo para activar tras
 `gh auth refresh -h github.com -s workflow` (ver `ci/README.md`).
 `scripts/check-docs.sh --update` refresca la base de las URLs de docs.

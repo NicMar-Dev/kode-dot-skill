@@ -2,6 +2,18 @@
 
 [Índice local](index.md) · [Directorio oficial](official.md) · [Compatibilidad](versions.md) · [Historial](../CHANGELOG.md)
 
+## Codex
+
+[Uso y pruebas / Usage and tests](codex.md) · [Configuración / Configuration](../agents/openai.yaml)
+
+Al cambiar la integración, comprueba la detección de `$kode-dot` desde una
+copia extraída del ZIP y valida los dos README. Conserva `agents/openai.yaml`
+en ambos archivos de distribución. El Markdown único sirve como consulta.
+
+When updating Codex integration, test discovery of `$kode-dot` from an
+extracted ZIP and check both READMEs. Include `agents/openai.yaml` in both
+archives. The standalone Markdown is for reference.
+
 ## Qué actualizar
 
 | Si cambia… | Revisa primero |

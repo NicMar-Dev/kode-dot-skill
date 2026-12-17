@@ -3,6 +3,8 @@
 Source: <https://docs.kode.diy/build/setup>, [build/first-build](https://docs.kode.diy/build/first-build), [build/flash](https://docs.kode.diy/build/flash),
 [internals/apps-and-examples](https://docs.kode.diy/internals/apps-and-examples).
 
+For Codex installation and workspace paths see [Codex · ES / EN](codex.md).
+
 ## Requirements
 
 - macOS, Linux or Windows, with internet access for the first build.
