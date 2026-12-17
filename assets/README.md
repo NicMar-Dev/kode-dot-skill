@@ -1,7 +1,7 @@
 # Kode Dot app templates
 
-Eight complete ESP-IDF projects to copy instead of starting from an empty
-folder: four base templates and four expansion-module templates. All are
+Twelve complete ESP-IDF projects to copy instead of starting from an empty
+folder: four base templates, four sensor/network examples and four module templates. All are
 written against **kode SDK v0.1.6** and **ESP-IDF 6.1**.
 
 | Folder | What it shows | Stack / wiring |
@@ -10,6 +10,10 @@ written against **kode SDK v0.1.6** and **ESP-IDF 6.1**.
 | `app_canvas/` | a bouncing ball, partial repaint, full-glass canvas | `kode_screen` canvas |
 | `app_lvgl_ui/` | heading, pills, level, sheet, critical battery | `kscreen` + LVGL + `kui` |
 | `app_imu/` | IMU readout, `NAN` handling, status LED | `kode_screen` widgets |
+| `app_dashboard/` | LVGL battery, heading and live acceleration bars | kscreen + LVGL |
+| `app_wifi_http/` | HTTPS GET and JSON title parsing | kode_screen + radio |
+| `app_mqtt/` | MQTT battery publishing and inbox | kode_screen + radio |
+| `app_ble/` | Bluetooth LE scanner with RSSI | kode_screen + radio |
 | `app_camera/` | button-triggered 800 x 600 JPEG to `/sdcard/photo.jpg` | Camera on J3, task loop |
 | `app_mesh/` | receive-only 868 MHz SF9 LoRa, packet RSSI/SNR/CRC log | Mesh on J3, task loop |
 | `app_robotics/` | watchdog-fed motor A at 50 % for 2 s on button | Robotics on J3, task loop |
@@ -70,7 +74,7 @@ The four base templates are checked against the v0.1.6 headers (`kode.h`,
 `gcc -fsyntax-only -Wall -Wextra -Werror`. The four module templates are
 checked against the published kode-sdk v0.1.6 and module SDK headers (Camera
 v0.1.2, Mesh v0.1.1, Robotics v0.1.1, F\*CK v0.2.3) and the existing
-`scripts/validate.sh` checks. GitHub Actions built all eight templates with
+`scripts/validate.sh` checks. GitHub Actions built the original eight templates with
 ESP-IDF 6.1.1 for ESP32-P4. Hardware behavior remains unverified. Run
 `scripts/ci-build.sh` (ESP-IDF 6.1.1, target `esp32p4`) or use
 GitHub Actions (see `ci/README.md`) for the real `idf.py build`

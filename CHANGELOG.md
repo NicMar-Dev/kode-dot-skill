@@ -3,6 +3,13 @@
 All notable changes to this skill. The format follows Keep a Changelog and
 SemVer.
 
+## 1.8.0 — 2026-12-17
+
+- Add four standalone templates for an LVGL sensor dashboard, HTTPS JSON,
+  MQTT telemetry and BLE discovery. Keep connection settings out of source.
+- Exercise all twelve projects in the generator and CI matrix.
+- Include setup instructions and manual test scenarios in English and Spanish.
+
 ## 1.7.0 — 2026-12-17
 
 - Preview projects without writing files and list available templates.
