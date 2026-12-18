@@ -1,0 +1,52 @@
+{
+  "timeout_s": 180,
+  "settle_s": 5,
+  "network": "none",
+  "wifi": false,
+  "sd": false,
+  "home_reset": true,
+  "steps": [
+    {
+      "screenshot": "before"
+    },
+    {
+      "button": "top",
+      "hold_ms": 150
+    },
+    {
+      "wait": 1
+    },
+    {
+      "screenshot": "after_top"
+    },
+    {
+      "button": "top",
+      "hold_ms": 150
+    },
+    {
+      "wait": 0.5
+    },
+    {
+      "button": "top",
+      "hold_ms": 150
+    },
+    {
+      "wait": 1
+    },
+    {
+      "screenshot": "three_presses"
+    },
+    {
+      "tap": [
+        205,
+        260
+      ]
+    },
+    {
+      "wait": 1
+    },
+    {
+      "screenshot": "after_reset"
+    }
+  ]
+}

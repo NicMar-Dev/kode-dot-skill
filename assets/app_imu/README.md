@@ -1,12 +1,13 @@
 # app_imu
 
-A complete, buildable Kode Dot app that reads the QMI8658A twice a second and
-shows it with the simple screen:
+A complete, buildable Kode Dot app that reads the QMI8658A with a 200 ms delay
+between reads (nominal 5 Hz). Each axis has its own row showing both values.
+The screen shows
 
 - acceleration on X, Y and Z in g;
 - rotation on X, Y and Z in degrees per second;
 - the chip temperature;
-- a status line, green LED while the reads work, red when one fails.
+- a status line, blue LED until the first reading, then green on success or red on failure.
 
 It tests `isnan()` because a failed `kode_imu_read()` returns `NAN`, not zero.
 

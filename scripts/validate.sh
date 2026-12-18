@@ -170,7 +170,8 @@ PY
 python3 scripts/docs-index.py --check || FAIL=1
 python3 scripts/test-new-app.py || FAIL=1
 python3 scripts/test-cli.py || FAIL=1
-for f in scripts/*.sh; do
+python3 scripts/test-doctor.py || FAIL=1
+for f in scripts/*.sh ci/*.sh; do
   bash -n "$f" || { echo "syntax error: $f"; FAIL=1; }
   if command -v shellcheck >/dev/null 2>&1; then
     shellcheck -S warning "$f" || FAIL=1

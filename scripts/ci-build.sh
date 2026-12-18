@@ -393,6 +393,10 @@ build_template() {
     return 1
   fi
 
+  if [ -n "${KODE_IMAGE_DIR:-}" ]; then
+    mkdir -p "$KODE_IMAGE_DIR" || return 1
+    cp "$dest/build/$name.bin" "$KODE_IMAGE_DIR/" || return 1
+  fi
   printf '==> [%s] Build succeeded\n' "$name"
   rm -rf "$dest"
   return 0

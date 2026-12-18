@@ -122,12 +122,12 @@ bash scripts/ci-build.sh                # real ESP-IDF 6.1.1 build of every asse
 bash scripts/package.sh                 # ZIP + tar.gz + single Markdown
 ```
 
-The four base templates were checked with
-`gcc -fsyntax-only -Wall -Wextra -Werror` against the real v0.1.6 headers and
-LVGL 9.6. The four module templates were checked against the published
-kode-sdk v0.1.6 and module SDK headers (Camera v0.1.2, Mesh v0.1.1, Robotics
-v0.1.1, F\*CK v0.2.3). GitHub Actions built the first twelve templates in v1.8.1 for ESP32-P4 with
-ESP-IDF 6.1.1. Run `scripts/ci-build.sh` to build all twenty templates.
+GitHub Actions built all 20 templates for ESP32-P4 with ESP-IDF 6.1.1 in
+v2.0.0. All 20 also started in Linux emulation. Functional coverage is
+partial. Run **Kode Dot emulator** manually for the counter and IMU.
+See the [C5 handoff notes](references/emulator-and-modules.md) before
+interpreting BLE or IR results. Physical validation remains open.
+
 [Testing and publishing](ci/README.md) with GitHub Actions.
 `scripts/check-docs.sh --update` refreshes the docs baseline. Then run `python3 scripts/docs-index.py`.
 

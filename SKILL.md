@@ -125,8 +125,9 @@ Raise PROJECT_VER for published updates.
 6. Do not drive a device an SDK Active Object owns; ask its owner. J3 is the
    app's, through `kode_pin_*` / `kode_i2c_*` / `kode_spi_*` / `kode_uart_*`.
 7. A failed IMU/compass read returns `NAN`; test with `isnan()`.
-8. Wi-Fi, BLE, IR, the speaker amp and J3's 3.3 V need
-   `CONFIG_KODEOS_RADIO=y`.
+8. Wi-Fi, BLE, IR and J3's 3.3 V need `CONFIG_KODEOS_RADIO=y`.
+   Audio alone can leave it off. Allow about 1.5 s for the C5 to enable
+   the speaker amplifier before the first sound.
 9. `KODE_DENIED` usually means busy, bad argument or owner not built.
 10. Never store secrets with `kode_setting_*` / NVS.
 11. Hold BOT must always return to KodeOS; do not set
@@ -162,6 +163,9 @@ Use `references/index.md` for local guides, `references/official.md` for officia
 - For firmware changes build the affected project with `idf.py build`. Check
   RAM diagnostics and identify the resulting build/<project>.bin. Reserve
   `scripts/ci-build.sh` for validating all templates.
+- Report build, installation, functional checks and physical tests separately.
+  For radio apps check the C5 link **after** the app starts. See the
+  [review scenarios](ci/README.md) for counter, IMU and BLE checks.
 - For UI changes use `kode-emu review` or exercise the changed screens on a
   board. For memory-sensitive changes run `test component=mem` after peak use.
 - Flash only when requested, after a successful build and identifying the

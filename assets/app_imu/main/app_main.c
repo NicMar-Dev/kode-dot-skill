@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 /**
  * @file app_main.c
- * @brief Read the IMU twice a second and show it on the simple screen.
+ * @brief Read the IMU at a nominal 5 Hz and show it on the simple screen.
  *
  * A failed read returns NAN, so the app tests it with isnan() before using it
  * and keeps the last good values on the glass. The LED is green while the
@@ -20,14 +20,16 @@ KODE_APP_MANIFEST("IMU", "tools");
 /** @brief Start the system, build the screen and sample forever. */
 void app_main(void)
 {
-    bool led_ok = true;
+    bool first_sample = true;
+    bool led_ok = false;
 
     kode_init();
 
     (void)kode_led_set_color(KODE_BLUE);
     (void)kode_screen_new("IMU");
-    kode_widget_t accel = kode_screen_add_text("accel: -");
-    kode_widget_t gyro = kode_screen_add_text("gyro: -");
+    kode_widget_t axis_x = kode_screen_add_text("X -");
+    kode_widget_t axis_y = kode_screen_add_text("Y -");
+    kode_widget_t axis_z = kode_screen_add_text("Z -");
     kode_widget_t temp = kode_screen_add_text("temp: -");
     kode_widget_t state = kode_screen_add_text("waiting for the IMU");
 
@@ -38,12 +40,12 @@ void app_main(void)
 
         if ( ok )
         {
-            (void)kode_widget_set_text(accel, "X %+.2f  Y %+.2f  Z %+.2f g",
-                                       (double)sample.accel_x, (double)sample.accel_y,
-                                       (double)sample.accel_z);
-            (void)kode_widget_set_text(gyro, "gyro %+.0f  %+.0f  %+.0f dps",
-                                       (double)sample.gyro_x, (double)sample.gyro_y,
-                                       (double)sample.gyro_z);
+            (void)kode_widget_set_text(axis_x, "X %+.2f g  %+.0f dps",
+                                       (double)sample.accel_x, (double)sample.gyro_x);
+            (void)kode_widget_set_text(axis_y, "Y %+.2f g  %+.0f dps",
+                                       (double)sample.accel_y, (double)sample.gyro_y);
+            (void)kode_widget_set_text(axis_z, "Z %+.2f g  %+.0f dps",
+                                       (double)sample.accel_z, (double)sample.gyro_z);
             (void)kode_widget_set_text(temp, "%.1f C", (double)sample.temp);
             (void)kode_widget_set_text(state, "OK");
         }
@@ -52,7 +54,7 @@ void app_main(void)
             (void)kode_widget_set_text(state, "read failed: %s", kode_error());
         }
 
-        if ( ok != led_ok )
+        if ( first_sample || (ok != led_ok) )
         {
             if ( ok )
             {
@@ -63,6 +65,7 @@ void app_main(void)
                 (void)kode_led_set_color(KODE_RED);
             }
             led_ok = ok;
+            first_sample = false;
         }
 
         kode_delay(POLL_MS);
