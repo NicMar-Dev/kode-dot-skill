@@ -3,6 +3,16 @@
 All notable changes to this skill. The format follows Keep a Changelog and
 SemVer.
 
+## 2.0.1 — 2026-12-18
+
+- Show one IMU axis per row and update the status LED on the first sample.
+  Document the 200 ms delay and the speaker amplifier's startup behavior.
+- Add a manual Linux emulator workflow for the counter and IMU, plus a
+  separate BLE scan check. A successful boot alone can hide a C5 link failure
+  after installation. See the emulator guide for the reproduction steps.
+- Exercise doctor on Linux, macOS and Windows with simulated build tools.
+  Run idf.py with the active Python interpreter.
+
 ## 2.0.0 — 2026-12-17
 
 - Add NFC UID reading, text writing with read-back verification, configurable

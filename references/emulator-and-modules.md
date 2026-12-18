@@ -19,9 +19,12 @@ build.
 - Install ESP-IDF v6.1 in `~/.espressif` and stable Rust. First launch installs
   esp-emu and builds `kode_slave_c5`. Chrome or Edge provides a dedicated
   window. The default browser works as a fallback. Linux also needs `mtools`.
-- Platform: made for **macOS on Apple silicon**. Host suites run on Linux, but
-  building/running firmware there has not been tried. It runs each emulator on
-  one core, so a small machine is slow.
+- Developed for **macOS on Apple silicon**. This skill was also exercised
+  on Linux x86_64 with kode-emu v0.5.0, esp-emu 1.6.0 and KodeOS v0.1.6.
+  Build P4 apps with ESP-IDF 6.1.1. The separate kode_slave_c5 v0.1.4
+  build used ESP-IDF 6.1 because 6.1.1 changed the Key Manager API.
+  Run reviews sequentially on small machines. App startup has a separate
+  60 s deadline even if the scenario allows more time.
 - Needs no Kode Dot, no USB cable, no account.
 
 Commands:
@@ -38,11 +41,38 @@ kode-emu run --sdk <kode-sdk> <example> # an SDK example against a local SDK
 `kode-emu review` is the headless path for CI: it boots kodeOS from a fresh
 flash, installs the app, runs a JSON scenario (buttons, taps, console lines,
 screenshots), checks that kodeOS returns and that no crash/forbidden log line
-appeared, and writes `verdict.json` + PNGs. Exit 0 = pass.
+appeared, and writes `verdict.json` + PNGs. Exit 0 covers the configured checks only.
+Use [the functional checks](../ci/README.md) to assess the app itself.
+
+### Reproducing a C5 handoff failure
+
+With the versions above, KodeOS joined the virtual network and parked the
+C5. After switching firmware, both BLE Scan and IR Send could fail with
+`Failed to get ESP_Hosted slave transport up` and `no CP_INIT from the C5`.
+Check the log **between the app boot and the next reset**. The pre-install
+`BLE up` belongs to KodeOS. A longer wait after tapping Scan did not repair
+the link. The root cause and behavior on hardware remain unconfirmed.
+
+For comparison only, make a standalone image in the built app directory
+and launch it with the same C5 firmware. These offsets are for the v0.1.6
+P4 template. Use the resulting image only with the emulator.
+
+```bash
+python -m esptool --chip esp32p4 merge-bin -o standalone.bin \
+  0x2000 build/bootloader/bootloader.bin \
+  0x8000 build/partition_table/partition-table.bin 0x20000 build/app_ble.bin
+kode-emu run --firmware standalone.bin --elf build/app_ble.elf --no-internet
+```
+
+Tap Scan twice. A completed scan reports `kdrv.ble scan: N device(s)`.
+Zero devices confirms completion only. Test discovery with a known advertiser.
+Direct boot bypasses installation and the return to KodeOS. Keep the SDK
+radio settings unchanged while comparing both paths.
+
 
 What it models (v0.5.0): P4 + 32 MB flash/PSRAM, screen 410×502, touch, six
 buttons, LED, haptics, charger/gauge, speaker + mic, IMU/magnetometer, microSD,
-Wi-Fi (`kode-emu` open network), BLE (virtual phone), NFC Type 2, 125 kHz RFID,
+Wi-Fi (`kode-emu` open network), BLE (virtual phone), NFC Type 2 (read only), 125 kHz RFID,
 IR, USB-OTG, and some J3 virtual parts. The 32 kHz crystal
 and light sleep are not modeled. Verify timing and sensor accuracy on hardware.
 

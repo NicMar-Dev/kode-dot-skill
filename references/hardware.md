@@ -178,9 +178,9 @@ hold pins.
 
 - ES8311 at I2C `0x18`; I2S on **GPIO33/34/36/37/38**.
 - 48 kHz, 16-bit, mono, no resampler.
-- Speaker amp NS4150B is switched by the **C5's GPIO4**; it needs the radio
-  built/running. With `CONFIG_KODEOS_RADIO=n` the C5 is reset at boot and left
-  running for the amp, but the first sound waits ~1.5 s.
+- The **C5's GPIO4** switches the NS4150B speaker amplifier. With audio
+  linked and `CONFIG_KODEOS_RADIO=n`, the SDK resets the C5 at boot and
+  leaves it running. Delay playback for about 1.5 s to avoid silent audio.
 - Speaker 8 Ω, 1 W, resonant ~1.3 kHz, little output below 400 Hz.
 - Mic always powered; gain 0–42 dB in 6 dB steps.
 - Speaker and mic share the codec: never at once.
@@ -230,8 +230,8 @@ J3 pins with `kode_sys_exp_lend()` and every other call on them is refused.
 1. **Board facts are not app facts.** Flash, PSRAM, cache and SDIO wiring live
    in `kbsp/sdkconfig.board`; copying them into `sdkconfig.defaults` can hang
    the boot with no message.
-2. **The radio is off by default in the template.** Wi-Fi, BLE, IR, the speaker
-   amp and J3's 3.3 V all need `CONFIG_KODEOS_RADIO=y`; and Kconfig cannot
+2. **The radio is off by default in the template.** Wi-Fi, BLE, IR and
+   J3's 3.3 V need `CONFIG_KODEOS_RADIO=y`. Kconfig cannot
    deselect `ESP_HOSTED_ENABLED`, so a no-radio app must say `n` explicitly.
 3. **One owner per chip.** Do not include ESP-IDF drivers for owned devices.
 4. **XTAL-clocked LEDC faults** on this P4 revision with ESP-IDF 6.1. Use the

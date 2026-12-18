@@ -1,0 +1,5 @@
+{
+  "timeout_s": 240, "settle_s": 6, "network": "none",
+  "wifi": false, "sd": false, "home_reset": true,
+  "steps": [{"wait": 2}, {"screenshot": "sample"}]
+}

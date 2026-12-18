@@ -122,12 +122,12 @@ bash scripts/ci-build.sh                # build real con ESP-IDF 6.1.1 de cada a
 bash scripts/package.sh                 # ZIP + tar.gz + Markdown único
 ```
 
-Las cuatro plantillas base se comprobaron con
-`gcc -fsyntax-only -Wall -Wextra -Werror` contra los headers reales de v0.1.6 y
-LVGL 9.6. Las cuatro de módulos se comprobaron contra los headers publicados de
-kode-sdk v0.1.6 y de los SDK de módulo (Camera v0.1.2, Mesh v0.1.1, Robotics
-v0.1.1, F\*CK v0.2.3). GitHub Actions compiló las doce plantillas de v1.8.1 para ESP32-P4
-con ESP-IDF 6.1.1. Para compilar las veinte plantillas usa `scripts/ci-build.sh`.
+GitHub Actions compiló las 20 plantillas para ESP32-P4 con ESP-IDF 6.1.1
+en v2.0.0. Las 20 también arrancaron en el emulador de Linux. La cobertura
+funcional es parcial. Ejecuta **Kode Dot emulator** manualmente para probar
+el contador y el IMU. Consulta las [notas sobre el C5](references/emulator-and-modules.md)
+para interpretar los resultados de BLE e IR. Falta la validación física.
+
 [Pruebas y publicación](ci/README.md) con GitHub Actions.
 `scripts/check-docs.sh --update` refresca la base de las URLs de docs.
 
